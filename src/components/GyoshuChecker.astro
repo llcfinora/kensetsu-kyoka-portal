@@ -7,7 +7,7 @@ interface Props {
 const { variant = 'page' } = Astro.props;
 const categories = ['施工管理', '建築・電気・管', '技能検定・その他'] as const;
 ---
-<section class="gchk" data-gyoshu-checker aria-label="建設業29業種・保有国家資格チェッカー">
+<section class="gchk" data-gyoshu-checker data-variant={variant} aria-label="建設業29業種・保有国家資格チェッカー">
   {variant === 'page' && (
     <div class="gchk-head">
       <h2>保有資格から取れる<span>建設業29業種</span>チェッカー</h2>
@@ -134,7 +134,8 @@ const categories = ['施工管理', '建築・電気・管', '技能検定・そ
 </script>
 
 <style>
-  .gchk { min-width: 0; }
+  /* 2カラム切替はビューポートではなく設置先の幅で判定する */
+  .gchk { min-width: 0; container-type: inline-size; }
   .gchk-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 16px; }
   .gchk-head h2 { margin: 0; font-size: clamp(19px, 2.4vw, 22px); font-weight: 800; }
   .gchk-head h2 span { color: var(--brand); }
@@ -143,19 +144,19 @@ const categories = ['施工管理', '建築・電気・管', '技能検定・そ
   .gchk-lead { margin: 0 0 14px; font-size: 15px; color: var(--sub); }
   .gchk-cat-group { margin-bottom: 16px; }
   .gchk-cat-group h3 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--brand); }
-  .gchk-qual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+  .gchk-qual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 8px; }
   .gchk-qual-item { position: relative; cursor: pointer; }
   .gchk-qual-item input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
   .gchk-qual-item span { display: flex; align-items: center; min-height: 46px; padding: 8px 12px; border: 1.5px solid var(--line-strong); border-radius: 9px; background: #fff; font-size: 14px; font-weight: 700; line-height: 1.4; }
   .gchk-qual-item input:checked + span { background: var(--brand); border-color: var(--brand); color: #fff; }
 
   .gchk-result { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08); }
-  .gchk-r-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 13px 18px; background: #0f172a; color: #fff; font-size: 14px; font-weight: 800; }
-  .gchk-r-count { color: #fde68a; font-size: 15px; }
+  .gchk-r-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 13px 18px; background: #0f172a; color: #fff; font-size: 14px; font-weight: 800; }
+  .gchk-r-count { color: #fde68a; font-size: 15px; white-space: nowrap; }
   .gchk-r-count strong { font-size: 22px; }
   .gchk-r-body { padding: 18px; }
   .gchk-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 14px; color: var(--sub); margin-bottom: 14px; }
-  .gchk-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .gchk-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .gchk-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
   .lg-spec { background: #1e3a8a; }
   .lg-gen { background: #dbeafe; border: 1.5px solid #1e3a8a; }
@@ -172,8 +173,9 @@ const categories = ['施工管理', '建築・電気・管', '技能検定・そ
   .gchk-cta { width: 100%; }
   .gchk-note-foot { margin: 10px 0 0; font-size: 14px; color: var(--sub); text-align: center; }
 
-  @media (min-width: 900px) {
-    .gchk-layout { grid-template-columns: minmax(0, 6.5fr) minmax(0, 5.5fr); }
-    .gchk-result { position: sticky; top: 20px; }
+  /* 記事内（variant=guide）は常に縦1カラム：上に資格選択、下に全幅の結果パネル */
+  @container (min-width: 760px) {
+    .gchk:not([data-variant="guide"]) .gchk-layout { grid-template-columns: minmax(0, 6.5fr) minmax(0, 5.5fr); }
+    .gchk:not([data-variant="guide"]) .gchk-result { position: sticky; top: 20px; }
   }
 </style>
