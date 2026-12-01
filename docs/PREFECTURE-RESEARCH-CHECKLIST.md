@@ -16,7 +16,7 @@
 ### Batch 1：関東・甲信越の残り（需要高）
 - [ ] 茨城県 (`ibaraki`)
 - [ ] 栃木県 (`tochigi`)
-- [ ] 群馬県 (`gunma`)
+- [x] 群馬県 (`gunma`)
 - [ ] 新潟県 (`niigata`)
 - [ ] 長野県 (`nagano`)
 
