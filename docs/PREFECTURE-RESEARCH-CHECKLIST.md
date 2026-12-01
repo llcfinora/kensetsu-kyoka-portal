@@ -18,7 +18,7 @@
 - [ ] 栃木県 (`tochigi`)
 - [x] 群馬県 (`gunma`)
 - [x] 新潟県 (`niigata`)
-- [ ] 長野県 (`nagano`)
+- [x] 長野県 (`nagano`)
 
 ### Batch 2：中部・関西の残り（需要高）
 - [ ] 岐阜県 (`gifu`)
