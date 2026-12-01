@@ -1,4 +1,4 @@
--- 建設業・許認可ナビ Cloudflare D1 スキーマ
+-- 許認可の窓口 Cloudflare D1 スキーマ
 -- 適用コマンド:
 --   npx wrangler d1 execute kensetsu-kyoka-db --local --file=./db/schema.sql
 --   npx wrangler d1 execute kensetsu-kyoka-db --remote --file=./db/schema.sql

@@ -10,7 +10,7 @@
 
 | # | 準備物 | 必須時期 | 内容・推奨サービス |
 | :-: | :--- | :---: | :--- |
-| **1** | **独自ドメイン（1つ）** | 公開前（必須） | お名前.com / Cloudflare Registrar / ムームードメイン等で取得（年1,500円前後）。<br>**ドメイン案**：`kensetsu-kyoka-navi.com` / `kensetsu-permit.jp` / `shigyo-kensetsu.com` などシンプルでB2Bらしい `.com` か `.jp` |
+| **1** | **独自ドメイン（1つ）** | 公開前（必須） | お名前.com / Cloudflare Registrar / ムームードメイン等で取得（年1,500円前後）。<br>**決定済み**：`kyoninka-madoguchi.com`（サイト名「許認可の窓口」）。コードへの反映も完了済み。 |
 | **2** | **GitHubリポジトリ & Cloudflareアカウント** | 公開前（必須） | 1ドメイン＝1リポジトリ（将来M&A時にそのまま渡せる構成）。Cloudflare Pages＋D1は無料枠でOK。 |
 | **3** | **リード通知用 Webhook URL** | 公開前（推奨） | Discord または Slack の Incoming Webhook URL。問い合わせが入った瞬間にスマホへ通知が飛び、5分以内に業者へ繋げます。 |
 | **4** | **GA4計測ID & Search Console** | 公開直後（必須） | GA4の測定ID（`G-XXXXXXXXXX`）を `src/lib/site.ts` に入れ、Search Consoleで `sitemap-index.xml` を送信。 |
@@ -40,8 +40,9 @@
 
 ## 3. 本番公開（Cloudflare Pages + D1）最短手順（所要15分）
 
-### Step 1：取得した独自ドメインを4ファイルへ反映
-以下の4か所の `https://kensetsu-kyoka-navi.com` を取得ドメインに書き換える：
+### Step 1：本番ドメインの反映（反映済み）
+本番ドメイン `https://kyoninka-madoguchi.com` は以下の4か所へ反映済みです。
+今後ドメインを変更する場合は、必ず4か所を同時に書き換えてください。
 - `astro.config.mjs`
 - `src/lib/site.ts`（あわせて `gaMeasurementId` も設定）
 - `public/robots.txt`
@@ -67,9 +68,9 @@ npx wrangler d1 execute kensetsu-kyoka-db --remote --file=./db/schema.sql
    - D1 database: `kensetsu-kyoka-db`
    を本番・プレビュー両方にバインド。
 4. **Settings → Environment variables** に `WEBHOOK_URL`（DiscordまたはSlackのWebhook URL）を登録して再デプロイ。
-5. **Custom domains** で独自ドメインを紐づけ、`https://独自ドメイン/contact/` からテスト送信し、D1保存＋Webhook通知が届くことを確認。
+5. **Custom domains** で `kyoninka-madoguchi.com` を紐づけ、`https://kyoninka-madoguchi.com/contact/` からテスト送信し、D1保存＋Webhook通知が届くことを確認。
 
 ### Step 4：Search Console 送信＆インデックス開始
-1. Google Search Console に独自ドメインをプロパティ追加（DNS TXT認証）。
+1. Google Search Console に `kyoninka-madoguchi.com` をプロパティ追加（DNS TXT認証）。
 2. サイトマップに `sitemap-index.xml` を送信。
-3. 重要ページ（`/`, `/tools/sanpai-cost/`, `/tools/gyoshu-checker/`, `/prefectures/tokyo/`, `/prefectures/osaka/`, `/guides/kensetsu-cost/`）をURL検査からインデックス登録リクエスト。
+3. 重要ページ（`/`, `/tools/sanpai-cost/`, `/tools/gyoshu-checker/`, `/kensetsu/tokyo/`, `/kensetsu/osaka/`, `/guides/kensetsu-cost/`）をURL検査からインデックス登録リクエスト。

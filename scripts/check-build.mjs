@@ -38,11 +38,11 @@ const expected = new Set([
   '/guides/',
 ]);
 for (const slug of guideSlugs) expected.add(`/guides/${slug}/`);
-for (const p of prefs) expected.add(`/prefectures/${p.pref_slug}/`);
+for (const p of prefs) expected.add(`/kensetsu/${p.pref_slug}/`);
 
 const astroConfig = await readFile('astro.config.mjs', 'utf8');
 const siteMatch = astroConfig.match(/site:\s*['"]([^'"]+)['"]/);
-const origin = siteMatch ? siteMatch[1].replace(/\/$/, '') : 'https://kensetsu-kyoka-navi.com';
+const origin = siteMatch ? siteMatch[1].replace(/\/$/, '') : 'https://kyoninka-madoguchi.com';
 
 const pages = new Map();
 for (const file of await walk('dist')) {
