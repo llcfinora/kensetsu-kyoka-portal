@@ -56,7 +56,7 @@ const breadcrumbData = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE.url}/` },
-    { '@type': 'ListItem', position: 2, name: `${pref.prefecture}の建設業許可`, item: `${SITE.url}/prefectures/${pref.pref_slug}/` },
+    { '@type': 'ListItem', position: 2, name: `${pref.prefecture}の建設業許可`, item: `${SITE.url}/kensetsu/${pref.pref_slug}/` },
   ],
 };
 ---
@@ -202,7 +202,7 @@ const breadcrumbData = {
         <h2>近隣・主要都道府県の建設業許可窓口</h2>
         <div class="rel-prefs">
           {relatedPrefs.map((r) => (
-            <a href={`/prefectures/${r.pref_slug}/`}>{r.prefecture}の建設業許可 →</a>
+            <a href={`/kensetsu/${r.pref_slug}/`}>{r.prefecture}の建設業許可 →</a>
           ))}
         </div>
         <h3>あわせて読みたい実務ガイド</h3>

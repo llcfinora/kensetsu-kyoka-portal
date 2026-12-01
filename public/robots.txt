@@ -3,4 +3,4 @@ Allow: /
 Disallow: /go/
 Disallow: /api/
 
-Sitemap: https://kensetsu-kyoka-navi.com/sitemap-index.xml
+Sitemap: https://kyoninka-madoguchi.com/sitemap-index.xml

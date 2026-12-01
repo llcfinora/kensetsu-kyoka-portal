@@ -1,10 +1,14 @@
-# CLAUDE.md — 建設業・許認可ナビ（kensetsu-kyoka-portal）運用マスター指示書
+# CLAUDE.md — 許認可の窓口（kensetsu-kyoka-portal）運用マスター指示書
 
 このファイルは、本リポジトリを **Claude / Claude Code** で引き継ぎ、運用・データ拡充・記事追加・マネタイズ改修を行うためのプロジェクト基準書です。作業前に必ず本書のルールを確認してください。
 
 ---
 
 ## 1. プロジェクト概要・事業ゴール
+- **サイト名（ブランド名）**：許認可の窓口
+- **本番ドメイン**：`https://kyoninka-madoguchi.com`
+- **ジャンル方針（M&A・SEO最適化）**：本ドメインは「建設業許可＋産廃収集運搬業許可（現場系B2B許認可）」の専門ハブとして運用する。民泊やB2C案件は別ドメインへ分離し、本リポジトリには混ぜない。
+- **URL設計**：都道府県DBはジャンル別ディレクトリで持つ。建設業許可は `/kensetsu/{pref_slug}/`（実装済み）、産廃収集運搬業許可は将来 `/sanpai/{pref_slug}/` へ拡張する。旧 `/prefectures/` は使わない。
 - **事業モデル**：pSEO（47都道府県一次DB）× 無料診断ツール3本 × 専門ガイド記事による B2B 建設業・産廃許認可メディア
 - **収益目標**：単体で月商 50万円（行政書士への直リード卸 2〜3万円/件、または都道府県独占スポンサー枠 月額3〜5万円×10〜15県）
 - **技術構成**：Astro 5（Static SSG）＋ Tailwind CSS v4 ＋ TypeScript ＋ Cloudflare Pages（月額0円）＋ Cloudflare Pages Functions ＋ Cloudflare D1
@@ -24,18 +28,18 @@ npm.cmd run check        # build + verify を一括実行（変更後は必ず�
 
 ### Cloudflare D1 コマンド
 ```bash
-# D1データベース作成（初回のみ）
-npx wrangler d1 create kensetsu-kyoka-db
+# D1データベース kyoninka-madoguchi-db は作成済み（Pages プロジェクト kyoninka-madoguchi に DB としてバインド済み・schema 適用済み）
+# 再作成が必要な場合のみ: npx wrangler d1 create kyoninka-madoguchi-db
 
 # テーブル作成（ローカル / 本番）
-npx wrangler d1 execute kensetsu-kyoka-db --local --file=./db/schema.sql
-npx wrangler d1 execute kensetsu-kyoka-db --remote --file=./db/schema.sql
+npx wrangler d1 execute kyoninka-madoguchi-db --local --file=./db/schema.sql
+npx wrangler d1 execute kyoninka-madoguchi-db --remote --file=./db/schema.sql
 
 # 受信した問い合わせリードの確認
-npx wrangler d1 execute kensetsu-kyoka-db --remote --command="SELECT id, created_at, prefecture, company, name, menus, status FROM leads ORDER BY id DESC LIMIT 20;"
+npx wrangler d1 execute kyoninka-madoguchi-db --remote --command="SELECT id, created_at, prefecture, company, name, menus, status FROM leads ORDER BY id DESC LIMIT 20;"
 
 # 営業資料用：直近30日の都道府県別ツール実行数集計
-npx wrangler d1 execute kensetsu-kyoka-db --remote --command="SELECT COALESCE(NULLIF(prefecture,''),'全国/未指定') AS area, COUNT(*) AS runs, SUM(CASE WHEN support='pro' THEN 1 ELSE 0 END) AS pro_intent FROM sim_logs WHERE created_at >= datetime('now','-30 days') GROUP BY area ORDER BY runs DESC;"
+npx wrangler d1 execute kyoninka-madoguchi-db --remote --command="SELECT COALESCE(NULLIF(prefecture,''),'全国/未指定') AS area, COUNT(*) AS runs, SUM(CASE WHEN support='pro' THEN 1 ELSE 0 END) AS pro_intent FROM sim_logs WHERE created_at >= datetime('now','-30 days') GROUP BY area ORDER BY runs DESC;"
 ```
 
 ---
@@ -44,6 +48,8 @@ npx wrangler d1 execute kensetsu-kyoka-db --remote --command="SELECT COALESCE(NU
 | パス | 役割 |
 | :--- | :--- |
 | `src/lib/site.ts` | ブランド名・本番ドメイン・GA4 ID の一元管理 |
+| `src/pages/kensetsu/[pref_slug].astro` | 都道府県別 建設業許可ページ（`/kensetsu/{pref_slug}/`） |
+| `src/pages/index.astro` | トップページ（3タブ：建設業許可 30秒診断／産廃許可 複数県試算／都道府県窓口を探す） |
 | `src/data/prefectures.json` | 全47都道府県の一次DB（初期：主要13都府県 `published` / 残り34県 `draft`） |
 | `src/data/sponsors.json` | 都道府県独占スポンサー行政書士枠（`active: true` で該当県ページに自動表示） |
 | `src/data/guides.ts` | 専門ガイド記事データ（初期4本） |
@@ -79,10 +85,10 @@ npx wrangler d1 execute kensetsu-kyoka-db --remote --command="SELECT COALESCE(NU
 - **本文は必ず1文ごと（句点ごと）に改行**し、配列の1要素＝1文（1 `<p>`）として記述する。
 - H2直下にいきなりH3を置かず、必ず `lead` 配列で1〜2文の導入文を入れる。
 - 記事冒頭に `summary`（結論3点）を入れ、途中に3つの無料ツールのうち関連する1本（`embedTool`）を埋め込む。
-- 地名入りKW（例：「埼玉県 建設業許可 手引き」）のブログ記事は作らない（`/prefectures/{pref_slug}/` とカニバリするため）。
+- 地名入りKW（例：「埼玉県 建設業許可 手引き」）のブログ記事は作らない（`/kensetsu/{pref_slug}/` とカニバリするため）。
 
-### ④ 本番ドメイン切替時に必ず更新する4ファイル
-独自ドメインを取得したら、仮ドメイン `https://kensetsu-kyoka-navi.com` を以下の4か所で一括置換すること：
+### ④ 本番ドメインを持つ4ファイル（変更時は必ず同時に更新）
+本番ドメイン `https://kyoninka-madoguchi.com` は以下の4か所に反映済み。ドメインを変更する場合は4か所を一括置換すること：
 1. `astro.config.mjs`（`site`）
 2. `src/lib/site.ts`（`SITE.url`）
 3. `public/robots.txt`（`Sitemap:`）
@@ -100,4 +106,4 @@ npm.cmd run check
 - **残り34府県の公開拡充**：「`docs/PREFECTURE-RESEARCH-CHECKLIST.md` の未確認リストから5県選び、公式HPを一次確認して `src/data/prefectures.json` を `published` に更新し、`npm.cmd run check` を通して」
 - **新規ガイド記事追加**：「`src/data/guides.ts` に『決算変更届の書き方と期限』の記事をCLAUDE.mdの1文改行ルールで追加し、`npm.cmd run check` を通して」
 - **地域独占スポンサー枠の掲載**：「`src/data/sponsors.json` に大阪府の提携行政書士（`pref_slug: "osaka"`, `active: true`）を追加し、`public/_redirects` の `/go/sponsor-osaka/` を更新して」
-- **他ジャンル（空き家解体・民泊）への横展開**：本リポジトリを別フォルダに複製し、`src/data/` と `src/lib/` のみ差し替える。
+- **他ジャンル（空き家解体・民泊）への横展開**：本ドメインには混ぜず、本リポジトリを別フォルダに複製して別ドメイン・別リポジトリで運用する（`src/data/` と `src/lib/` のみ差し替える）。

@@ -61,7 +61,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     // Discord / Slack Webhook 即時通知（環境変数 WEBHOOK_URL 設定時のみ）
     if (context.env.WEBHOOK_URL) {
       const text = [
-        '【新規リード受信】建設業・許認可ナビ',
+        '【新規リード受信】許認可の窓口',
         `■ エリア：${prefecture}`,
         `■ 相談メニュー：${menus.join(', ') || '未選択'}`,
         `■ 会社名：${company || '（未記入）'} / 担当：${name}`,
