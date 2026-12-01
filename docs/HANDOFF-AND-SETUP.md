@@ -48,24 +48,22 @@
 - `public/robots.txt`
 - `scripts/check-build.mjs`
 
-### Step 2：D1データベースを作成しテーブルを流し込む
+### Step 2：D1データベース（構築済み）
+D1 `kyoninka-madoguchi-db` は作成済みで、`database_id` は `wrangler.toml` に反映済み、`db/schema.sql` も適用済みです。
+スキーマを変更した場合のみ再適用します：
 ```bash
-npx wrangler login
-npx wrangler d1 create kensetsu-kyoka-db
-```
-表示された `database_id` を `wrangler.toml` の `REPLACE_WITH_YOUR_D1_DATABASE_ID` へ貼り付け、スキーマを実行：
-```bash
-npx wrangler d1 execute kensetsu-kyoka-db --remote --file=./db/schema.sql
+npx wrangler d1 execute kyoninka-madoguchi-db --remote --file=./db/schema.sql
 ```
 
 ### Step 3：Cloudflare Pages に接続してデプロイ
+Pages プロジェクト `kyoninka-madoguchi` は作成済みで、D1 バインディング `DB` は本番・プレビューともに接続済みです（下記1〜3は構築時の手順の記録）。
 1. Cloudflareダッシュボード → **Workers & Pages** → **Create** → **Pages** → GitHubリポジトリを接続。
 2. ビルド設定：
    - **Build command**: `npm run build`
    - **Build output directory**: `dist`
 3. デプロイ後、Pagesプロジェクトの **Settings → Functions → D1 database bindings** で：
    - Variable name: `DB`
-   - D1 database: `kensetsu-kyoka-db`
+   - D1 database: `kyoninka-madoguchi-db`
    を本番・プレビュー両方にバインド。
 4. **Settings → Environment variables** に `WEBHOOK_URL`（DiscordまたはSlackのWebhook URL）を登録して再デプロイ。
 5. **Custom domains** で `kyoninka-madoguchi.com` を紐づけ、`https://kyoninka-madoguchi.com/contact/` からテスト送信し、D1保存＋Webhook通知が届くことを確認。

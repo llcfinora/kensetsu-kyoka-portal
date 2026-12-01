@@ -28,18 +28,18 @@ npm.cmd run check        # build + verify を一括実行（変更後は必ず�
 
 ### Cloudflare D1 コマンド
 ```bash
-# D1データベース作成（初回のみ）
-npx wrangler d1 create kensetsu-kyoka-db
+# D1データベース kyoninka-madoguchi-db は作成済み（Pages プロジェクト kyoninka-madoguchi に DB としてバインド済み・schema 適用済み）
+# 再作成が必要な場合のみ: npx wrangler d1 create kyoninka-madoguchi-db
 
 # テーブル作成（ローカル / 本番）
-npx wrangler d1 execute kensetsu-kyoka-db --local --file=./db/schema.sql
-npx wrangler d1 execute kensetsu-kyoka-db --remote --file=./db/schema.sql
+npx wrangler d1 execute kyoninka-madoguchi-db --local --file=./db/schema.sql
+npx wrangler d1 execute kyoninka-madoguchi-db --remote --file=./db/schema.sql
 
 # 受信した問い合わせリードの確認
-npx wrangler d1 execute kensetsu-kyoka-db --remote --command="SELECT id, created_at, prefecture, company, name, menus, status FROM leads ORDER BY id DESC LIMIT 20;"
+npx wrangler d1 execute kyoninka-madoguchi-db --remote --command="SELECT id, created_at, prefecture, company, name, menus, status FROM leads ORDER BY id DESC LIMIT 20;"
 
 # 営業資料用：直近30日の都道府県別ツール実行数集計
-npx wrangler d1 execute kensetsu-kyoka-db --remote --command="SELECT COALESCE(NULLIF(prefecture,''),'全国/未指定') AS area, COUNT(*) AS runs, SUM(CASE WHEN support='pro' THEN 1 ELSE 0 END) AS pro_intent FROM sim_logs WHERE created_at >= datetime('now','-30 days') GROUP BY area ORDER BY runs DESC;"
+npx wrangler d1 execute kyoninka-madoguchi-db --remote --command="SELECT COALESCE(NULLIF(prefecture,''),'全国/未指定') AS area, COUNT(*) AS runs, SUM(CASE WHEN support='pro' THEN 1 ELSE 0 END) AS pro_intent FROM sim_logs WHERE created_at >= datetime('now','-30 days') GROUP BY area ORDER BY runs DESC;"
 ```
 
 ---

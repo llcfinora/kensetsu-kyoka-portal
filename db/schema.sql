@@ -1,7 +1,7 @@
 -- 許認可の窓口 Cloudflare D1 スキーマ
 -- 適用コマンド:
---   npx wrangler d1 execute kensetsu-kyoka-db --local --file=./db/schema.sql
---   npx wrangler d1 execute kensetsu-kyoka-db --remote --file=./db/schema.sql
+--   npx wrangler d1 execute kyoninka-madoguchi-db --local --file=./db/schema.sql
+--   npx wrangler d1 execute kyoninka-madoguchi-db --remote --file=./db/schema.sql
 
 -- 1. 問い合わせ・直リード管理テーブル
 CREATE TABLE IF NOT EXISTS leads (
