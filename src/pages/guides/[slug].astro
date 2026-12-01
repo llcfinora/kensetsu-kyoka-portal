@@ -1,0 +1,276 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PermitSimulator from '../../components/PermitSimulator.astro';
+import SanpaiSimulator from '../../components/SanpaiSimulator.astro';
+import GyoshuChecker from '../../components/GyoshuChecker.astro';
+import { permitGuides, type PermitGuide } from '../../data/guides';
+import { SITE } from '../../lib/site';
+
+export function getStaticPaths() {
+  return permitGuides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
+interface Props {
+  guide: PermitGuide;
+}
+
+const { guide } = Astro.props;
+const relatedGuides = permitGuides.filter((g) => g.slug !== guide.slug);
+
+const faqData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: guide.faqs.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
+const articleData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.title,
+  description: guide.description,
+  datePublished: guide.updatedAt,
+  dateModified: guide.updatedAt,
+  author: { '@type': 'Organization', name: SITE.brand },
+  publisher: { '@type': 'Organization', name: SITE.brand },
+  mainEntityOfPage: `${SITE.url}/guides/${guide.slug}/`,
+};
+
+const breadcrumbData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: '許認可ガイド', item: `${SITE.url}/guides/` },
+    { '@type': 'ListItem', position: 3, name: guide.shortTitle, item: `${SITE.url}/guides/${guide.slug}/` },
+  ],
+};
+---
+<Layout title={guide.title} description={guide.description}>
+  <main>
+    <div class="hero-band gh">
+      <div class="frame">
+        <nav class="crumbs" aria-label="パンくずリスト">
+          <a href="/">ホーム</a><span>/</span><a href="/guides/">許認可ガイド</a><span>/</span><strong>{guide.shortTitle}</strong>
+        </nav>
+        <div class="gh-meta">
+          <span class="hero-badge">{guide.category}</span>
+          <span class="hero-meta">最終更新：{guide.updatedAt} ／ 読了目安 {guide.readTime}</span>
+        </div>
+        <h1>{guide.title}</h1>
+      </div>
+    </div>
+
+    <div class="frame gl">
+      <article class="soft-card ga">
+        <p class="disc">
+          ※本記事にはプロモーション（PR）が含まれます。<br />
+          国土交通省・環境省および各都道府県の公開一次資料をもとに整理しています。
+        </p>
+
+        <div class="sum-box">
+          <div class="sum-title">この記事の結論</div>
+          <ul>
+            {guide.summary.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+
+        <nav class="mob-toc" aria-label="目次">
+          <div class="mob-toc-title">目次</div>
+          <ol>
+            {guide.sections.map((sec) => (
+              <li><a href={`#${sec.id}`}>{sec.num}. {sec.title}</a></li>
+            ))}
+            <li><a href="#faq">FAQ. よくある質問</a></li>
+          </ol>
+        </nav>
+
+        {guide.sections.map((sec) => (
+          <section id={sec.id} class="g-sec">
+            <h2 class="gh2"><span class="gnum">{sec.num}</span><span>{sec.title}</span></h2>
+            <div class="prose">
+              {sec.lead.map((line) => <p>{line}</p>)}
+            </div>
+
+            {sec.table && (
+              <div class="gtbl">
+                <table>
+                  <thead>
+                    <tr>{sec.table.headers.map((h) => <th>{h}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {sec.table.rows.map((r) => (
+                      <tr>{r.map((c, i) => (i === 0 ? <th>{c}</th> : <td>{c}</td>))}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {sec.embedTool === 'permit' && (
+              <div class="g-emb"><PermitSimulator variant="guide" /></div>
+            )}
+            {sec.embedTool === 'sanpai' && (
+              <div class="g-emb"><SanpaiSimulator variant="guide" /></div>
+            )}
+            {sec.embedTool === 'gyoshu' && (
+              <div class="g-emb"><GyoshuChecker variant="guide" /></div>
+            )}
+
+            {sec.subsections && sec.subsections.map((sub) => (
+              <div>
+                <h3 class="gh3">{sub.title}</h3>
+                <div class="prose">
+                  {sub.paragraphs.map((line) => <p>{line}</p>)}
+                </div>
+              </div>
+            ))}
+
+            {sec.callout && (
+              <div class={`callout callout-${sec.callout.type}`}>
+                <strong>{sec.callout.title}</strong>
+                {sec.callout.lines.map((line) => <p>{line}</p>)}
+              </div>
+            )}
+          </section>
+        ))}
+
+        <section id="faq" class="g-sec">
+          <h2 class="gh2"><span class="gnum">FAQ</span><span>よくある質問</span></h2>
+          <dl class="gfaq">
+            {guide.faqs.map((f) => (
+              <div><dt>Q. {f.q}</dt><dd>A. {f.a}</dd></div>
+            ))}
+          </dl>
+        </section>
+
+        <div class="gcta">
+          <div class="gcta-eyebrow">FREE CONSULTATION</div>
+          <h3>建設業許可・産廃許可の要件確認と見積もりを無料で相談する</h3>
+          <p>自社が要件を満たしているか、必要書類と行政書士報酬の総額目安を専門事務所へ無料確認できます。</p>
+          <a href="/contact/" class="cta-btn">無料相談・見積もりへ進む →</a>
+          <p class="gcta-note">※PRを含みます。</p>
+        </div>
+
+        <div class="gsrc">
+          <strong>参考・一次資料（最終確認：{guide.updatedAt}）</strong>
+          <ul>
+            {guide.sources.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+      </article>
+
+      <aside class="gaside">
+        <nav class="soft-card acard" aria-label="追従目次">
+          <div class="aeyebrow">CONTENTS</div>
+          <ol>
+            {guide.sections.map((sec) => (
+              <li><a href={`#${sec.id}`}>{sec.num}. {sec.title}</a></li>
+            ))}
+            <li><a href="#faq">FAQ. よくある質問</a></li>
+          </ol>
+        </nav>
+
+        <div class="soft-card acard">
+          <div class="atitle">都道府県の窓口・手引きを調べる</div>
+          <p class="asub">営業所がある都道府県別の窓口・法定手数料・JCIP電子申請をまとめて確認できます。</p>
+          <a href="/#prefectures" class="action primary full">都道府県窓口一覧 →</a>
+        </div>
+
+        <div class="acard-dark">
+          <div class="adark-eyebrow">FREE ESTIMATE</div>
+          <div class="adark-title">要件チェック・総額見積もりを無料相談</div>
+          <a href="/contact/" class="cta-btn full">行政書士へ相談する →</a>
+          <p class="adark-note">※PRを含みます。</p>
+        </div>
+
+        <div class="soft-card acard">
+          <div class="aeyebrow">RELATED GUIDES</div>
+          <ul class="arel-list">
+            {relatedGuides.map((r) => (
+              <li><a href={`/guides/${r.slug}/`}>{r.shortTitle}</a></li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <script type="application/ld+json" set:html={JSON.stringify(faqData).replace(/</g, '\\u003c')} />
+    <script type="application/ld+json" set:html={JSON.stringify(articleData).replace(/</g, '\\u003c')} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData).replace(/</g, '\\u003c')} />
+  </main>
+</Layout>
+
+<style>
+  .gh { padding: 22px 0 36px; }
+  .gh-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .gh h1 { margin: 0; font-size: clamp(22px, 3vw, 31px); font-weight: 800; line-height: 1.38; max-width: 860px; }
+  .gl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 28px; padding-bottom: 56px; align-items: start; }
+  .ga { padding: clamp(20px, 4vw, 40px); min-width: 0; }
+  .disc { margin: 0 0 22px; padding-bottom: 16px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--sub); }
+  .sum-box { background: #f0f5ff; border: 1px solid var(--line); border-left: 6px solid var(--brand); border-radius: 12px; padding: 18px 20px; margin-bottom: 24px; }
+  .sum-title { font-size: 15px; font-weight: 800; color: var(--brand); margin-bottom: 8px; }
+  .sum-box ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-weight: 600; }
+
+  .mob-toc { padding: 16px 18px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 28px; }
+  .mob-toc-title { font-size: 14px; font-weight: 800; color: var(--brand); margin-bottom: 8px; }
+  .mob-toc ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+  .mob-toc a { font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none; }
+
+  .g-sec { scroll-margin-top: 24px; margin-bottom: 34px; }
+  .gh2 { display: flex; align-items: center; gap: 12px; padding: 10px 0 10px 14px; border-left: 5px solid var(--brand); border-bottom: 1px solid var(--line); font-size: clamp(20px, 2.5vw, 23px); font-weight: 800; margin: 32px 0 18px; }
+  .gnum { padding: 2px 9px; border-radius: 5px; background: var(--brand-soft); color: var(--brand); font-size: 14px; font-weight: 800; flex: none; }
+  .gh3 { font-size: 18px; font-weight: 800; padding-bottom: 6px; border-bottom: 2px solid var(--line); margin: 24px 0 14px; }
+  .prose { display: grid; gap: 12px; margin-bottom: 16px; }
+  .prose p { margin: 0; font-size: 16px; line-height: 1.85; }
+  .gtbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin: 16px 0 22px; }
+  .gtbl table { width: 100%; border-collapse: collapse; min-width: 480px; }
+  .gtbl thead th { background: #0f172a; color: #fff; text-align: left; padding: 12px 14px; font-size: 14px; }
+  .gtbl tbody th, .gtbl tbody td { padding: 12px 14px; border-top: 1px solid var(--line); text-align: left; font-size: 15px; }
+  .gtbl tbody th { background: var(--surface); font-weight: 700; }
+  .g-emb { padding: 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); margin: 18px 0; }
+
+  .callout { margin: 18px 0; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--line); }
+  .callout strong { display: block; font-size: 15px; margin-bottom: 6px; }
+  .callout p { margin: 0 0 6px; font-size: 15px; line-height: 1.7; }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout-info { background: #f0f5ff; border-left: 5px solid var(--brand); }
+  .callout-warn { background: var(--warn-bg); border-left: 5px solid var(--warn-border); }
+
+  .gfaq { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .gfaq > div { padding: 16px; }
+  .gfaq > div + div { border-top: 1px solid var(--line); }
+  .gfaq dt { font-weight: 800; margin-bottom: 6px; }
+  .gfaq dd { margin: 0; color: var(--sub); }
+
+  .gcta { margin: 32px 0 24px; padding: 26px; border-radius: 16px; background: #0f172a; color: #fff; }
+  .gcta-eyebrow { font-size: 14px; font-weight: 800; color: #fde68a; margin-bottom: 8px; }
+  .gcta h3 { margin: 0 0 8px; font-size: 20px; }
+  .gcta p { margin: 0 0 16px; color: #e2e8f0; }
+  .gcta-note { margin: 10px 0 0 !important; font-size: 14px; color: #cbd5e1 !important; }
+  .gsrc { padding: 16px 18px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; color: var(--sub); }
+  .gsrc ul { margin: 8px 0 0; padding-left: 20px; }
+
+  .gaside { display: grid; gap: 18px; }
+  .acard { padding: 20px; }
+  .aeyebrow { font-size: 14px; font-weight: 800; color: var(--brand); margin-bottom: 10px; }
+  .acard ol, .arel-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .acard a { font-size: 14px; font-weight: 700; color: var(--sub); text-decoration: none; }
+  .acard a:hover { color: var(--brand); text-decoration: underline; }
+  .atitle { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+  .asub { margin: 0 0 14px; font-size: 14px; color: var(--sub); }
+  .acard-dark { padding: 20px; border-radius: 14px; background: #0f172a; color: #fff; }
+  .adark-eyebrow { font-size: 13px; font-weight: 800; color: #fde68a; margin-bottom: 6px; }
+  .adark-title { font-size: 17px; font-weight: 800; margin-bottom: 14px; line-height: 1.45; }
+  .adark-note { margin: 8px 0 0; font-size: 13px; color: #cbd5e1; text-align: center; }
+  .full { width: 100%; }
+
+  @media (min-width: 960px) {
+    .gl { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+    .gaside { position: sticky; top: 20px; }
+    .mob-toc { display: none; }
+  }
+</style>

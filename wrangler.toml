@@ -1,0 +1,13 @@
+# Cloudflare Pages + D1 設定ファイル
+# 本番デプロイ前に database_id を作成済みの D1 ID へ差し替えてください。
+# 作成コマンド例: npx wrangler d1 create kensetsu-kyoka-db
+# テーブル作成例: npx wrangler d1 execute kensetsu-kyoka-db --remote --file=./db/schema.sql
+
+name = "kensetsu-kyoka-portal"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kensetsu-kyoka-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

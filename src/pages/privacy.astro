@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../lib/site';
+
+const breadcrumbData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'プライバシーポリシー', item: `${SITE.url}/privacy/` },
+  ],
+};
+---
+<Layout title="プライバシーポリシー" description={`${SITE.brand}における個人情報・相談内容・アクセス解析データの取り扱い方針について記載しています。`}>
+  <main>
+    <div class="hero-band sh">
+      <div class="frame">
+        <nav class="crumbs" aria-label="パンくずリスト">
+          <a href="/">ホーム</a><span>/</span><strong>プライバシーポリシー</strong>
+        </nav>
+        <h1>プライバシーポリシー</h1>
+      </div>
+    </div>
+
+    <div class="frame sw">
+      <article class="soft-card sb">
+        <h2>1. 取得する情報と利用目的</h2>
+        <p>{SITE.brand}（以下「当サイト」）では、無料相談・見積もりフォームから送信いただいた会社名・ご担当者名・メールアドレス・電話番号・営業所都道府県・ご相談内容を、以下の目的のみに利用します。</p>
+        <ul>
+          <li>お問い合わせ内容への回答および許認可要件・見積もりのご案内</li>
+          <li>ご相談者の希望エリア・内容に対応可能な提携行政書士事務所への取次ぎ</li>
+          <li>サービス改善および不正送信（スパム）防止のための記録管理</li>
+        </ul>
+
+        <h2>2. 個人情報の第三者提供について</h2>
+        <p>法令に基づく場合を除き、ご相談者の同意なく個人情報を第三者へ提供しません。ただし、無料見積もり・相談フォームにて専門行政書士への紹介・見積もりを希望された場合は、対応エリアの提携行政書士事務所へ相談内容を共有いたします。</p>
+
+        <h2>3. 無料診断ツールの利用ログについて</h2>
+        <p>当サイトの無料診断・試算ツールでは、サービス改善および地域ごとの需要把握のため、氏名・連絡先などの個人を特定する情報を一切含まない集計データ（利用ツール種別・選択区分・ページパス）のみを記録する場合があります。</p>
+
+        <h2>4. アクセス解析および広告配信について</h2>
+        <p>当サイトでは、サイト利用状況の把握およびサービス品質向上のため、Google Analytics 等のアクセス解析ツールや広告効果計測ツールを利用する場合があります。これらはCookieを使用して匿名のトラフィックデータを収集しますが、個人を特定するものではありません。</p>
+
+        <h2>5. お問い合わせ・開示等のご請求</h2>
+        <p>ご提供いただいた情報の訂正・削除をご希望の場合は、<a href="/contact/">お問い合わせフォーム</a>よりご連絡ください。本人確認のうえ速やかに対応いたします。</p>
+      </article>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData).replace(/</g, '\\u003c')} />
+  </main>
+</Layout>
+
+<style>
+  .sh { padding: 24px 0 44px; }
+  .sh h1 { margin: 8px 0 0; font-size: clamp(22px, 3vw, 30px); font-weight: 800; }
+  .sw { padding: 28px 0 56px; max-width: 860px; }
+  .sb { padding: clamp(20px, 4vw, 38px); }
+  .sb h2 { margin: 28px 0 12px; padding-left: 12px; border-left: 4px solid var(--brand); font-size: 20px; font-weight: 800; }
+  .sb h2:first-child { margin-top: 0; }
+  .sb p { margin: 0 0 12px; font-size: 16px; line-height: 1.8; }
+  .sb ul { margin: 0 0 14px; padding-left: 22px; display: grid; gap: 6px; }
+  .sb a { color: var(--brand); font-weight: 700; }
+</style>

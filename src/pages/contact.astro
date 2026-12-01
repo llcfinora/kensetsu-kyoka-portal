@@ -1,0 +1,273 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { allPrefectures } from '../lib/prefectures';
+import { SITE } from '../lib/site';
+
+const menus = [
+  ['new-governor', '建設業許可（新規・知事許可）', '報酬目安 12万〜20万円'],
+  ['new-minister', '建設業許可（新規・大臣許可）', '報酬目安 18万〜30万円'],
+  ['renew', '建設業許可の更新（5年ごと）', '報酬目安 5万〜10万円'],
+  ['add', '業種追加・般特新規の相談', '報酬目安 7万〜13万円'],
+  ['kessan', '決算変更届（毎事業年度）', '報酬目安 3万〜5万円'],
+  ['sanpai', '産廃収集運搬業許可の相談', '1自治体 8万〜15万円'],
+  ['check', '要件を満たしているか事前診断したい', '初回相談 無料'],
+];
+
+const breadcrumbData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: '無料相談・見積もり依頼', item: `${SITE.url}/contact/` },
+  ],
+};
+---
+<Layout
+  title="行政書士への無料相談・見積もり依頼"
+  description="建設業許可（新規・更新・業種追加・決算変更届）や産廃収集運搬業許可の要件確認・見積もりを無料相談できるフォームです。診断ツールの条件も自動引き継ぎされます。"
+>
+  <main>
+    <div class="hero-band ch">
+      <div class="frame">
+        <nav class="crumbs" aria-label="パンくずリスト">
+          <a href="/">ホーム</a><span>/</span><strong>無料相談・見積もり依頼</strong>
+        </nav>
+        <span class="hero-badge">法人・個人事業主向け／初回相談無料</span>
+        <h1>行政書士への無料相談・見積もり依頼</h1>
+        <p>ご希望の許認可メニューにチェックを入れてお送りください。対応可能な専門行政書士より、要件確認と総額お見積りをご案内します。</p>
+      </div>
+    </div>
+
+    <div class="frame cw">
+      <div id="sim-carry" class="carry-box" hidden>
+        <div class="carry-head">診断ツールから引き継いだ条件</div>
+        <p id="sim-carry-text"></p>
+      </div>
+
+      <form id="contact-form" class="soft-card cform" novalidate>
+        <input type="hidden" name="sim_summary" id="sim-summary-input" value="" />
+        <input type="hidden" name="source_path" id="source-path-input" value="" />
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <fieldset class="menu-set">
+          <legend>1. ご相談内容（複数選択可）</legend>
+          <div class="menu-grid">
+            {menus.map(([id, label, price]) => (
+              <label class="menu-item">
+                <input type="checkbox" name="menu" value={id} />
+                <span>
+                  <strong>{label}</strong>
+                  <small>{price}</small>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="fields">
+          <div class="field-row">
+            <div>
+              <label for="pref">営業所のある都道府県 <span class="req">必須</span></label>
+              <select id="pref" name="prefecture" class="ui-select" required>
+                <option value="">都道府県を選択してください</option>
+                {allPrefectures.map((p) => (
+                  <option value={p.prefecture}>{p.prefecture}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label for="company">会社名・屋号（任意）</label>
+              <input id="company" name="company" type="text" placeholder="例：株式会社〇〇建設" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div>
+              <label for="name">ご担当者名 <span class="req">必須</span></label>
+              <input id="name" name="name" type="text" required placeholder="例：山田 太郎" />
+            </div>
+            <div>
+              <label for="phone">お電話番号（任意・折返し希望の方）</label>
+              <input id="phone" name="phone" type="tel" placeholder="例：090-1234-5678" />
+            </div>
+          </div>
+
+          <div>
+            <label for="email">返信用メールアドレス <span class="req">必須</span></label>
+            <input id="email" name="email" type="email" required placeholder="example@company.co.jp" />
+          </div>
+
+          <div>
+            <label for="body">ご相談詳細・希望時期・保有資格など（任意）</label>
+            <textarea
+              id="body"
+              name="body"
+              rows="4"
+              placeholder="例：来期までに内装仕上工事業の知事許可を取りたい。専任技術者の実務経験証明について確認したい。"
+            ></textarea>
+          </div>
+        </div>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+
+        <button type="submit" id="submit-btn" class="cta-btn csubmit">
+          無料で見積もり・要件を相談する
+        </button>
+        <p class="c-note">
+          ※PRを含みます。送信いただいた内容は<a href="/privacy/">プライバシーポリシー</a>に基づき、お見積り・要件確認のご連絡のみに使用します。
+        </p>
+      </form>
+
+      <div id="contact-done" class="soft-card done-box" hidden>
+        <div class="done-badge">受付完了</div>
+        <h2>無料相談・見積もり依頼を受け付けました</h2>
+        <p>お問い合わせありがとうございます。営業所エリアに対応可能な専門行政書士より、順次メールまたはお電話にてご連絡いたします。</p>
+        <div class="done-actions">
+          <a href="/" class="action primary">トップへ戻る</a>
+          <a href="/guides/" class="action">実務ガイドを読む</a>
+        </div>
+      </div>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData).replace(/</g, '\\u003c')} />
+  </main>
+</Layout>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const menuParam = params.get('menu');
+  const checkParam = params.get('check');
+  const prefParam = params.get('pref');
+  const summaryParam = params.get('summary');
+
+  if (menuParam) {
+    const cb = document.querySelector<HTMLInputElement>(`input[name="menu"][value="${menuParam}"]`);
+    if (cb) cb.checked = true;
+  }
+  if (checkParam === '1') {
+    const cb = document.querySelector<HTMLInputElement>('input[name="menu"][value="check"]');
+    if (cb) cb.checked = true;
+  }
+  if (prefParam) {
+    const sel = document.getElementById('pref') as HTMLSelectElement | null;
+    if (sel) sel.value = prefParam;
+  }
+  if (summaryParam) {
+    const carryBox = document.getElementById('sim-carry');
+    const carryText = document.getElementById('sim-carry-text');
+    const hiddenInput = document.getElementById('sim-summary-input') as HTMLInputElement | null;
+    if (carryBox && carryText && hiddenInput) {
+      carryText.textContent = summaryParam;
+      hiddenInput.value = summaryParam;
+      carryBox.hidden = false;
+    }
+  }
+  const sourceInput = document.getElementById('source-path-input') as HTMLInputElement | null;
+  if (sourceInput) sourceInput.value = document.referrer || location.pathname;
+
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const doneBox = document.getElementById('contact-done')!;
+  const errorBox = document.getElementById('form-error')!;
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBox.hidden = true;
+
+    const fd = new FormData(form);
+    const menus = fd.getAll('menu').map(String);
+    const prefecture = String(fd.get('prefecture') || '').trim();
+    const name = String(fd.get('name') || '').trim();
+    const email = String(fd.get('email') || '').trim();
+
+    if (!prefecture || !name || !email) {
+      errorBox.textContent = '都道府県・ご担当者名・メールアドレスは必須入力です。';
+      errorBox.hidden = false;
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errorBox.textContent = 'メールアドレスの形式をご確認ください。';
+      errorBox.hidden = false;
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = '送信しています...';
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          menus,
+          company: String(fd.get('company') || ''),
+          name,
+          email,
+          phone: String(fd.get('phone') || ''),
+          prefecture,
+          body: String(fd.get('body') || ''),
+          sim_summary: String(fd.get('sim_summary') || ''),
+          source_path: String(fd.get('source_path') || ''),
+          website: String(fd.get('website') || ''),
+        }),
+      });
+      const data = await res.json().catch(() => ({ ok: false }));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || '送信に失敗しました。時間をおいて再度お試しください。');
+      }
+      form.hidden = true;
+      const carry = document.getElementById('sim-carry');
+      if (carry) carry.hidden = true;
+      doneBox.hidden = false;
+      doneBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      errorBox.textContent =
+        err instanceof Error
+          ? err.message
+          : '送信に失敗しました。Cloudflare Pages デプロイ後に /api/contact が有効になります。';
+      errorBox.hidden = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = '無料で見積もり・要件を相談する';
+    }
+  });
+</script>
+
+<style>
+  .ch { padding: 24px 0 60px; }
+  .ch h1 { margin: 10px 0 8px; font-size: clamp(22px, 3vw, 30px); font-weight: 800; }
+  .ch p { margin: 0; color: #e2e8f0; font-size: 15px; max-width: 720px; }
+  .cw { margin-top: -34px; padding-bottom: 56px; max-width: 860px; }
+  .carry-box { margin-bottom: 16px; padding: 16px 20px; border-radius: 12px; background: #f0f5ff; border: 1.5px solid var(--brand); }
+  .carry-head { font-size: 14px; font-weight: 800; color: var(--brand); margin-bottom: 4px; }
+  .carry-box p { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+  .cform { padding: clamp(20px, 4vw, 36px); display: grid; gap: 24px; }
+  .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .menu-set { margin: 0; padding: 0; border: 0; }
+  .menu-set legend { font-size: 17px; font-weight: 800; margin-bottom: 12px; }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .menu-item { display: flex; align-items: flex-start; gap: 10px; padding: 14px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: #fff; cursor: pointer; min-height: 62px; }
+  .menu-item:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
+  .menu-item input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--brand); flex: none; }
+  .menu-item strong { display: block; font-size: 15px; color: var(--ink); }
+  .menu-item small { font-size: 14px; color: var(--sub); }
+  .fields { display: grid; gap: 16px; }
+  .field-row { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .fields label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .req { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 4px; background: #fee2e2; color: #b91c1c; font-size: 13px; font-weight: 800; }
+  .fields input, .fields select, .fields textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: 9px; font: inherit; font-size: 16px; background: #fff; }
+  .form-error { margin: 0; padding: 12px 14px; border-radius: 8px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 15px; font-weight: 700; }
+  .csubmit { width: 100%; min-height: 54px; font-size: 17px; }
+  .csubmit:disabled { opacity: 0.65; cursor: wait; }
+  .c-note { margin: -8px 0 0; font-size: 14px; color: var(--sub); text-align: center; }
+  .c-note a { color: var(--brand); }
+  .done-box { padding: clamp(24px, 4vw, 40px); text-align: center; }
+  .done-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-size: 14px; font-weight: 800; margin-bottom: 12px; }
+  .done-box h2 { margin: 0 0 10px; font-size: 22px; font-weight: 800; }
+  .done-box p { margin: 0 0 22px; color: var(--sub); font-size: 16px; }
+  .done-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  @media (min-width: 640px) {
+    .field-row { grid-template-columns: 1fr 1fr; }
+  }
+</style>

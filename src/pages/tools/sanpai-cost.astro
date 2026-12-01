@@ -1,0 +1,86 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SanpaiSimulator from '../../components/SanpaiSimulator.astro';
+import { SITE } from '../../lib/site';
+
+const faqs = [
+  {
+    q: '産廃収集運搬業許可は通過するだけの県でも必要ですか？',
+    a: 'いいえ、廃棄物を「積み込む都道府県」と「降ろす都道府県」の許可のみ必要です。通過するだけの都道府県では許可不要です。',
+  },
+  {
+    q: '1自治体あたりの法定手数料はいくらですか？',
+    a: '全国一律で新規申請は81,000円、更新申請は73,000円（積替え保管なしの場合）です。',
+  },
+  {
+    q: '複数県を同時に申請すると安くなりますか？',
+    a: '法定手数料は自治体数分かかりますが、行政書士報酬は共通書類を使い回せるため2自治体目以降が割引されるケースが一般的です。',
+  },
+];
+
+const faqData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const breadcrumbData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: '無料ツール一覧', item: `${SITE.url}/tools/` },
+    { '@type': 'ListItem', position: 3, name: '産廃許可 複数県費用シミュレーター', item: `${SITE.url}/tools/sanpai-cost/` },
+  ],
+};
+---
+<Layout
+  title="産廃収集運搬業許可 複数県申請・費用シミュレーター"
+  description="産業廃棄物収集運搬業許可の複数県同時申請にかかる法定手数料（新規81,000円/更新73,000円）、JWセンター講習会費、行政書士報酬目安を30秒で試算できます。"
+>
+  <main>
+    <section class="hero-band th">
+      <div class="frame">
+        <nav class="crumbs" aria-label="パンくずリスト">
+          <a href="/">ホーム</a><span>/</span><a href="/tools/">無料ツール</a><span>/</span><strong>産廃許可 費用試算</strong>
+        </nav>
+        <span class="hero-badge">無料・登録不要</span>
+        <h1>産廃収集運搬業許可 複数県申請・費用シミュレーター</h1>
+        <p>積込地と荷降地の自治体数・新規/更新・講習会受講状況を選ぶだけで、法定手数料と総額目安を即時計算します。</p>
+      </div>
+    </section>
+
+    <section class="frame tw">
+      <div class="elevated-card tbox">
+        <SanpaiSimulator variant="page" />
+      </div>
+
+      <div class="soft-card tfaq">
+        <h2>よくある質問（産廃収集運搬業許可の費用）</h2>
+        <dl>
+          {faqs.map((f) => (
+            <div><dt>Q. {f.q}</dt><dd>A. {f.a}</dd></div>
+          ))}
+        </dl>
+        <div class="tlinks">
+          <a class="action primary" href="/guides/sanpai-cost/">産廃許可の費用・要件ガイドを読む →</a>
+          <a class="action" href="/tools/gyoshu-checker/">29業種・資格チェッカーを使う →</a>
+        </div>
+      </div>
+    </section>
+    <script type="application/ld+json" set:html={JSON.stringify(faqData).replace(/</g, '\\u003c')} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData).replace(/</g, '\\u003c')} />
+  </main>
+</Layout>
+
+<style>
+  .th { padding: 24px 0 64px; }
+  .th h1 { margin: 10px 0 8px; font-size: clamp(22px, 3vw, 31px); font-weight: 800; }
+  .th p { margin: 0; color: #e2e8f0; font-size: 16px; max-width: 720px; }
+  .tw { margin-top: -38px; padding-bottom: 56px; display: grid; gap: 24px; }
+  .tbox, .tfaq { padding: clamp(18px, 3vw, 30px); }
+  .tfaq h2 { margin: 0 0 14px; font-size: 20px; font-weight: 800; }
+  .tfaq dl { margin: 0 0 20px; display: grid; gap: 14px; }
+  .tfaq dt { font-weight: 800; margin-bottom: 4px; }
+  .tfaq dd { margin: 0; color: var(--sub); }
+  .tlinks { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

@@ -1,0 +1,268 @@
+---
+import { calculatePermit, initialPermitState, permitQuestions } from '../lib/permit-simulator';
+
+interface Props {
+  variant?: 'top' | 'pref' | 'guide';
+  prefName?: string;
+}
+
+const { variant = 'top', prefName = '' } = Astro.props;
+const init = calculatePermit(initialPermitState);
+const initialContactHref = `/contact/?menu=${encodeURIComponent(init.menuId)}${
+  prefName ? `&pref=${encodeURIComponent(prefName)}` : ''
+}&summary=${encodeURIComponent(init.summaryText)}`;
+---
+<section
+  id={variant === 'guide' ? 'guide-simulator' : 'simulator'}
+  class="psim"
+  data-permit-sim
+  data-pref={prefName}
+  data-variant={variant}
+  aria-label="建設業許可 要件・費用30秒診断"
+>
+  {variant !== 'guide' && (
+    <div class="psim-head">
+      <h2>{prefName ? `${prefName}の` : ''}建設業許可 要件・費用 <span>30秒診断</span></h2>
+      {prefName && <span class="psim-badge">{prefName}（知事新規 9万円）</span>}
+    </div>
+  )}
+
+  <div class="psim-grid">
+    <form class="psim-inputs" aria-label="診断条件">
+      {permitQuestions.map((q, idx) => (
+        <fieldset>
+          <legend>{idx + 1}. {q.label}</legend>
+          <div class={'psim-opts psim-c-' + q.options.length}>
+            {q.options.map(([val, label]) => (
+              <label class="psim-choice">
+                <input type="radio" name={q.key} value={val} checked={initialPermitState[q.key] === val} />
+                <span>{label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+
+      <div class="psim-checks">
+        <div class="psim-checks-title">5. 主要要件チェック（該当するものにチェック）</div>
+        <label>
+          <input type="checkbox" name="hasMgmt" checked />
+          <span>経営業務の管理責任者（建設業の経営経験5年以上等）がいる</span>
+        </label>
+        <label>
+          <input type="checkbox" name="hasTech" checked />
+          <span>専任技術者（国家資格または実務経験10年等）がいる</span>
+        </label>
+        <label>
+          <input type="checkbox" name="hasFund" checked />
+          <span>500万円以上の自己資本または預金残高証明を用意できる</span>
+        </label>
+      </div>
+    </form>
+
+    <div class="psim-result" data-result-box>
+      <div class="psim-r-head">
+        <span>診断結果・総額目安</span>
+        <span class="psim-r-sub" data-out="permitType">{init.permitType}</span>
+      </div>
+      <div class="psim-r-body">
+        <output class="psim-price" aria-live="polite" aria-atomic="true">
+          <span class="price-marker" data-out="total">{init.total}</span>
+        </output>
+
+        <div class="psim-bar-wrap" aria-hidden="true">
+          <div class="psim-bar">
+            <div class="psim-seg s1" data-bar="gov" style={`width:${init.pctGov}%`}></div>
+            <div class="psim-seg s2" data-bar="pro" style={`width:${init.pctPro}%`}></div>
+            <div class="psim-seg s3" data-bar="docs" style={`width:${init.pctDocs}%`}></div>
+          </div>
+          <div class="psim-legend">
+            <span><i class="d1"></i>法定手数料 <b data-pct="gov">{init.pctGov}%</b></span>
+            <span data-wrap="pro"><i class="d2"></i>行政書士報酬 <b data-pct="pro">{init.pctPro}%</b></span>
+            <span><i class="d3"></i>実費 <b data-pct="docs">{init.pctDocs}%</b></span>
+          </div>
+        </div>
+
+        <dl>
+          <div><dt>法定手数料</dt><dd data-out="govFee">{init.govFee}</dd></div>
+          <div><dt>行政書士報酬目安</dt><dd data-out="proFee">{init.proFee}</dd></div>
+          <div><dt>証明書類など実費</dt><dd data-out="docsFee">{init.docsFee}</dd></div>
+        </dl>
+
+        <p class="psim-req" data-out="reqNote" data-status={init.reqStatus}>{init.reqNote}</p>
+
+        <a class="cta-btn psim-cta" data-cta href={initialContactHref}>
+          この条件で行政書士へ無料相談する
+        </a>
+        <p class="psim-note">※PRを含みます。条件はフォームへ自動入力され、送信まで外部へは送られません。</p>
+      </div>
+    </div>
+  </div>
+
+  {variant !== 'guide' && (
+    <div class="psim-sticky" data-sticky hidden>
+      <div class="psim-sticky-inner">
+        <div>
+          <span class="psim-sticky-lbl">目安総額</span>
+          <strong data-sticky-total>{init.total}</strong>
+        </div>
+        <a class="cta-btn psim-sticky-btn" data-sticky-cta href={initialContactHref}>無料相談へ →</a>
+      </div>
+    </div>
+  )}
+</section>
+
+<script>
+  import { calculatePermit, initialPermitState, type PermitState } from '../lib/permit-simulator';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-permit-sim]')) {
+    const form = root.querySelector<HTMLFormElement>('form')!;
+    const cta = root.querySelector<HTMLAnchorElement>('[data-cta]');
+    const sticky = root.querySelector<HTMLElement>('[data-sticky]');
+    const stickyTotal = root.querySelector<HTMLElement>('[data-sticky-total]');
+    const stickyCta = root.querySelector<HTMLAnchorElement>('[data-sticky-cta]');
+    const resultBox = root.querySelector<HTMLElement>('[data-result-box]');
+    const prefName = root.dataset.pref || '';
+    let hasLogged = false;
+
+    const sendLog = (permitType: string, support: string) => {
+      if (hasLogged) return;
+      hasLogged = true;
+      const body = JSON.stringify({
+        tool_type: 'permit',
+        prefecture: prefName,
+        permit_type: permitType,
+        support,
+        page_path: location.pathname,
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/log-sim', new Blob([body], { type: 'application/json' }));
+      } else {
+        fetch('/api/log-sim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+      }
+    };
+
+    const render = (fromUser = false) => {
+      const fd = new FormData(form);
+      const state: PermitState = {
+        scope: String(fd.get('scope') || initialPermitState.scope),
+        grade: String(fd.get('grade') || initialPermitState.grade),
+        type: String(fd.get('type') || initialPermitState.type),
+        support: String(fd.get('support') || initialPermitState.support),
+        hasMgmt: form.querySelector<HTMLInputElement>('[name=hasMgmt]')!.checked,
+        hasTech: form.querySelector<HTMLInputElement>('[name=hasTech]')!.checked,
+        hasFund: form.querySelector<HTMLInputElement>('[name=hasFund]')!.checked,
+      };
+      const v = calculatePermit(state);
+
+      for (const key of ['permitType', 'total', 'govFee', 'proFee', 'docsFee', 'reqNote'] as const) {
+        const el = root.querySelector<HTMLElement>(`[data-out="${key}"]`);
+        if (el) el.textContent = v[key];
+      }
+      const reqEl = root.querySelector<HTMLElement>('[data-out="reqNote"]');
+      if (reqEl) reqEl.dataset.status = v.reqStatus;
+
+      root.querySelector<HTMLElement>('[data-bar="gov"]')!.style.width = `${v.pctGov}%`;
+      root.querySelector<HTMLElement>('[data-bar="pro"]')!.style.width = `${v.pctPro}%`;
+      root.querySelector<HTMLElement>('[data-bar="docs"]')!.style.width = `${v.pctDocs}%`;
+      root.querySelector<HTMLElement>('[data-pct="gov"]')!.textContent = `${v.pctGov}%`;
+      root.querySelector<HTMLElement>('[data-pct="pro"]')!.textContent = `${v.pctPro}%`;
+      root.querySelector<HTMLElement>('[data-pct="docs"]')!.textContent = `${v.pctDocs}%`;
+      root.querySelector<HTMLElement>('[data-wrap="pro"]')!.hidden = v.pctPro === 0;
+
+      const params = new URLSearchParams({ menu: v.menuId, summary: v.summaryText });
+      if (prefName) params.set('pref', prefName);
+      if (v.reqStatus === 'warn') params.set('check', '1');
+      const href = `/contact/?${params.toString()}`;
+      if (cta) cta.href = href;
+      if (stickyCta) stickyCta.href = href;
+      if (stickyTotal) stickyTotal.textContent = v.total;
+
+      if (fromUser) {
+        sendLog(v.permitType, state.support);
+      }
+    };
+
+    form.addEventListener('change', () => render(true));
+    render(false);
+
+    // モバイルで入力フォーム表示中かつ結果カードが画面外の時だけ下部バーを表示
+    if (sticky && resultBox && 'IntersectionObserver' in window) {
+      let formVisible = false;
+      let resultVisible = true;
+      const syncSticky = () => {
+        const isMobile = window.innerWidth < 820;
+        sticky.hidden = !(isMobile && formVisible && !resultVisible);
+      };
+      const ioForm = new IntersectionObserver((entries) => {
+        formVisible = entries[0]?.isIntersecting ?? false;
+        syncSticky();
+      }, { threshold: 0.1 });
+      const ioRes = new IntersectionObserver((entries) => {
+        resultVisible = entries[0]?.isIntersecting ?? false;
+        syncSticky();
+      }, { threshold: 0.15 });
+      ioForm.observe(form);
+      ioRes.observe(resultBox);
+      window.addEventListener('resize', syncSticky, { passive: true });
+    }
+  }
+</script>
+
+<style>
+  .psim { min-width: 0; }
+  .psim-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 16px; }
+  .psim-head h2 { margin: 0; font-size: clamp(19px, 2.4vw, 22px); font-weight: 800; }
+  .psim-head h2 span { color: var(--brand); }
+  .psim-badge { padding: 4px 12px; border-radius: 6px; background: var(--brand-soft); color: var(--brand); font-size: 14px; font-weight: 800; }
+  .psim-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+  .psim-inputs { display: grid; gap: 16px; }
+  .psim-inputs fieldset { margin: 0; padding: 0; border: 0; }
+  .psim-inputs legend { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: var(--ink); }
+  .psim-opts { display: grid; gap: 8px; grid-template-columns: 1fr; }
+  .psim-choice { position: relative; cursor: pointer; }
+  .psim-choice input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .psim-choice span { display: flex; min-height: 46px; align-items: center; justify-content: center; padding: 8px 12px; border: 1.5px solid var(--line-strong); border-radius: 9px; background: #fff; font-size: 15px; font-weight: 700; text-align: center; transition: all 0.12s ease; }
+  .psim-choice input:checked + span { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .psim-checks { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .psim-checks-title { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
+  .psim-checks label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-size: 15px; }
+  .psim-checks input { width: 20px; height: 20px; accent-color: var(--brand); flex: none; }
+
+  .psim-result { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08); }
+  .psim-r-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; padding: 13px 18px; background: #0f172a; color: #fff; font-size: 14px; font-weight: 800; }
+  .psim-r-sub { color: #fde68a; }
+  .psim-r-body { padding: 20px; }
+  .psim-price { display: block; font-size: clamp(28px, 3.4vw, 36px); font-weight: 900; line-height: 1.25; margin-bottom: 14px; }
+  .psim-bar-wrap { margin-bottom: 16px; }
+  .psim-bar { height: 12px; border-radius: 999px; overflow: hidden; display: flex; background: #e2e8f0; }
+  .psim-seg { height: 100%; transition: width 0.25s ease; }
+  .s1 { background: #1e3a8a; } .s2 { background: #3b82f6; } .s3 { background: #d97706; }
+  .psim-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 14px; color: var(--sub); }
+  .psim-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .psim-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+  .d1 { background: #1e3a8a; } .d2 { background: #3b82f6; } .d3 { background: #d97706; }
+  .psim-legend b { color: var(--ink); }
+  .psim-r-body dl { margin: 0 0 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .psim-r-body dl > div { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; font-size: 15px; }
+  .psim-r-body dt { color: var(--sub); margin: 0; }
+  .psim-r-body dd { margin: 0; font-weight: 800; text-align: right; }
+  .psim-req { margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; background: #f0f5ff; border-left: 4px solid var(--brand); font-size: 14px; line-height: 1.65; color: var(--ink); }
+  .psim-req[data-status="warn"] { background: var(--warn-bg); border-left-color: var(--warn-border); }
+  .psim-cta { width: 100%; }
+  .psim-note { margin: 10px 0 0; font-size: 14px; color: var(--sub); text-align: center; }
+
+  .psim-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #0f172a; color: #fff; border-top: 2px solid var(--brand); box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.25); padding: 10px 16px; }
+  .psim-sticky-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .psim-sticky-lbl { display: block; font-size: 13px; color: #bfdbfe; line-height: 1.2; }
+  .psim-sticky strong { font-size: 20px; font-weight: 900; color: #fff; }
+  .psim-sticky-btn { min-height: 44px; padding: 8px 16px; font-size: 15px; white-space: nowrap; }
+
+  @media (min-width: 640px) {
+    .psim-c-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .psim-c-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 820px) {
+    .psim-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GyoshuChecker from '../../components/GyoshuChecker.astro';
+import { SITE } from '../../lib/site';
+
+const faqs = [
+  {
+    q: '国家資格がなくても建設業許可は取れますか？',
+    a: 'はい、許可を受けたい業種について原則10年以上の実務経験（指定学科の高校卒は5年、大学卒は3年）を過去の契約書・請求書等で証明できれば、一般建設業の専任技術者になれます。',
+  },
+  {
+    q: '1人の専任技術者が複数業種を兼ねることはできますか？',
+    a: 'はい、1級建築施工管理技士や2級建築施工管理技士（仕上げ）のように複数業種に対応する資格をお持ちであれば、同じ営業所内で複数業種の専任技術者を兼任できます。',
+  },
+  {
+    q: '第二種電気工事士は合格直後から専任技術者になれますか？',
+    a: 'いいえ、第二種電気工事士は免状交付後に3年以上の電気工事実務経験が必要です。第一種電気工事士であれば免状交付のみで専任技術者になれます。',
+  },
+];
+
+const faqData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const breadcrumbData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: '無料ツール一覧', item: `${SITE.url}/tools/` },
+    { '@type': 'ListItem', position: 3, name: '建設業29業種・国家資格チェッカー', item: `${SITE.url}/tools/gyoshu-checker/` },
+  ],
+};
+---
+<Layout
+  title="建設業許可 29業種・保有国家資格チェッカー（専任技術者）"
+  description="1級/2級建築施工管理技士・土木施工管理技士・建築士・電気工事士など保有国家資格を選ぶだけで、専任技術者として一般・特定建設業を取得できる29業種を即座に判定します。"
+>
+  <main>
+    <section class="hero-band th">
+      <div class="frame">
+        <nav class="crumbs" aria-label="パンくずリスト">
+          <a href="/">ホーム</a><span>/</span><a href="/tools/">無料ツール</a><span>/</span><strong>29業種・資格チェッカー</strong>
+        </nav>
+        <span class="hero-badge">無料・登録不要</span>
+        <h1>建設業許可 29業種・保有国家資格チェッカー</h1>
+        <p>自社・社員の国家資格を選ぶだけで、専任技術者として一般建設業・特定建設業を取得できる対象業種を即時に一覧表示します。</p>
+      </div>
+    </section>
+
+    <section class="frame tw">
+      <div class="elevated-card tbox">
+        <GyoshuChecker variant="page" />
+      </div>
+
+      <div class="soft-card tfaq">
+        <h2>よくある質問（専任技術者と国家資格）</h2>
+        <dl>
+          {faqs.map((f) => (
+            <div><dt>Q. {f.q}</dt><dd>A. {f.a}</dd></div>
+          ))}
+        </dl>
+        <div class="tlinks">
+          <a class="action primary" href="/guides/kensetsu-requirements/">建設業許可の5つの要件ガイドを読む →</a>
+          <a class="action" href="/#simulator">建設業許可の費用を30秒診断する →</a>
+        </div>
+      </div>
+    </section>
+    <script type="application/ld+json" set:html={JSON.stringify(faqData).replace(/</g, '\\u003c')} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData).replace(/</g, '\\u003c')} />
+  </main>
+</Layout>
+
+<style>
+  .th { padding: 24px 0 64px; }
+  .th h1 { margin: 10px 0 8px; font-size: clamp(22px, 3vw, 31px); font-weight: 800; }
+  .th p { margin: 0; color: #e2e8f0; font-size: 16px; max-width: 720px; }
+  .tw { margin-top: -38px; padding-bottom: 56px; display: grid; gap: 24px; }
+  .tbox, .tfaq { padding: clamp(18px, 3vw, 30px); }
+  .tfaq h2 { margin: 0 0 14px; font-size: 20px; font-weight: 800; }
+  .tfaq dl { margin: 0 0 20px; display: grid; gap: 14px; }
+  .tfaq dt { font-weight: 800; margin-bottom: 4px; }
+  .tfaq dd { margin: 0; color: var(--sub); }
+  .tlinks { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+import { SITE } from '../lib/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title, description = SITE.defaultDescription, noindex = false } = Astro.props;
+const pageTitle = title.includes(SITE.brand) ? title : `${title}｜${SITE.brand}`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || SITE.url);
+---
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.brand} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    {SITE.gaMeasurementId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaMeasurementId}`} />
+        <script
+          is:inline
+          define:vars={{ gaId: SITE.gaMeasurementId }}
+        >
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', gaId);
+        </script>
+      </>
+    )}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main-content">本文へ移動</a>
+    <header class="mast">
+      <div class="frame mast-inner">
+        <a class="wordmark" href="/">
+          <svg aria-hidden="true" class="brand-mark-svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect x="4" y="10" width="13" height="13" rx="3" stroke="#1E3A8A" stroke-width="2.2" />
+            <rect x="11" y="5" width="13" height="13" rx="3" fill="#1E3A8A" />
+          </svg>
+          <span>{SITE.brand}</span>
+        </a>
+        <nav aria-label="主なメニュー">
+          <a class="wide-link" href="/tools/">無料診断ツール</a>
+          <a class="wide-link" href="/#prefectures">都道府県窓口</a>
+          <a class="wide-link" href="/guides/">許認可ガイド</a>
+          <a class="mast-pr" href="/contact/">無料相談</a>
+        </nav>
+      </div>
+    </header>
+
+    <div id="main-content" tabindex="-1">
+      <slot />
+    </div>
+
+    <footer class="foot">
+      <div class="frame foot-inner">
+        <div>
+          <strong>{SITE.brand}</strong>
+          <p>本サイトには一部プロモーション（PR）が含まれます。</p>
+          <p>国土交通省および各都道府県の公開一次資料に基づき情報を整理しています。</p>
+        </div>
+        <nav aria-label="サイト案内">
+          <a href="/tools/">無料ツール一覧</a>
+          <a href="/#prefectures">都道府県窓口</a>
+          <a href="/guides/">許認可ガイド</a>
+          <a href="/contact/">無料相談・見積もり</a>
+          <a href="/about/">運営者・編集方針</a>
+          <a href="/privacy/">プライバシーポリシー</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

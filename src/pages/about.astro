@@ -1,0 +1,73 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../lib/site';
+
+const breadcrumbData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: '運営者情報・編集方針', item: `${SITE.url}/about/` },
+  ],
+};
+---
+<Layout title="運営者情報・編集方針・免責事項" description={`${SITE.brand}の運営目的、一次資料の調査・公開基準、免責事項、プロモーション表記について案内しています。`}>
+  <main>
+    <div class="hero-band sh">
+      <div class="frame">
+        <nav class="crumbs" aria-label="パンくずリスト">
+          <a href="/">ホーム</a><span>/</span><strong>運営者情報・編集方針</strong>
+        </nav>
+        <h1>運営者情報・編集方針</h1>
+      </div>
+    </div>
+
+    <div class="frame sw">
+      <article class="soft-card sb">
+        <h2>1. 当サイトの運営目的</h2>
+        <p>{SITE.brand}は、建設業許可・産業廃棄物収集運搬業許可の取得や更新を検討している法人・個人事業主の方に向けて、要件診断・費用試算ツールと各都道府県の公式窓口データベースを無料で提供する情報ポータルです。</p>
+
+        <h2>2. 一次資料の確認・公開ゲート方針</h2>
+        <p>都道府県ごとの窓口・法定手数料・電子申請（JCIP）対応・申請の手引きリンクは、国土交通省および各都道府県の公式ウェブサイトを確認のうえ掲載しています。</p>
+        <p>法定手数料や電子申請の対応状況など必須項目が未確認の自治体は公開対象から除外し、確認完了日（公式HP確認日）を明示したページのみ公開しています。</p>
+        <p>自治体発行の手引きPDF・申請様式の再配布は行わず、必ず公式ページへの直リンクをご案内しています。</p>
+
+        <h2>3. 広告・プロモーション（PR）について</h2>
+        <p>当サイトでは、一部ページに行政書士事務所・許認可サポート事業者への相談導線（プロモーション・アフィリエイト・提携紹介）を含みます。</p>
+        <p>法定手数料や要件などの公的情報の記載は、提携の有無にかかわらず一次資料に基づき中立的に作成しています。</p>
+
+        <h2>4. 免責事項</h2>
+        <p>当サイトの診断ツール・試算結果・ガイド記事は一般的な制度および公表資料に基づく目安であり、個別の許可取得可否や最終的な行政書士報酬を保証するものではありません。</p>
+        <p>窓口の受付時間・予約ルール・手数料の納付方法（電子納付等）は自治体により改定される場合があるため、申請前には必ず管轄自治体の最新手引きまたは専門の行政書士へご確認ください。</p>
+
+        <h2>5. 運営者情報</h2>
+        <table>
+          <tbody>
+            <tr><th>サイト名</th><td>{SITE.brand}</td></tr>
+            <tr><th>サイトURL</th><td>{SITE.url}</td></tr>
+            <tr><th>主な対象領域</th><td>建設業許可・産業廃棄物収集運搬業許可・関連許認可手続き</td></tr>
+            <tr><th>お問い合わせ</th><td><a href="/contact/">お問い合わせ・掲載修正フォーム</a></td></tr>
+          </tbody>
+        </table>
+      </article>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData).replace(/</g, '\\u003c')} />
+  </main>
+</Layout>
+
+<style>
+  .sh { padding: 24px 0 44px; }
+  .sh h1 { margin: 8px 0 0; font-size: clamp(22px, 3vw, 30px); font-weight: 800; }
+  .sw { padding: 28px 0 56px; max-width: 860px; }
+  .sb { padding: clamp(20px, 4vw, 38px); }
+  .sb h2 { margin: 28px 0 12px; padding-left: 12px; border-left: 4px solid var(--brand); font-size: 20px; font-weight: 800; }
+  .sb h2:first-child { margin-top: 0; }
+  .sb p { margin: 0 0 12px; font-size: 16px; line-height: 1.8; }
+  .sb table { width: 100%; border-collapse: collapse; margin-top: 12px; border: 1px solid var(--line); }
+  .sb th, .sb td { padding: 12px 14px; border-top: 1px solid var(--line); text-align: left; }
+  .sb th { width: 180px; background: var(--surface); font-weight: 700; color: var(--sub); }
+  .sb a { color: var(--brand); font-weight: 700; }
+  @media (max-width: 639px) {
+    .sb tr, .sb th, .sb td { display: block; width: 100%; }
+  }
+</style>

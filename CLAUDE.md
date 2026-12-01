@@ -1,0 +1,103 @@
+# CLAUDE.md — 建設業・許認可ナビ（kensetsu-kyoka-portal）運用マスター指示書
+
+このファイルは、本リポジトリを **Claude / Claude Code** で引き継ぎ、運用・データ拡充・記事追加・マネタイズ改修を行うためのプロジェクト基準書です。作業前に必ず本書のルールを確認してください。
+
+---
+
+## 1. プロジェクト概要・事業ゴール
+- **事業モデル**：pSEO（47都道府県一次DB）× 無料診断ツール3本 × 専門ガイド記事による B2B 建設業・産廃許認可メディア
+- **収益目標**：単体で月商 50万円（行政書士への直リード卸 2〜3万円/件、または都道府県独占スポンサー枠 月額3〜5万円×10〜15県）
+- **技術構成**：Astro 5（Static SSG）＋ Tailwind CSS v4 ＋ TypeScript ＋ Cloudflare Pages（月額0円）＋ Cloudflare Pages Functions ＋ Cloudflare D1
+- **1ドメイン＝1リポジトリ**：将来のM&A売却時にそのまま譲渡できる独立構成を維持すること
+
+---
+
+## 2. 主要コマンド（Windows環境では `npm.cmd` 推奨）
+```bash
+npm.cmd install          # 依存インストール
+npm.cmd run dev          # ローカル開発サーバー（http://localhost:4321）
+npm.cmd run build        # 静的ビルド（dist/ 出力）
+npm.cmd run verify       # ビルド結果の自動検証（URL・サイトマップ・H1・リンク・JSON-LD・要確認漏洩）
+npm.cmd run check        # build + verify を一括実行（変更後は必ず通す）
+```
+※ Windows のサンドボックス環境等で Astro のテレメトリ書き込みエラー（`EPERM ... astro\Config`）が出る場合は、PowerShell で `$env:ASTRO_TELEMETRY_DISABLED="1"` を設定してから実行してください。
+
+### Cloudflare D1 コマンド
+```bash
+# D1データベース作成（初回のみ）
+npx wrangler d1 create kensetsu-kyoka-db
+
+# テーブル作成（ローカル / 本番）
+npx wrangler d1 execute kensetsu-kyoka-db --local --file=./db/schema.sql
+npx wrangler d1 execute kensetsu-kyoka-db --remote --file=./db/schema.sql
+
+# 受信した問い合わせリードの確認
+npx wrangler d1 execute kensetsu-kyoka-db --remote --command="SELECT id, created_at, prefecture, company, name, menus, status FROM leads ORDER BY id DESC LIMIT 20;"
+
+# 営業資料用：直近30日の都道府県別ツール実行数集計
+npx wrangler d1 execute kensetsu-kyoka-db --remote --command="SELECT COALESCE(NULLIF(prefecture,''),'全国/未指定') AS area, COUNT(*) AS runs, SUM(CASE WHEN support='pro' THEN 1 ELSE 0 END) AS pro_intent FROM sim_logs WHERE created_at >= datetime('now','-30 days') GROUP BY area ORDER BY runs DESC;"
+```
+
+---
+
+## 3. ディレクトリ構成と重要ファイル
+| パス | 役割 |
+| :--- | :--- |
+| `src/lib/site.ts` | ブランド名・本番ドメイン・GA4 ID の一元管理 |
+| `src/data/prefectures.json` | 全47都道府県の一次DB（初期：主要13都府県 `published` / 残り34県 `draft`） |
+| `src/data/sponsors.json` | 都道府県独占スポンサー行政書士枠（`active: true` で該当県ページに自動表示） |
+| `src/data/guides.ts` | 専門ガイド記事データ（初期4本） |
+| `src/lib/permit-simulator.ts` | 建設業許可 要件・費用30秒診断ロジック |
+| `src/lib/sanpai-simulator.ts` | 産廃収集運搬業 複数県申請・費用計算ロジック |
+| `src/lib/gyoshu-checker.ts` | 建設業29業種・保有国家資格チェッカーロジック |
+| `functions/api/contact.ts` | 相談フォーム送信API（D1 `leads` 保存＋Webhook即時通知） |
+| `functions/api/log-sim.ts` | 無料ツール匿名利用ログAPI（D1 `sim_logs` 保存） |
+| `public/_redirects` | `/go/consult/` 等の外部ASP・提携先リダイレクト一元管理 |
+| `public/_headers` | `*.pages.dev` のみ `noindex` 付与＋セキュリティヘッダ |
+| `scripts/check-build.mjs` | 公開ゲート・サイトマップ・リンク切れ・JSON-LDの自動検証 |
+| `docs/HANDOFF-AND-SETUP.md` | 移行手順・ユーザー準備物・Cloudflare/D1/GSC初期設定 |
+| `docs/SALES-AND-ADS-PLAYBOOK.md` | 行政書士「1件無料お渡し営業」＆日予算1,000円検索広告の実行書 |
+| `docs/PREFECTURE-RESEARCH-CHECKLIST.md` | 残り34府県の一次確認＆公開化チェックリスト |
+
+---
+
+## 4. 絶対に破ってはならない5つのルール
+
+### ① 公開ゲート厳守（低品質・推測データを絶対に公開しない）
+- `src/data/prefectures.json` に都道府県を追加・更新するときは、必ず**該当都道府県の公式ホームページを一次確認**してから入力する。
+- 必須項目（`fee_new`, `electronic_apply`, `department`, `official_url`）に空欄や `要確認` / `公式HPに明記なし` があるレコードは `status: "draft"` のままにする。
+- 役所の手引きPDFや申請様式ファイルを本リポジトリ内に再配布しない。必ず公式URLへ `target="_blank" rel="noopener"` で直リンクする。
+- リンクボタンの文言に「PDF」は使わず、**「開く」** に統一する（例：`申請の手引きを開く ↗`）。
+
+### ② デザインシステム（WCAG AA+・非平坦UI・16px/48px基準）
+- ページ背景 `#F4F6FA`、濃紺ヒーロー帯 `#0F2350 → #193575`、プライマリ公式紺 `#1E3A8A`、CTAボタンのみオレンジ `#C74F00`（Hover `#A64100`）。
+- 本文は `16px` 以上、補助ラベル・注記も `14px` 以上（`12px` 以下の極小文字を使わない）。
+- すべての主要ボタン・リンク・フォーム入力欄は高さ `44px〜48px` 以上。
+- **PR表記ルール**：記事冒頭とフッターで明示し、**ボタン文言・見出し・固定バーに `(PR)` は入れない**。CTAボタン直下に控えめな注記 `※PRを含みます。` のみ配置する。
+
+### ③ 記事執筆ルール（`src/data/guides.ts`）
+- **本文は必ず1文ごと（句点ごと）に改行**し、配列の1要素＝1文（1 `<p>`）として記述する。
+- H2直下にいきなりH3を置かず、必ず `lead` 配列で1〜2文の導入文を入れる。
+- 記事冒頭に `summary`（結論3点）を入れ、途中に3つの無料ツールのうち関連する1本（`embedTool`）を埋め込む。
+- 地名入りKW（例：「埼玉県 建設業許可 手引き」）のブログ記事は作らない（`/prefectures/{pref_slug}/` とカニバリするため）。
+
+### ④ 本番ドメイン切替時に必ず更新する4ファイル
+独自ドメインを取得したら、仮ドメイン `https://kensetsu-kyoka-navi.com` を以下の4か所で一括置換すること：
+1. `astro.config.mjs`（`site`）
+2. `src/lib/site.ts`（`SITE.url`）
+3. `public/robots.txt`（`Sitemap:`）
+4. `scripts/check-build.mjs`（フォールバック `origin`）
+
+### ⑤ 変更後の必須チェック
+データ更新・記事追加・UI修正を行った後は、必ず以下を実行し `✅ 検証成功` を確認してからコミット・デプロイすること：
+```bash
+npm.cmd run check
+```
+
+---
+
+## 5. Claude での典型的な運用タスク例
+- **残り34府県の公開拡充**：「`docs/PREFECTURE-RESEARCH-CHECKLIST.md` の未確認リストから5県選び、公式HPを一次確認して `src/data/prefectures.json` を `published` に更新し、`npm.cmd run check` を通して」
+- **新規ガイド記事追加**：「`src/data/guides.ts` に『決算変更届の書き方と期限』の記事をCLAUDE.mdの1文改行ルールで追加し、`npm.cmd run check` を通して」
+- **地域独占スポンサー枠の掲載**：「`src/data/sponsors.json` に大阪府の提携行政書士（`pref_slug: "osaka"`, `active: true`）を追加し、`public/_redirects` の `/go/sponsor-osaka/` を更新して」
+- **他ジャンル（空き家解体・民泊）への横展開**：本リポジトリを別フォルダに複製し、`src/data/` と `src/lib/` のみ差し替える。

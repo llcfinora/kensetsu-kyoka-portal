@@ -1,0 +1,76 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { SITE } from '../../lib/site';
+
+const breadcrumbData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: '無料診断ツール一覧', item: `${SITE.url}/tools/` },
+  ],
+};
+---
+<Layout
+  title="建設業・産廃許認可の無料診断・試算ツール一覧"
+  description="建設業許可の要件・費用30秒診断、産廃収集運搬業許可の複数県費用シミュレーター、建設業29業種・国家資格チェッカーをすべて無料で登録不要で使えます。"
+>
+  <main>
+    <section class="hero-band th">
+      <div class="frame">
+        <nav class="crumbs" aria-label="パンくずリスト">
+          <a href="/">ホーム</a><span>/</span><strong>無料診断ツール一覧</strong>
+        </nav>
+        <span class="hero-badge">無料・登録不要</span>
+        <h1>建設業・産廃許認可の無料診断ツール一覧</h1>
+        <p>許可区分・法定手数料・複数県申請コスト・保有資格から取れる業種を、30秒で即時確認できます。</p>
+      </div>
+    </section>
+
+    <section class="frame tw">
+      <div class="tgrid">
+        <a href="/#simulator" class="elevated-card tcard">
+          <div>
+            <span class="tbadge">建設業許可</span>
+            <h2>建設業許可 要件・費用30秒診断</h2>
+            <p>知事許可・大臣許可、一般・特定、新規・更新・業種追加の法定手数料と行政書士報酬目安、3大要件を一括判定します。</p>
+          </div>
+          <span class="tlink">30秒診断を使う →</span>
+        </a>
+
+        <a href="/tools/sanpai-cost/" class="elevated-card tcard">
+          <div>
+            <span class="tbadge">産廃収集運搬</span>
+            <h2>産廃許可 複数県申請・費用シミュレーター</h2>
+            <p>申請する都道府県・政令市の数（1〜10自治体）と積替え保管・講習会受講状況から、総額と内訳構成比を即時試算します。</p>
+          </div>
+          <span class="tlink">産廃費用を試算する →</span>
+        </a>
+
+        <a href="/tools/gyoshu-checker/" class="elevated-card tcard">
+          <div>
+            <span class="tbadge">29業種・資格</span>
+            <h2>建設業29業種・保有国家資格チェッカー</h2>
+            <p>1級/2級施工管理技士・建築士・電気工事士など複数資格を選択し、専任技術者として一般・特定で取得できる業種を可視化します。</p>
+          </div>
+          <span class="tlink">保有資格をチェックする →</span>
+        </a>
+      </div>
+    </section>
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData).replace(/</g, '\\u003c')} />
+  </main>
+</Layout>
+
+<style>
+  .th { padding: 24px 0 56px; }
+  .th h1 { margin: 10px 0 8px; font-size: clamp(22px, 3vw, 31px); font-weight: 800; }
+  .th p { margin: 0; color: #e2e8f0; font-size: 16px; }
+  .tw { margin-top: -32px; padding-bottom: 56px; }
+  .tgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+  .tcard { display: flex; flex-direction: column; justify-content: space-between; padding: 24px; text-decoration: none; color: var(--ink); transition: transform 0.15s ease; }
+  .tcard:hover { transform: translateY(-2px); }
+  .tbadge { display: inline-block; padding: 3px 10px; border-radius: 5px; background: var(--brand-soft); color: var(--brand); font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+  .tcard h2 { margin: 0 0 10px; font-size: 20px; font-weight: 800; line-height: 1.4; }
+  .tcard p { margin: 0; font-size: 15px; color: var(--sub); }
+  .tlink { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; font-weight: 800; color: var(--brand); }
+</style>

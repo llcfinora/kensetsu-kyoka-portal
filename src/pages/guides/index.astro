@@ -1,0 +1,61 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { permitGuides } from '../../data/guides';
+import { SITE } from '../../lib/site';
+
+const breadcrumbData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: '建設業・許認可ガイド一覧', item: `${SITE.url}/guides/` },
+  ],
+};
+---
+<Layout
+  title="建設業・産廃許認可ガイド一覧"
+  description="建設業許可の費用相場・5つの要件・必要書類と電子申請（JCIP）・産廃収集運搬業許可の複数県申請ルールなど、一次資料ベースの実務ガイド一覧です。"
+>
+  <main>
+    <section class="hero-band g-hero">
+      <div class="frame">
+        <nav class="crumbs" aria-label="パンくずリスト">
+          <a href="/">ホーム</a><span>/</span><strong>建設業・許認可ガイド</strong>
+        </nav>
+        <span class="hero-badge">実務ガイド・一次資料ベース</span>
+        <h1>建設業・産廃許認可ガイド一覧</h1>
+        <p>建設業許可や産廃許可の費用・要件・電子申請（JCIP）の進め方を、無料試算ツールつきで解説しています。</p>
+      </div>
+    </section>
+
+    <section class="frame g-wrap">
+      <div class="g-grid">
+        {permitGuides.map((g) => (
+          <a href={`/guides/${g.slug}/`} class="soft-card g-card">
+            <div>
+              <span class="g-cat">{g.category}</span>
+              <h2>{g.title}</h2>
+              <p>{g.description}</p>
+            </div>
+            <strong>記事を読む（約{g.readTime}） →</strong>
+          </a>
+        ))}
+      </div>
+    </section>
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData).replace(/</g, '\\u003c')} />
+  </main>
+</Layout>
+
+<style>
+  .g-hero { padding: 24px 0 44px; }
+  .g-hero h1 { margin: 10px 0 8px; font-size: clamp(22px, 3vw, 30px); font-weight: 800; }
+  .g-hero p { margin: 0; color: #e2e8f0; font-size: 16px; }
+  .g-wrap { padding-top: 28px; padding-bottom: 56px; }
+  .g-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+  .g-card { display: flex; flex-direction: column; justify-content: space-between; padding: 22px; text-decoration: none; color: var(--ink); transition: border-color 0.15s ease; }
+  .g-card:hover { border-color: var(--brand); }
+  .g-cat { display: inline-block; align-self: flex-start; padding: 3px 10px; border-radius: 5px; background: var(--brand-soft); color: var(--brand); font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+  .g-card h2 { margin: 0 0 8px; font-size: 18px; font-weight: 800; line-height: 1.45; }
+  .g-card p { margin: 0; font-size: 15px; color: var(--sub); }
+  .g-card strong { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--brand); font-size: 14px; }
+</style>

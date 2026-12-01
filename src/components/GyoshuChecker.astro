@@ -1,0 +1,179 @@
+---
+import { all29Trades, qualificationRules } from '../lib/gyoshu-checker';
+
+interface Props {
+  variant?: 'page' | 'guide';
+}
+const { variant = 'page' } = Astro.props;
+const categories = ['施工管理', '建築・電気・管', '技能検定・その他'] as const;
+---
+<section class="gchk" data-gyoshu-checker aria-label="建設業29業種・保有国家資格チェッカー">
+  {variant === 'page' && (
+    <div class="gchk-head">
+      <h2>保有資格から取れる<span>建設業29業種</span>チェッカー</h2>
+      <span class="gchk-badge">複数資格の同時チェック対応</span>
+    </div>
+  )}
+
+  <div class="gchk-layout">
+    <div class="gchk-picker">
+      <p class="gchk-lead">自社・スタッフがお持ちの国家資格を選ぶと、専任技術者として許可を取得できる業種（一般・特定）が即座にハイライトされます。</p>
+      {categories.map((cat) => (
+        <div class="gchk-cat-group">
+          <h3>{cat}</h3>
+          <div class="gchk-qual-grid">
+            {qualificationRules
+              .filter((q) => q.category === cat)
+              .map((q) => (
+                <label class="gchk-qual-item">
+                  <input type="checkbox" name="qual" value={q.id} />
+                  <span>{q.name}</span>
+                </label>
+              ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="gchk-result">
+      <div class="gchk-r-head">
+        <span>取得可能な建設業種</span>
+        <span class="gchk-r-count"><strong data-out="count">0</strong> / 29業種</span>
+      </div>
+      <div class="gchk-r-body">
+        <div class="gchk-legend">
+          <span><i class="lg-spec"></i>一般・特定どちらも可</span>
+          <span><i class="lg-gen"></i>一般建設業で可</span>
+          <span><i class="lg-none"></i>未該当（実務10年等で検討）</span>
+        </div>
+
+        <ul class="gchk-trades" data-trades>
+          {all29Trades.map((trade) => (
+            <li data-trade={trade} data-level="none">{trade}</li>
+          ))}
+        </ul>
+
+        <div class="gchk-notes" data-notes>
+          資格を1つ以上選ぶと、該当業種と実務上の注意点が表示されます。
+        </div>
+
+        <a class="cta-btn gchk-cta" data-cta href="/contact/?menu=check">
+          この資格構成で許可要件を無料相談する
+        </a>
+        <p class="gchk-note-foot">※PRを含みます。選択した資格は相談フォームへ引き継げます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { qualificationRules } from '../lib/gyoshu-checker';
+
+  const ruleMap = new Map(qualificationRules.map((q) => [q.id, q]));
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-gyoshu-checker]')) {
+    const checkboxes = root.querySelectorAll<HTMLInputElement>('input[name="qual"]');
+    const countEl = root.querySelector<HTMLElement>('[data-out="count"]')!;
+    const tradeEls = root.querySelectorAll<HTMLLIElement>('[data-trade]');
+    const notesEl = root.querySelector<HTMLElement>('[data-notes]')!;
+    const cta = root.querySelector<HTMLAnchorElement>('[data-cta]')!;
+    let logged = false;
+
+    const update = (fromUser = false) => {
+      const selected = Array.from(checkboxes)
+        .filter((cb) => cb.checked)
+        .map((cb) => ruleMap.get(cb.value))
+        .filter((v): v is NonNullable<typeof v> => Boolean(v));
+
+      const genSet = new Set<string>();
+      const specSet = new Set<string>();
+      for (const r of selected) {
+        r.generalTrades.forEach((t) => genSet.add(t));
+        r.specialTrades.forEach((t) => specSet.add(t));
+      }
+
+      for (const li of tradeEls) {
+        const name = li.dataset.trade || '';
+        if (specSet.has(name)) li.dataset.level = 'spec';
+        else if (genSet.has(name)) li.dataset.level = 'gen';
+        else li.dataset.level = 'none';
+      }
+
+      countEl.textContent = String(genSet.size);
+
+      if (selected.length === 0) {
+        notesEl.textContent = '資格を1つ以上選ぶと、該当業種と実務上の注意点が表示されます。';
+        cta.href = '/contact/?menu=check';
+      } else {
+        notesEl.innerHTML = selected
+          .map((s) => `<p><strong>${s.name}：</strong>${s.note}</p>`)
+          .join('');
+        const summary = `保有資格：${selected.map((s) => s.name).join('・')}｜該当業種（${genSet.size}業種）：${Array.from(genSet).join('・')}`;
+        const params = new URLSearchParams({ menu: 'new-governor', summary });
+        cta.href = `/contact/?${params.toString()}`;
+
+        if (fromUser && !logged) {
+          logged = true;
+          const body = JSON.stringify({
+            tool_type: 'gyoshu',
+            prefecture: '',
+            permit_type: `${genSet.size}業種該当`,
+            support: 'pro',
+            page_path: location.pathname,
+          });
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon('/api/log-sim', new Blob([body], { type: 'application/json' }));
+          }
+        }
+      }
+    };
+
+    checkboxes.forEach((cb) => cb.addEventListener('change', () => update(true)));
+    update(false);
+  }
+</script>
+
+<style>
+  .gchk { min-width: 0; }
+  .gchk-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 16px; }
+  .gchk-head h2 { margin: 0; font-size: clamp(19px, 2.4vw, 22px); font-weight: 800; }
+  .gchk-head h2 span { color: var(--brand); }
+  .gchk-badge { padding: 4px 12px; border-radius: 6px; background: var(--brand-soft); color: var(--brand); font-size: 14px; font-weight: 800; }
+  .gchk-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+  .gchk-lead { margin: 0 0 14px; font-size: 15px; color: var(--sub); }
+  .gchk-cat-group { margin-bottom: 16px; }
+  .gchk-cat-group h3 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--brand); }
+  .gchk-qual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+  .gchk-qual-item { position: relative; cursor: pointer; }
+  .gchk-qual-item input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .gchk-qual-item span { display: flex; align-items: center; min-height: 46px; padding: 8px 12px; border: 1.5px solid var(--line-strong); border-radius: 9px; background: #fff; font-size: 14px; font-weight: 700; line-height: 1.4; }
+  .gchk-qual-item input:checked + span { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+  .gchk-result { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08); }
+  .gchk-r-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 13px 18px; background: #0f172a; color: #fff; font-size: 14px; font-weight: 800; }
+  .gchk-r-count { color: #fde68a; font-size: 15px; }
+  .gchk-r-count strong { font-size: 22px; }
+  .gchk-r-body { padding: 18px; }
+  .gchk-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 14px; color: var(--sub); margin-bottom: 14px; }
+  .gchk-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .gchk-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+  .lg-spec { background: #1e3a8a; }
+  .lg-gen { background: #dbeafe; border: 1.5px solid #1e3a8a; }
+  .lg-none { background: #f1f5f9; border: 1px solid #cbd5e1; }
+
+  .gchk-trades { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .gchk-trades li { padding: 6px 10px; border-radius: 6px; font-size: 14px; font-weight: 700; transition: all 0.15s ease; }
+  .gchk-trades li[data-level="none"] { background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; }
+  .gchk-trades li[data-level="gen"] { background: #dbeafe; color: #1e3a8a; border: 1.5px solid #1e3a8a; }
+  .gchk-trades li[data-level="spec"] { background: #1e3a8a; color: #fff; border: 1.5px solid #1e3a8a; }
+
+  .gchk-notes { padding: 12px 14px; border-radius: 10px; background: #f0f5ff; border-left: 4px solid var(--brand); font-size: 14px; line-height: 1.65; margin-bottom: 16px; display: grid; gap: 6px; }
+  .gchk-notes :global(p) { margin: 0; }
+  .gchk-cta { width: 100%; }
+  .gchk-note-foot { margin: 10px 0 0; font-size: 14px; color: var(--sub); text-align: center; }
+
+  @media (min-width: 900px) {
+    .gchk-layout { grid-template-columns: minmax(0, 6.5fr) minmax(0, 5.5fr); }
+    .gchk-result { position: sticky; top: 20px; }
+  }
+</style>

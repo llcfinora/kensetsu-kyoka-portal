@@ -1,0 +1,8 @@
+# 外部遷移（ASP / 提携行政書士 / 直リンク）一元管理
+# 1行書き換えるだけでサイト全体の誘導先を切り替え可能。
+# 本番でASPや提携先URLが決まったら、下記を実URLへ差し替える。
+
+/go/consult/ /contact/ 302
+/go/sanpai/ /contact/?menu=sanpai 302
+/go/sponsor-tokyo/ /contact/?pref=東京都 302
+/go/sponsor-osaka/ /contact/?pref=大阪府 302

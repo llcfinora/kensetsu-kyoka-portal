@@ -1,0 +1,238 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PermitSimulator from '../components/PermitSimulator.astro';
+import { publishedPrefectures } from '../lib/prefectures';
+import { permitGuides } from '../data/guides';
+import { SITE } from '../lib/site';
+
+const quickPrefs = publishedPrefectures.slice(0, 6);
+---
+<Layout title="建設業許可の要件・費用30秒診断と都道府県窓口・電子申請（JCIP）">
+  <main>
+    <section class="hero-band top-hero">
+      <div class="frame">
+        <div class="top-meta">
+          <span class="hero-badge">無料・登録不要</span>
+          <span class="hero-meta">一次確認済み {publishedPrefectures.length}都道府県DB ＋ 3つの無料診断ツール</span>
+        </div>
+        <h1>建設業許可の要件・費用30秒診断と、都道府県窓口</h1>
+        <p class="top-lead">
+          営業所の範囲・許可区分・申請種類を選ぶだけで、法定手数料と行政書士報酬の目安を30秒診断。<br />
+          都道府県ごとの担当窓口・電子申請（JCIP）・公式手引きや、産廃許可・29業種資格チェックもまとめて確認できます。
+        </p>
+      </div>
+    </section>
+
+    <section class="ws-wrap">
+      <div class="frame">
+        <div class="elevated-card ws-card">
+          <div class="tabs" role="tablist" id="prefectures">
+            <button type="button" role="tab" id="t-sim" aria-selected="true" aria-controls="p-sim">
+              ① 30秒で要件・費用診断
+            </button>
+            <button type="button" role="tab" id="t-pref" aria-selected="false" aria-controls="p-pref" tabindex="-1">
+              ② 都道府県の窓口を探す（{publishedPrefectures.length}都府県）
+            </button>
+          </div>
+
+          <section id="p-sim" class="panel" role="tabpanel" aria-labelledby="t-sim">
+            <PermitSimulator variant="top" />
+          </section>
+
+          <section id="p-pref" class="panel" role="tabpanel" aria-labelledby="t-pref" hidden>
+            <div class="pref-head">
+              <h2>都道府県別の建設業許可 窓口・手引き一覧</h2>
+              <p>営業所がある都道府県を選ぶと、担当課・法定手数料・JCIP電子申請・公式手引きリンクを確認できます。</p>
+            </div>
+
+            <div class="pref-search-bar">
+              <label for="pref-filter" class="sr-only">都道府県名またはひらがなで絞り込み</label>
+              <input
+                id="pref-filter"
+                type="search"
+                placeholder="例：東京、おおさか、愛知、福岡..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="quick-links" aria-label="主要エリア">
+              <span>主要エリア：</span>
+              {quickPrefs.map((p) => (
+                <a href={`/prefectures/${p.pref_slug}/`}>{p.prefecture}</a>
+              ))}
+            </div>
+
+            <ul class="pref-grid" id="pref-list">
+              {publishedPrefectures.map((p) => (
+                <li data-search={`${p.prefecture} ${p.pref_kana} ${p.region}`}>
+                  <a href={`/prefectures/${p.pref_slug}/`}>
+                    <div>
+                      <strong>{p.prefecture}</strong>
+                      <span>知事新規 9万円 ／ JCIP対応</span>
+                    </div>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div id="pref-empty" class="pref-empty" hidden>
+              <p><strong>該当する都道府県は現在一次確認中（順次公開予定）です。</strong></p>
+              <p>お急ぎの場合は、以下の3つの方法ですぐに確認・相談できます。</p>
+              <div class="pref-empty-actions">
+                <button type="button" class="action primary" id="empty-to-sim">① 30秒で要件・費用を診断する</button>
+                <a class="action" href="/contact/">② 営業所の都道府県で無料相談する</a>
+                <a class="action" href={SITE.jcipUrl} target="_blank" rel="noopener">③ 国交省JCIPを開く ↗</a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="tools-band">
+      <div class="frame">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">FREE TOOLS</span>
+            <h2>許認可の無料診断・試算ツール</h2>
+          </div>
+          <a href="/tools/" class="more-link">ツール一覧を見る →</a>
+        </div>
+
+        <div class="tools-grid">
+          <a href="/#simulator" class="soft-card t-card">
+            <span class="t-cat">建設業許可</span>
+            <h3>建設業許可 要件・費用30秒診断</h3>
+            <p>知事・大臣・一般・特定・新規/更新の法定手数料と報酬目安、3大要件をまとめて試算します。</p>
+            <strong>このページ上部で使う →</strong>
+          </a>
+          <a href="/tools/sanpai-cost/" class="soft-card t-card">
+            <span class="t-cat">産廃収集運搬</span>
+            <h3>産廃許可 複数県申請・費用シミュレーター</h3>
+            <p>積込地＋荷降地の自治体数から、法定手数料（8.1万円/県）と講習会・報酬総額を即計算します。</p>
+            <strong>無料で試算する →</strong>
+          </a>
+          <a href="/tools/gyoshu-checker/" class="soft-card t-card">
+            <span class="t-cat">29業種・資格</span>
+            <h3>建設業29業種・保有国家資格チェッカー</h3>
+            <p>施工管理技士・建築士・電気工事士など保有資格から専任技術者になれる業種を一覧判定します。</p>
+            <strong>資格をチェックする →</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="guides-band">
+      <div class="frame">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">GUIDES</span>
+            <h2>建設業・産廃許認可の実務ガイド</h2>
+          </div>
+          <a href="/guides/" class="more-link">ガイド一覧を見る →</a>
+        </div>
+
+        <div class="guides-grid">
+          {permitGuides.map((g) => (
+            <a href={`/guides/${g.slug}/`} class="soft-card g-card">
+              <div>
+                <span class="g-cat">{g.category}</span>
+                <h3>{g.title}</h3>
+                <p>{g.summary[0]}</p>
+              </div>
+              <span class="g-link">記事を読む（約{g.readTime}） →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  const tSim = document.getElementById('t-sim') as HTMLButtonElement;
+  const tPref = document.getElementById('t-pref') as HTMLButtonElement;
+  const pSim = document.getElementById('p-sim')!;
+  const pPref = document.getElementById('p-pref')!;
+  const filterInput = document.getElementById('pref-filter') as HTMLInputElement | null;
+  const prefItems = document.querySelectorAll<HTMLLIElement>('#pref-list li');
+  const emptyBox = document.getElementById('pref-empty');
+  const emptyToSim = document.getElementById('empty-to-sim');
+
+  const show = (sim: boolean) => {
+    pSim.hidden = !sim;
+    pPref.hidden = sim;
+    tSim.setAttribute('aria-selected', String(sim));
+    tPref.setAttribute('aria-selected', String(!sim));
+    tSim.tabIndex = sim ? 0 : -1;
+    tPref.tabIndex = sim ? -1 : 0;
+  };
+
+  tSim.addEventListener('click', () => show(true));
+  tPref.addEventListener('click', () => show(false));
+  emptyToSim?.addEventListener('click', () => show(true));
+
+  if (location.hash === '#prefectures') show(false);
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#prefectures') show(false);
+    if (location.hash === '#simulator') show(true);
+  });
+
+  filterInput?.addEventListener('input', () => {
+    const q = filterInput.value.trim().toLowerCase();
+    let visible = 0;
+    for (const li of prefItems) {
+      const target = (li.dataset.search || '').toLowerCase();
+      const matched = !q || target.includes(q);
+      li.hidden = !matched;
+      if (matched) visible++;
+    }
+    if (emptyBox) emptyBox.hidden = visible > 0;
+  });
+</script>
+
+<style>
+  .top-hero { padding: 28px 0 88px; }
+  .top-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .top-hero h1 { margin: 0 0 10px; font-size: clamp(23px, 3.4vw, 33px); font-weight: 800; line-height: 1.32; color: #fff; }
+  .top-lead { margin: 0; font-size: 16px; line-height: 1.75; color: #e2e8f0; max-width: 760px; }
+  .ws-wrap { margin-top: -58px; padding-bottom: 44px; }
+  .ws-card { overflow: hidden; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .tabs button { min-height: 54px; padding: 8px 8px; font-size: 15px; font-weight: 700; color: var(--sub); background: transparent; border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
+  .tabs button[aria-selected=true] { background: #fff; color: var(--brand); border-bottom-color: var(--brand); font-weight: 800; }
+  .panel { padding: clamp(18px, 3vw, 30px); }
+
+  .pref-head h2 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
+  .pref-head p { margin: 0 0 14px; font-size: 15px; color: var(--sub); }
+  .pref-search-bar { margin-bottom: 12px; }
+  .pref-search-bar input { width: 100%; max-width: 440px; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--line-strong); border-radius: 10px; font: inherit; font-size: 16px; background: #fff; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .quick-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; font-size: 14px; color: var(--sub); }
+  .quick-links a { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 12px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-weight: 700; text-decoration: none; }
+  .quick-links a:hover { background: var(--brand); color: #fff; }
+  .pref-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .pref-grid a { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-decoration: none; color: var(--ink); min-height: 62px; transition: border-color 0.15s ease, background-color 0.15s ease; }
+  .pref-grid a:hover { border-color: var(--brand); background: var(--brand-soft); }
+  .pref-grid strong { display: block; font-size: 17px; color: var(--brand); }
+  .pref-grid span { font-size: 14px; color: var(--sub); }
+  .pref-empty { padding: 20px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); margin-top: 12px; }
+  .pref-empty p { margin: 0 0 8px; font-size: 15px; }
+  .pref-empty-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+  .tools-band { padding: 10px 0 48px; }
+  .guides-band { background: #fff; border-top: 1px solid var(--line); padding: 44px 0 56px; }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
+  .eyebrow { display: block; font-size: 14px; font-weight: 800; letter-spacing: 0.08em; color: var(--brand); margin-bottom: 4px; }
+  .sec-head h2 { margin: 0; font-size: 22px; font-weight: 800; }
+  .more-link { font-size: 14px; font-weight: 800; color: var(--brand); text-decoration: underline; }
+
+  .tools-grid, .guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .t-card, .g-card { display: flex; flex-direction: column; justify-content: space-between; padding: 22px; text-decoration: none; color: var(--ink); transition: border-color 0.15s ease, transform 0.15s ease; }
+  .t-card:hover, .g-card:hover { border-color: var(--brand); transform: translateY(-2px); }
+  .t-cat, .g-cat { display: inline-block; align-self: flex-start; padding: 3px 10px; border-radius: 5px; background: var(--brand-soft); color: var(--brand); font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+  .t-card h3, .g-card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; line-height: 1.45; }
+  .t-card p, .g-card p { margin: 0; font-size: 15px; color: var(--sub); }
+  .t-card strong, .g-link { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 800; color: var(--brand); }
+</style>

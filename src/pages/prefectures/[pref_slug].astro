@@ -1,0 +1,303 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PermitSimulator from '../../components/PermitSimulator.astro';
+import {
+  getRelatedPrefectures,
+  getSponsorByPrefSlug,
+  publishedPrefectures,
+  type PermitPrefecture,
+} from '../../lib/prefectures';
+import { permitGuides } from '../../data/guides';
+import { SITE } from '../../lib/site';
+
+export function getStaticPaths() {
+  return publishedPrefectures.map((pref) => ({
+    params: { pref_slug: pref.pref_slug },
+    props: { pref },
+  }));
+}
+
+interface Props {
+  pref: PermitPrefecture;
+}
+
+const { pref } = Astro.props;
+const sponsor = getSponsorByPrefSlug(pref.pref_slug);
+const relatedPrefs = getRelatedPrefectures(pref, 6);
+const title = `${pref.prefecture}の建設業許可申請｜窓口・法定手数料・電子申請（JCIP）・手引き`;
+
+const faqs = [
+  {
+    q: `${pref.prefecture}の建設業許可（知事・新規）の法定手数料はいくらですか？`,
+    a: `${pref.fee_new}です。5年ごとの更新申請・業種追加申請の法定手数料は${pref.fee_renew}となります。`,
+  },
+  {
+    q: `${pref.prefecture}は建設業許可の電子申請（JCIP）に対応していますか？`,
+    a: `${pref.electronic_apply}です。事前にGビズIDプライムを取得することで、オンラインで新規・更新・決算変更届を提出できます。`,
+  },
+  {
+    q: `${pref.prefecture}の建設業許可の担当窓口はどこですか？`,
+    a: `${pref.department}（${pref.address}／電話：${pref.phone}）です。営業所所在地によって管轄の土木事務所・建設事務所・振興局が窓口になる場合は最新手引きをご確認ください。`,
+  },
+];
+
+const faqData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
+const breadcrumbData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: `${pref.prefecture}の建設業許可`, item: `${SITE.url}/prefectures/${pref.pref_slug}/` },
+  ],
+};
+---
+<Layout
+  title={title}
+  description={`${pref.prefecture}の建設業許可申請について、担当窓口（${pref.department}）・法定手数料・電子申請（JCIP）対応・公式手引きリンクと30秒要件診断をまとめています。`}
+>
+  <main>
+    <div class="hero-band pref-hero">
+      <div class="frame">
+        <nav class="crumbs" aria-label="パンくずリスト">
+          <a href="/">ホーム</a><span>/</span><a href="/#prefectures">都道府県窓口</a><span>/</span><strong>{pref.prefecture}</strong>
+        </nav>
+        <div class="pref-hero-row">
+          <h1>{title}</h1>
+          <span class="hero-badge">公式HP確認：{pref.verified_date}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame pref-body">
+      <!-- 2. オーバーラップ立体「答えカード」 -->
+      <div class="elevated-card pref-answer-card">
+        <dl class="ans-grid">
+          <div class="ans-main">
+            <dt>知事許可（新規）法定手数料</dt>
+            <dd><span class="price-marker">{pref.fee_new}</span></dd>
+          </div>
+          <div>
+            <dt>電子申請（JCIP）</dt>
+            <dd>{pref.electronic_apply}</dd>
+          </div>
+        </dl>
+        <div class="ans-actions">
+          <a class="action primary" href={pref.guidebook_url} target="_blank" rel="noopener">
+            {pref.prefecture}の申請手引きを開く ↗
+          </a>
+          <a class="action" href={`tel:${pref.phone.replace(/-/g, '')}`}>
+            窓口に電話する（{pref.phone}）
+          </a>
+        </div>
+      </div>
+
+      <!-- 地域独占スポンサー行政書士枠（契約済みエリアのみ自動表示） -->
+      {sponsor && (
+        <section class="sponsor-card" aria-label={`${pref.prefecture}の推奨行政書士事務所`}>
+          <div class="sp-top">
+            <span class="sp-badge">{pref.prefecture} 対応パートナー事務所</span>
+            <span class="sp-area">{sponsor.area_label}</span>
+          </div>
+          <h2>{sponsor.office_name}</h2>
+          <p>{sponsor.catchphrase}</p>
+          <div class="sp-foot">
+            <span class="sp-fee">報酬目安：{sponsor.fee_guide}</span>
+            <a class="cta-btn" href={sponsor.cta_url}>{sponsor.cta_label} →</a>
+          </div>
+          <p class="sp-note">※PRを含みます。</p>
+        </section>
+      )}
+
+      <!-- 3. 申請方法に応じた行動分岐 -->
+      <section class="soft-card pref-branch">
+        <h2>{pref.prefecture}での3つの申請ルート</h2>
+        <div class="branch-grid">
+          <div class="branch-item">
+            <span class="b-num">ルート1</span>
+            <h3>電子申請（JCIP）で提出</h3>
+            <p>GビズIDプライムを取得し、国土交通省JCIPから24時間オンライン申請できます。来庁・製本の手間を削減したい事業者におすすめです。</p>
+            <a class="doc-link" href={SITE.jcipUrl} target="_blank" rel="noopener">JCIPログイン画面を開く ↗</a>
+          </div>
+          <div class="branch-item">
+            <span class="b-num">ルート2</span>
+            <h3>窓口・郵送で書面提出</h3>
+            <p>{pref.apply_method}。最新の様式と手数料納付方法（電子納付・キャッシュレス・証紙等）は必ず公式手引きでご確認ください。</p>
+            <a class="doc-link" href={pref.form_url} target="_blank" rel="noopener">申請様式ページを開く ↗</a>
+          </div>
+          <div class="branch-item branch-pro">
+            <span class="b-num">ルート3</span>
+            <h3>建設業専門の行政書士へ委任</h3>
+            <p>実務経験の証明・残高証明のタイミング調整・JCIP代理申請まで丸ごと任せられます。最短スケジュールと総額を無料確認できます。</p>
+            <a class="cta-btn branch-cta" href={`/contact/?menu=new-governor&pref=${encodeURIComponent(pref.prefecture)}`}>
+              {pref.prefecture}対応の行政書士へ無料相談
+            </a>
+            <span class="branch-pr">※PRを含みます。</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 手続き4ステップ -->
+      <section class="soft-card pref-steps">
+        <h2>{pref.prefecture}で建設業許可を取得する4ステップ</h2>
+        <ol class="step-list">
+          <li>
+            <strong>STEP 1：5要件・社会保険の確認</strong>
+            <p>経営業務の管理責任者（5年以上）・専任技術者（資格または実務10年）・500万円要件・社会保険加入を確認します。</p>
+          </li>
+          <li>
+            <strong>STEP 2：GビズIDと公的証明書を準備</strong>
+            <p>電子申請用のGビズIDプライムを申し込み、登記事項証明書・納税証明書・身分証明書・残高証明書等を揃えます。</p>
+          </li>
+          <li>
+            <strong>STEP 3：JCIPまたは管轄窓口へ提出・納付</strong>
+            <p>{pref.prefecture}の手引きに沿って申請書・確認資料を提出し、法定手数料（知事新規9万円）を納付します。</p>
+          </li>
+          <li>
+            <strong>STEP 4：審査・許可通知書の受領（目安30〜45日）</strong>
+            <p>補正指示があれば速やかに対応し、許可通知書を受領します。取得後は毎年の決算変更届と5年ごとの更新が必要です。</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 5. 担当窓口・公式書類テーブル -->
+      <section class="soft-card pref-table-card">
+        <div class="tbl-head">{pref.prefecture}の建設業許可 担当窓口・公式書類一覧</div>
+        <table>
+          <tbody>
+            <tr><th>担当窓口</th><td>{pref.department}</td></tr>
+            <tr><th>窓口の住所</th><td>{pref.address}</td></tr>
+            <tr><th>受付時間</th><td>{pref.hours}</td></tr>
+            <tr><th>電話番号</th><td><a href={`tel:${pref.phone.replace(/-/g, '')}`}>{pref.phone}</a></td></tr>
+            <tr><th>新規手数料</th><td><strong>{pref.fee_new}</strong></td></tr>
+            <tr><th>更新・業種追加</th><td>{pref.fee_renew}</td></tr>
+            <tr><th>申請方法</th><td>{pref.apply_method}</td></tr>
+            <tr><th>公式ページ</th><td><a class="doc-link" href={pref.official_url} target="_blank" rel="noopener">公式ページを開く ↗</a></td></tr>
+            <tr><th>申請の手引き</th><td><a class="doc-link" href={pref.guidebook_url} target="_blank" rel="noopener">申請の手引きを開く ↗</a></td></tr>
+            <tr><th>申請様式</th><td><a class="doc-link" href={pref.form_url} target="_blank" rel="noopener">申請様式を開く ↗</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="pref-note-box">
+        <h2>{pref.prefecture}で申請するときの実務上の注意点</h2>
+        <p>{pref.local_note}</p>
+      </div>
+
+      <!-- 6. 地域連動シミュレーター -->
+      <div class="soft-card pref-sim-box">
+        <PermitSimulator variant="pref" prefName={pref.prefecture} />
+      </div>
+
+      <!-- 7. 近隣・主要都道府県リンク＆関連ガイド -->
+      <section class="soft-card pref-links-box">
+        <h2>近隣・主要都道府県の建設業許可窓口</h2>
+        <div class="rel-prefs">
+          {relatedPrefs.map((r) => (
+            <a href={`/prefectures/${r.pref_slug}/`}>{r.prefecture}の建設業許可 →</a>
+          ))}
+        </div>
+        <h3>あわせて読みたい実務ガイド</h3>
+        <ul class="rel-guides">
+          {permitGuides.map((g) => (
+            <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 8. FAQ -->
+      <section class="soft-card pref-faq-box">
+        <h2>よくある質問（{pref.prefecture}）</h2>
+        <dl>
+          {faqs.map((f) => (
+            <div><dt>Q. {f.q}</dt><dd>A. {f.a}</dd></div>
+          ))}
+        </dl>
+      </section>
+    </div>
+
+    <script type="application/ld+json" set:html={JSON.stringify(faqData).replace(/</g, '\\u003c')} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData).replace(/</g, '\\u003c')} />
+  </main>
+</Layout>
+
+<style>
+  .pref-hero { padding: 20px 0 64px; }
+  .pref-hero-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .pref-hero h1 { margin: 0; font-size: clamp(21px, 3vw, 30px); font-weight: 800; line-height: 1.38; }
+  .pref-body { margin-top: -42px; padding-bottom: 56px; display: grid; gap: 24px; }
+  .pref-answer-card { padding: clamp(18px, 3vw, 26px); }
+  .ans-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 16px; }
+  .ans-grid > div { padding: 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+  .ans-grid .ans-main { background: var(--brand-soft); border: 2px solid var(--brand); }
+  .ans-grid dt { font-size: 14px; font-weight: 700; color: var(--sub); margin-bottom: 4px; }
+  .ans-grid .ans-main dt { color: var(--brand); }
+  .ans-grid dd { margin: 0; font-size: clamp(20px, 2.6vw, 26px); font-weight: 900; line-height: 1.35; }
+  .ans-actions { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+  .sponsor-card { padding: 22px; border-radius: 14px; background: #0f172a; color: #fff; border: 2px solid #f59e0b; }
+  .sp-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .sp-badge { padding: 3px 10px; border-radius: 5px; background: #fde68a; color: #0f172a; font-size: 13px; font-weight: 800; }
+  .sp-area { font-size: 14px; color: #cbd5e1; }
+  .sponsor-card h2 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
+  .sponsor-card p { margin: 0 0 14px; color: #e2e8f0; font-size: 15px; }
+  .sp-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .sp-fee { font-size: 15px; font-weight: 800; color: #fde68a; }
+  .sp-note { margin: 10px 0 0 !important; font-size: 13px !important; color: #cbd5e1 !important; }
+
+  .pref-branch, .pref-steps, .pref-links-box, .pref-sim-box, .pref-faq-box { padding: clamp(18px, 3vw, 26px); }
+  .pref-branch h2, .pref-steps h2, .pref-links-box h2, .pref-faq-box h2 { margin: 0 0 16px; font-size: 20px; font-weight: 800; }
+  .branch-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .branch-item { padding: 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
+  .branch-pro { background: #fff; border: 2px solid var(--brand); }
+  .b-num { align-self: flex-start; padding: 2px 9px; border-radius: 5px; background: var(--brand-soft); color: var(--brand); font-size: 13px; font-weight: 800; }
+  .branch-item h3 { margin: 0; font-size: 17px; font-weight: 800; }
+  .branch-item p { margin: 0; font-size: 15px; color: var(--sub); flex: 1; }
+  .branch-cta { width: 100%; font-size: 15px; }
+  .branch-pr { font-size: 13px; color: var(--sub); text-align: center; }
+
+  .step-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .step-list li { padding: 16px; border-radius: 12px; background: var(--surface); border-top: 3px solid var(--brand); }
+  .step-list strong { display: block; font-size: 15px; color: var(--brand); margin-bottom: 6px; }
+  .step-list p { margin: 0; font-size: 14px; color: var(--ink); }
+
+  .pref-table-card { overflow: hidden; }
+  .tbl-head { padding: 14px 18px; background: #0f172a; color: #fff; font-weight: 800; }
+  .pref-table-card table { width: 100%; border-collapse: collapse; }
+  .pref-table-card th, .pref-table-card td { padding: 12px 16px; text-align: left; border-top: 1px solid var(--line); }
+  .pref-table-card th { width: 170px; background: var(--surface); font-size: 14px; font-weight: 700; color: var(--sub); }
+  .doc-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 14px; border-radius: 8px; background: var(--brand-soft); color: var(--brand); font-weight: 700; font-size: 14px; text-decoration: none; }
+  .doc-link:hover { background: var(--brand); color: #fff; }
+  .pref-note-box { padding: 20px; border-radius: 14px; background: #f0f5ff; border: 1px solid var(--line); border-left: 6px solid var(--brand); }
+  .pref-note-box h2 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
+  .pref-note-box p { margin: 0; font-size: 16px; line-height: 1.75; }
+
+  .rel-prefs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+  .rel-prefs a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--brand); font-weight: 700; font-size: 14px; text-decoration: none; }
+  .rel-prefs a:hover { border-color: var(--brand); background: var(--brand-soft); }
+  .pref-links-box h3 { margin: 0 0 10px; font-size: 17px; font-weight: 800; }
+  .rel-guides { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+  .rel-guides a { color: var(--brand); font-weight: 700; }
+
+  .pref-faq-box dl { margin: 0; display: grid; gap: 14px; }
+  .pref-faq-box dt { font-weight: 800; margin-bottom: 4px; }
+  .pref-faq-box dd { margin: 0; color: var(--sub); }
+
+  @media (min-width: 640px) {
+    .ans-grid, .ans-actions { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 820px) {
+    .branch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 639px) {
+    .pref-table-card tr, .pref-table-card th, .pref-table-card td { display: block; width: 100%; }
+  }
+</style>
