@@ -231,7 +231,7 @@ const breadcrumbData = {
   .gtbl thead th { background: #0f172a; color: #fff; text-align: left; padding: 12px 14px; font-size: 14px; }
   .gtbl tbody th, .gtbl tbody td { padding: 12px 14px; border-top: 1px solid var(--line); text-align: left; font-size: 15px; }
   .gtbl tbody th { background: var(--surface); font-weight: 700; }
-  .g-emb { padding: 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); margin: 18px 0; }
+  .g-emb { padding: clamp(12px, 3vw, 18px); min-width: 0; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); margin: 18px 0; }
 
   .callout { margin: 18px 0; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--line); }
   .callout strong { display: block; font-size: 15px; margin-bottom: 6px; }
@@ -258,14 +258,16 @@ const breadcrumbData = {
   .acard { padding: 20px; }
   .aeyebrow { font-size: 14px; font-weight: 800; color: var(--brand); margin-bottom: 10px; }
   .acard ol, .arel-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-  .acard a { font-size: 14px; font-weight: 700; color: var(--sub); text-decoration: none; }
-  .acard a:hover { color: var(--brand); text-decoration: underline; }
+  /* リストリンク専用。ボタン（.action / .cta-btn）の文字色を上書きしないこと */
+  .acard a:not(.action):not(.cta-btn) { font-size: 14px; font-weight: 700; color: var(--sub); text-decoration: none; }
+  .acard a:not(.action):not(.cta-btn):hover { color: var(--brand); text-decoration: underline; }
+  .acard .action.primary, .acard .action.primary:hover { color: #fff; }
   .atitle { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
   .asub { margin: 0 0 14px; font-size: 14px; color: var(--sub); }
   .acard-dark { padding: 20px; border-radius: 14px; background: #0f172a; color: #fff; }
-  .adark-eyebrow { font-size: 13px; font-weight: 800; color: #fde68a; margin-bottom: 6px; }
+  .adark-eyebrow { font-size: 14px; font-weight: 800; color: #fde68a; margin-bottom: 6px; }
   .adark-title { font-size: 17px; font-weight: 800; margin-bottom: 14px; line-height: 1.45; }
-  .adark-note { margin: 8px 0 0; font-size: 13px; color: #cbd5e1; text-align: center; }
+  .adark-note { margin: 8px 0 0; font-size: 14px; color: #cbd5e1; text-align: center; }
   .full { width: 100%; }
 
   @media (min-width: 960px) {

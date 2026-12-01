@@ -79,6 +79,11 @@ npx wrangler d1 execute kyoninka-madoguchi-db --remote --command="SELECT COALESC
 - ページ背景 `#F4F6FA`、濃紺ヒーロー帯 `#0F2350 → #193575`、プライマリ公式紺 `#1E3A8A`、CTAボタンのみオレンジ `#C74F00`（Hover `#A64100`）。
 - 本文は `16px` 以上、補助ラベル・注記も `14px` 以上（`12px` 以下の極小文字を使わない）。
 - すべての主要ボタン・リンク・フォーム入力欄は高さ `44px〜48px` 以上。
+- **トップのヒーロー帯は「バッジ＋H1」のみ**：ヒーロー帯（`.top-hero`）に複数行のリード文を置かない。ファーストビューでツールカード（`.ws-card`）がすぐ見えることを優先し、補足説明が必要な場合はツールカードより下のセクションに1文で置く。
+- **埋め込みツールの2カラム切替は設置先の幅で判定する**：`PermitSimulator` / `SanpaiSimulator` / `GyoshuChecker` の左右2カラム化は、ビューポート基準の `@media` ではなく `container-type: inline-size` ＋ `@container (min-width: 760px)` で行う。記事内（`variant="guide"`）は常に縦1カラム（上に入力・下に全幅の結果パネル）とする。記事メインカラムは PC でも約580px しかないため、`@media` で切り替えると金額・内訳・ボタンが折り返して崩れる。
+- **コンテナ内に `position: fixed` を置かない**：`container-type` を付けた要素は固定配置の基準になる。固定バー（`.psim-sticky`）を持つ `PermitSimulator` は内側ラッパー（`.psim-cq`）をコンテナにしている。
+- **結果カードの内訳（dl）を細切れに折り返させない**：ラベル（dt）は `white-space: nowrap`、行は `flex-wrap: wrap` とし、金額（dd）が横に収まらないときはラベルの下の行へ右寄せで落とす（dd 自体を `nowrap` にするとスマホ幅ではみ出すので付けない）。
+- **カード内リンクの色指定でボタンを巻き込まない**：`.acard a` のような要素セレクタで `.action` / `.cta-btn` の文字色を上書きしない。リストリンクは `a:not(.action):not(.cta-btn)` で指定し、濃紺・オレンジ背景のボタン文字は必ず白（`#fff`）を保つ。
 - **PR表記ルール**：記事冒頭とフッターで明示し、**ボタン文言・見出し・固定バーに `(PR)` は入れない**。CTAボタン直下に控えめな注記 `※PRを含みます。` のみ配置する。
 
 ### ③ 記事執筆ルール（`src/data/guides.ts`）

@@ -17,10 +17,6 @@ const quickPrefs = publishedPrefectures.slice(0, 6);
           <span class="hero-meta">一次確認済み {publishedPrefectures.length}都道府県DB ＋ 3つの無料診断ツール</span>
         </div>
         <h1>建設業・産廃許可の要件・費用30秒診断と、都道府県窓口</h1>
-        <p class="top-lead">
-          建設業許可は許可区分と申請種類から、産廃収集運搬業許可は申請する自治体数から、法定手数料と行政書士報酬の目安を30秒で試算できます。<br />
-          都道府県ごとの担当窓口・電子申請（JCIP）・公式手引きや、29業種の資格チェックもまとめて確認できます。
-        </p>
       </div>
     </section>
 
@@ -109,6 +105,7 @@ const quickPrefs = publishedPrefectures.slice(0, 6);
           <div>
             <span class="eyebrow">FREE TOOLS</span>
             <h2>許認可の無料診断・試算ツール</h2>
+            <p class="sec-sub">建設業許可・産廃収集運搬業許可の費用と要件を、登録不要で試算できます。</p>
           </div>
           <a href="/tools/" class="more-link">ツール一覧を見る →</a>
         </div>
@@ -231,11 +228,10 @@ const quickPrefs = publishedPrefectures.slice(0, 6);
 </script>
 
 <style>
-  .top-hero { padding: 28px 0 88px; }
-  .top-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .top-hero h1 { margin: 0 0 10px; font-size: clamp(23px, 3.4vw, 33px); font-weight: 800; line-height: 1.32; color: #fff; }
-  .top-lead { margin: 0; font-size: 16px; line-height: 1.75; color: #e2e8f0; max-width: 760px; }
-  .ws-wrap { margin-top: -58px; padding-bottom: 44px; }
+  .top-hero { padding: 20px 0 72px; }
+  .top-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .top-hero h1 { margin: 0; font-size: clamp(23px, 3.4vw, 33px); font-weight: 800; line-height: 1.32; color: #fff; }
+  .ws-wrap { margin-top: -52px; padding-bottom: 44px; }
   .ws-card { overflow: hidden; }
   .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--surface); border-bottom: 1px solid var(--line); scroll-margin-top: 8px; }
   .tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; min-width: 0; min-height: 60px; padding: 6px 4px; font: inherit; font-size: 14px; font-weight: 700; line-height: 1.4; color: var(--sub); background: transparent; border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
@@ -272,6 +268,7 @@ const quickPrefs = publishedPrefectures.slice(0, 6);
   .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
   .eyebrow { display: block; font-size: 14px; font-weight: 800; letter-spacing: 0.08em; color: var(--brand); margin-bottom: 4px; }
   .sec-head h2 { margin: 0; font-size: 22px; font-weight: 800; }
+  .sec-sub { margin: 6px 0 0; font-size: 15px; color: var(--sub); }
   .more-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 800; color: var(--brand); text-decoration: underline; }
 
   .tools-grid, .guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 18px; }

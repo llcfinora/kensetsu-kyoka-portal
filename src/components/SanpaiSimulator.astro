@@ -8,7 +8,7 @@ const { variant = 'page' } = Astro.props;
 const init = calculateSanpai(initialSanpaiState);
 const initHref = `/contact/?menu=sanpai&summary=${encodeURIComponent(init.summaryText)}`;
 ---
-<section class="ssim" data-sanpai-sim aria-label="産廃収集運搬業許可 複数県費用シミュレーター">
+<section class="ssim" data-sanpai-sim data-variant={variant} aria-label="産廃収集運搬業許可 複数県費用シミュレーター">
   {variant === 'page' && (
     <div class="ssim-head">
       <h2>産廃収集運搬業許可 複数県申請 <span>30秒費用試算</span></h2>
@@ -176,7 +176,8 @@ const initHref = `/contact/?menu=sanpai&summary=${encodeURIComponent(init.summar
 </script>
 
 <style>
-  .ssim { min-width: 0; }
+  /* 2カラム切替はビューポートではなく設置先の幅で判定する */
+  .ssim { min-width: 0; container-type: inline-size; }
   .ssim-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 16px; }
   .ssim-head h2 { margin: 0; font-size: clamp(19px, 2.4vw, 22px); font-weight: 800; }
   .ssim-head h2 span { color: var(--brand); }
@@ -209,22 +210,23 @@ const initHref = `/contact/?menu=sanpai&summary=${encodeURIComponent(init.summar
   .ssim-seg { height: 100%; transition: width 0.25s ease; }
   .s1 { background: #1e3a8a; } .s2 { background: #3b82f6; } .s3 { background: #d97706; }
   .ssim-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 14px; color: var(--sub); }
-  .ssim-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .ssim-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
   .ssim-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
   .d1 { background: #1e3a8a; } .d2 { background: #3b82f6; } .d3 { background: #d97706; }
   .ssim-legend b { color: var(--ink); }
   .ssim-r-body dl { margin: 0 0 14px; padding-top: 12px; border-top: 1px solid var(--line); }
-  .ssim-r-body dl > div { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; font-size: 15px; }
-  .ssim-r-body dt { color: var(--sub); margin: 0; }
-  .ssim-r-body dd { margin: 0; font-weight: 800; text-align: right; }
+  .ssim-r-body dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; padding: 7px 0; font-size: 15px; }
+  .ssim-r-body dt { color: var(--sub); margin: 0; white-space: nowrap; }
+  .ssim-r-body dd { margin: 0 0 0 auto; min-width: 0; font-weight: 800; text-align: right; text-wrap: balance; }
   .ssim-advice { margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; background: #f0f5ff; border-left: 4px solid var(--brand); font-size: 14px; line-height: 1.65; }
   .ssim-cta { width: 100%; }
   .ssim-note { margin: 10px 0 0; font-size: 14px; color: var(--sub); text-align: center; }
 
-  @media (min-width: 640px) {
+  @container (min-width: 520px) {
     .ssim-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (min-width: 820px) {
-    .ssim-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  /* 記事内（variant=guide）は常に縦1カラム：上に入力、下に全幅の結果パネル */
+  @container (min-width: 760px) {
+    .ssim:not([data-variant="guide"]) .ssim-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   }
 </style>
