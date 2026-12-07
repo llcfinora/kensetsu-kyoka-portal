@@ -12,6 +12,8 @@
 - **事業モデル**：pSEO（47都道府県一次DB）× 無料診断ツール3本 × 専門ガイド記事による B2B 建設業・産廃許認可メディア
 - **収益目標**：単体で月商 50万円（行政書士への直リード卸 2〜3万円/件、または都道府県独占スポンサー枠 月額3〜5万円×10〜15県）
 - **技術構成**：Astro 5（Static SSG）＋ Tailwind CSS v4 ＋ TypeScript ＋ Cloudflare Pages（月額0円）＋ Cloudflare Pages Functions ＋ Cloudflare D1
+- **デプロイ**：Cloudflare Pages プロジェクト `kyoninka-madoguchi` は GitHub（`llcfinora/kensetsu-kyoka-portal`）と Git 連携済み。`main` へ push すると自動で本番デプロイされる（手動 `wrangler pages deploy` は不要）。
+- **D1**：`kyoninka-madoguchi-db`（`wrangler.toml` の `database_id` は本番値。仮値へ戻さないこと）
 - **1ドメイン＝1リポジトリ**：将来のM&A売却時にそのまま譲渡できる独立構成を維持すること
 
 ---
@@ -50,9 +52,10 @@ npx wrangler d1 execute kyoninka-madoguchi-db --remote --command="SELECT COALESC
 | `src/lib/site.ts` | ブランド名・本番ドメイン・GA4 ID の一元管理 |
 | `src/pages/kensetsu/[pref_slug].astro` | 都道府県別 建設業許可ページ（`/kensetsu/{pref_slug}/`） |
 | `src/pages/index.astro` | トップページ（3タブ：建設業許可 30秒診断／産廃許可 複数県試算／都道府県窓口を探す） |
-| `src/data/prefectures.json` | 全47都道府県の一次DB（初期：主要13都府県 `published` / 残り34県 `draft`） |
+| `src/data/prefectures.json` | 全47都道府県の一次DB（2026-12-07時点：18都道府県 `published` / 残り29県 `draft`） |
 | `src/data/sponsors.json` | 都道府県独占スポンサー行政書士枠（`active: true` で該当県ページに自動表示） |
-| `src/data/guides.ts` | 専門ガイド記事データ（初期4本） |
+| `src/data/guides.ts` | 専門ガイド記事データ（4本） |
+| `src/lib/inline-markup.ts` | 記事共通インライン強調（`==` 黄マーカー / `!!` 赤太字 / `**` 太字ラベル）と `stripInlineMarkup` |
 | `src/lib/permit-simulator.ts` | 建設業許可 要件・費用30秒診断ロジック |
 | `src/lib/sanpai-simulator.ts` | 産廃収集運搬業 複数県申請・費用計算ロジック |
 | `src/lib/gyoshu-checker.ts` | 建設業29業種・保有国家資格チェッカーロジック |
@@ -60,10 +63,10 @@ npx wrangler d1 execute kyoninka-madoguchi-db --remote --command="SELECT COALESC
 | `functions/api/log-sim.ts` | 無料ツール匿名利用ログAPI（D1 `sim_logs` 保存） |
 | `public/_redirects` | `/go/consult/` 等の外部ASP・提携先リダイレクト一元管理 |
 | `public/_headers` | `*.pages.dev` のみ `noindex` 付与＋セキュリティヘッダ |
-| `scripts/check-build.mjs` | 公開ゲート・サイトマップ・リンク切れ・JSON-LDの自動検証 |
+| `scripts/check-build.mjs` | 公開条件・サイトマップ・リンク切れ・JSON-LD・内部用語0件・未展開強調記法0件の自動検証 |
 | `docs/HANDOFF-AND-SETUP.md` | 移行手順・ユーザー準備物・Cloudflare/D1/GSC初期設定 |
 | `docs/SALES-AND-ADS-PLAYBOOK.md` | 行政書士「1件無料お渡し営業」＆日予算1,000円検索広告の実行書 |
-| `docs/PREFECTURE-RESEARCH-CHECKLIST.md` | 残り34府県の一次確認＆公開化チェックリスト |
+| `docs/PREFECTURE-RESEARCH-CHECKLIST.md` | 残り29県の一次確認＆公開化チェックリスト |
 
 ---
 
@@ -86,11 +89,15 @@ npx wrangler d1 execute kyoninka-madoguchi-db --remote --command="SELECT COALESC
 - **カード内リンクの色指定でボタンを巻き込まない**：`.acard a` のような要素セレクタで `.action` / `.cta-btn` の文字色を上書きしない。リストリンクは `a:not(.action):not(.cta-btn)` で指定し、濃紺・オレンジ背景のボタン文字は必ず白（`#fff`）を保つ。
 - **PR表記ルール**：記事冒頭とフッターで明示し、**ボタン文言・見出し・固定バーに `(PR)` は入れない**。CTAボタン直下に控えめな注記 `※PRを含みます。` のみ配置する。
 
-### ③ 記事執筆ルール（`src/data/guides.ts`）
+### ③ 記事執筆・共通インライン強調ルール（`src/data/guides.ts` / `writing-house-rules.md`）
+- **執筆前実SERP実測ゲート**：新規記事・県ページ強化の前に必ず狙うKWで日本語実SERP上位5〜10URLの `<title>`・H1/H2・必須インテントを抽出してから執筆し、`run-yomiyasu-article.ps1`（`yomiyasu`）を通す。
 - **本文は必ず1文ごと（句点ごと）に改行**し、配列の1要素＝1文（1 `<p>`）として記述する。
 - H2直下にいきなりH3を置かず、必ず `lead` 配列で1〜2文の導入文を入れる。
 - 記事冒頭に `summary`（結論3点）を入れ、途中に3つの無料ツールのうち関連する1本（`embedTool`）を埋め込む。
-- 地名入りKW（例：「埼玉県 建設業許可 手引き」）のブログ記事は作らない（`/kensetsu/{pref_slug}/` とカニバリするため）。
+- **共通インライン強調（`src/lib/inline-markup.ts`）**：`==重要結論・金額==`（黄マーカー）、`!!期限・対象外・注意点!!`（赤太字）、`**項目ラベル**：説明文`（コロン前は太字のみ）に対応。見出し・meta・リンク・CTA・JSON-LDには入れない（JSON-LDは `stripInlineMarkup` 済み）。3項目以上の重要列挙は枠付きリスト（`bullets` / `bulletsTitle` / `bulletsOrdered`、H3配下は `list`）を使う。
+- **リンク・表記衛生**：`<article>` 内で同一基底URLを2回以上張らない（`#`・`tel:`・CV `/contact/`・`/go/*` は除外）。`<main>` 内は `https://` のみ。
+- **内部用語を出さない**：`公開ゲート`・`推測ラベル`・`誠実ラベル`・`保留一覧`・`保留理由` は出力HTMLに0件であること（`npm.cmd run verify` でアサート）。
+- 地名入りKW（例：「埼玉県 建設業許可 手引き」）のブログ記事は作らない（`/kensetsu/{pref_slug}/` 側を強化してカニバリを防ぐ）。
 
 ### ④ 本番ドメインを持つ4ファイル（変更時は必ず同時に更新）
 本番ドメイン `https://kyoninka-madoguchi.com` は以下の4か所に反映済み。ドメインを変更する場合は4か所を一括置換すること：
@@ -100,15 +107,16 @@ npx wrangler d1 execute kyoninka-madoguchi-db --remote --command="SELECT COALESC
 4. `scripts/check-build.mjs`（フォールバック `origin`）
 
 ### ⑤ 変更後の必須チェック
-データ更新・記事追加・UI修正を行った後は、必ず以下を実行し `✅ 検証成功` を確認してからコミット・デプロイすること：
-```bash
+データ更新・記事追加・UI修正を行った後は、必ず以下を実行し `✅ 検証成功` と `STATUS: PASS` を確認してからコミット・プッシュ（＝本番自動デプロイ）すること：
+```powershell
 npm.cmd run check
+node "C:UsersAoto.geminiconfigskillsirst-principles-seoscriptscheck-seo-health.mjs" dist https://kyoninka-madoguchi.com
 ```
 
 ---
 
 ## 5. Claude での典型的な運用タスク例
-- **残り34府県の公開拡充**：「`docs/PREFECTURE-RESEARCH-CHECKLIST.md` の未確認リストから5県選び、公式HPを一次確認して `src/data/prefectures.json` を `published` に更新し、`npm.cmd run check` を通して」
+- **残り29県の公開拡充**：「`docs/PREFECTURE-RESEARCH-CHECKLIST.md` の未確認リストから5県選び、公式HPを一次確認して `src/data/prefectures.json` を `published` に更新し、`npm.cmd run check` を通して」
 - **新規ガイド記事追加**：「`src/data/guides.ts` に『決算変更届の書き方と期限』の記事をCLAUDE.mdの1文改行ルールで追加し、`npm.cmd run check` を通して」
 - **地域独占スポンサー枠の掲載**：「`src/data/sponsors.json` に大阪府の提携行政書士（`pref_slug: "osaka"`, `active: true`）を追加し、`public/_redirects` の `/go/sponsor-osaka/` を更新して」
 - **他ジャンル（空き家解体・民泊）への横展開**：本ドメインには混ぜず、本リポジトリを別フォルダに複製して別ドメイン・別リポジトリで運用する（`src/data/` と `src/lib/` のみ差し替える）。

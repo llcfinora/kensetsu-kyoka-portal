@@ -5,6 +5,7 @@ import SanpaiSimulator from '../../components/SanpaiSimulator.astro';
 import GyoshuChecker from '../../components/GyoshuChecker.astro';
 import { permitGuides, type PermitGuide } from '../../data/guides';
 import { SITE } from '../../lib/site';
+import { renderInlineMarkup, stripInlineMarkup } from '../../lib/inline-markup';
 
 export function getStaticPaths() {
   return permitGuides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
@@ -22,16 +23,16 @@ const faqData = {
   '@type': 'FAQPage',
   mainEntity: guide.faqs.map(({ q, a }) => ({
     '@type': 'Question',
-    name: q,
-    acceptedAnswer: { '@type': 'Answer', text: a },
+    name: stripInlineMarkup(q),
+    acceptedAnswer: { '@type': 'Answer', text: stripInlineMarkup(a) },
   })),
 };
 
 const articleData = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: guide.title,
-  description: guide.description,
+  headline: stripInlineMarkup(guide.title),
+  description: stripInlineMarkup(guide.description),
   datePublished: guide.updatedAt,
   dateModified: guide.updatedAt,
   author: { '@type': 'Organization', name: SITE.brand },
@@ -74,7 +75,7 @@ const breadcrumbData = {
         <div class="sum-box">
           <div class="sum-title">この記事の結論</div>
           <ul>
-            {guide.summary.map((s) => <li>{s}</li>)}
+            {guide.summary.map((s) => <li set:html={renderInlineMarkup(s)} />)}
           </ul>
         </div>
 
@@ -92,7 +93,7 @@ const breadcrumbData = {
           <section id={sec.id} class="g-sec">
             <h2 class="gh2"><span class="gnum">{sec.num}</span><span>{sec.title}</span></h2>
             <div class="prose">
-              {sec.lead.map((line) => <p>{line}</p>)}
+              {sec.lead.map((line) => <p set:html={renderInlineMarkup(line)} />)}
             </div>
 
             {sec.table && (
@@ -103,10 +104,21 @@ const breadcrumbData = {
                   </thead>
                   <tbody>
                     {sec.table.rows.map((r) => (
-                      <tr>{r.map((c, i) => (i === 0 ? <th>{c}</th> : <td>{c}</td>))}</tr>
+                      <tr>{r.map((c, i) => (i === 0 ? <th set:html={renderInlineMarkup(c)} /> : <td set:html={renderInlineMarkup(c)} />))}</tr>
                     ))}
                   </tbody>
                 </table>
+              </div>
+            )}
+
+            {sec.bullets && sec.bullets.length > 0 && (
+              <div class="glist-box">
+                {sec.bulletsTitle && <div class="glist-title">{sec.bulletsTitle}</div>}
+                {sec.bulletsOrdered ? (
+                  <ol class="gol">{sec.bullets.map((b) => <li set:html={renderInlineMarkup(b)} />)}</ol>
+                ) : (
+                  <ul class="gul">{sec.bullets.map((b) => <li set:html={renderInlineMarkup(b)} />)}</ul>
+                )}
               </div>
             )}
 
@@ -124,15 +136,25 @@ const breadcrumbData = {
               <div>
                 <h3 class="gh3">{sub.title}</h3>
                 <div class="prose">
-                  {sub.paragraphs.map((line) => <p>{line}</p>)}
+                  {sub.paragraphs.map((line) => <p set:html={renderInlineMarkup(line)} />)}
                 </div>
+                {sub.list && sub.list.items.length > 0 && (
+                  <div class="glist-box">
+                    {sub.list.title && <div class="glist-title">{sub.list.title}</div>}
+                    {sub.list.ordered ? (
+                      <ol class="gol">{sub.list.items.map((b) => <li set:html={renderInlineMarkup(b)} />)}</ol>
+                    ) : (
+                      <ul class="gul">{sub.list.items.map((b) => <li set:html={renderInlineMarkup(b)} />)}</ul>
+                    )}
+                  </div>
+                )}
               </div>
             ))}
 
             {sec.callout && (
               <div class={`callout callout-${sec.callout.type}`}>
                 <strong>{sec.callout.title}</strong>
-                {sec.callout.lines.map((line) => <p>{line}</p>)}
+                {sec.callout.lines.map((line) => <p set:html={renderInlineMarkup(line)} />)}
               </div>
             )}
           </section>
@@ -142,7 +164,7 @@ const breadcrumbData = {
           <h2 class="gh2"><span class="gnum">FAQ</span><span>よくある質問</span></h2>
           <dl class="gfaq">
             {guide.faqs.map((f) => (
-              <div><dt>Q. {f.q}</dt><dd>A. {f.a}</dd></div>
+              <div><dt>Q. {f.q}</dt><dd set:html={'A. ' + renderInlineMarkup(f.a)} /></div>
             ))}
           </dl>
         </section>
@@ -232,6 +254,13 @@ const breadcrumbData = {
   .gtbl tbody th, .gtbl tbody td { padding: 12px 14px; border-top: 1px solid var(--line); text-align: left; font-size: 15px; }
   .gtbl tbody th { background: var(--surface); font-weight: 700; }
   .g-emb { padding: clamp(12px, 3vw, 18px); min-width: 0; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); margin: 18px 0; }
+  .glist-box { margin: 16px 0 20px; padding: 16px 18px; border: 1px solid #c7d4f2; border-left: 5px solid var(--brand); border-radius: 12px; background: #f0f5ff; }
+  .glist-title { font-size: 15px; font-weight: 800; color: var(--brand); margin-bottom: 8px; }
+  .gul, .gol { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+  .gul { list-style-type: disc; }
+  .gol { list-style-type: decimal; }
+  .gul li, .gol li { font-size: 16px; line-height: 1.75; }
+  .gol li::marker { font-weight: 800; color: var(--brand); }
 
   .callout { margin: 18px 0; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--line); }
   .callout strong { display: block; font-size: 15px; margin-bottom: 6px; }

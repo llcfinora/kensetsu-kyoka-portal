@@ -348,3 +348,19 @@ body {
     row-gap: 2px;
   }
 }
+
+.hl-mark {
+  background: linear-gradient(transparent 60%, #fef08a 60%);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 0 0.12em;
+  border-radius: 2px;
+}
+.hl-red {
+  color: #b91c1c;
+  font-weight: 700;
+}
+.hl-bold {
+  font-weight: 700;
+  color: var(--ink);
+}

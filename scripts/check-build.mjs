@@ -61,12 +61,26 @@ const sitemapRoutes = new Set(
 );
 assert.deepEqual(sitemapRoutes, expected, 'サイトマップと公開ルートに差分があります');
 
+// 制作者向け内部用語（読者に見せない）＆未展開強調記法
+const INTERNAL_TERMS = /公開ゲート|推測ラベル|誠実ラベル|保留一覧|保留理由/;
+const RAW_MARKUP = /==|!!|\*\*/;
+
 let links = 0;
 let jsonLdCount = 0;
 for (const [path, $] of pages) {
   assert.equal($('h1').length, 1, `${path} のH1数が1ではありません`);
   assert.equal($('main').length, 1, `${path} のmain数が1ではありません`);
   assert.ok(!$('body').text().includes('要確認'), `${path} に未確認テキスト「要確認」が残っています`);
+  // 本文・meta・属性を含む出力HTML全体で内部用語0件・未展開強調記法0件
+  const internalTerm = $.html().match(INTERNAL_TERMS);
+  assert.ok(!internalTerm, `${path} に内部用語「${internalTerm?.[0]}」が残っています`);
+  const bodyPlain = $('body').clone().find('script,style,code,pre').remove().end().text();
+  const ldPlain = $('script[type="application/ld+json"]').toArray().map((n) => $(n).html() || '').join('\n');
+  const metaPlain = $('title').text() + '\n' + $('meta[name="description"],meta[property^="og:"]').toArray().map((n) => $(n).attr('content') || '').join('\n');
+  for (const [surface, val] of [['本文', bodyPlain], ['JSON-LD', ldPlain], ['meta', metaPlain]]) {
+    const m = val.match(RAW_MARKUP);
+    assert.ok(!m, `${path} の${surface}に未展開の強調記法「${m?.[0]}」が残っています`);
+  }
 
   // 下層ページにはJSON-LD必須
   if (path !== '/') {

@@ -10,9 +10,12 @@ export interface GuideSection {
   title: string;
   lead: string[];
   table?: { headers: string[]; rows: string[][] };
+  bullets?: string[];
+  bulletsTitle?: string;
+  bulletsOrdered?: boolean;
   embedTool?: 'permit' | 'sanpai' | 'gyoshu';
   callout?: GuideCallout;
-  subsections?: { title: string; paragraphs: string[] }[];
+  subsections?: { title: string; paragraphs: string[]; list?: { title?: string; ordered?: boolean; items: string[] } }[];
 }
 
 export interface PermitGuide {
