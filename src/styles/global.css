@@ -349,12 +349,14 @@ body {
   }
 }
 
+/* 記事共通インライン強調：黄マーカー（下半分の淡黄）・赤字注意・太字ラベル */
 .hl-mark {
-  background: linear-gradient(transparent 60%, #fef08a 60%);
+  background: linear-gradient(transparent 58%, #fdf1a6 58%);
   color: var(--ink);
   font-weight: 700;
-  padding: 0 0.12em;
-  border-radius: 2px;
+  padding: 0 0.1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .hl-red {
   color: #b91c1c;
@@ -363,4 +365,5 @@ body {
 .hl-bold {
   font-weight: 700;
   color: var(--ink);
+  background: none;
 }

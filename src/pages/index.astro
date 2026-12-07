@@ -4,6 +4,7 @@ import PermitSimulator from '../components/PermitSimulator.astro';
 import SanpaiSimulator from '../components/SanpaiSimulator.astro';
 import { publishedPrefectures } from '../lib/prefectures';
 import { permitGuides } from '../data/guides';
+import { stripInlineMarkup } from '../lib/inline-markup';
 import { SITE } from '../lib/site';
 
 const quickPrefs = publishedPrefectures.slice(0, 6);
@@ -89,9 +90,9 @@ const quickPrefs = publishedPrefectures.slice(0, 6);
               <p><strong>該当する都道府県は現在一次確認中（順次公開予定）です。</strong></p>
               <p>お急ぎの場合は、以下の3つの方法ですぐに確認・相談できます。</p>
               <div class="pref-empty-actions">
-                <button type="button" class="action primary" id="empty-to-sim">① 建設業許可を30秒診断する</button>
-                <a class="action" href="/contact/">② 営業所の都道府県で無料相談する</a>
-                <a class="action" href={SITE.jcipUrl} target="_blank" rel="noopener">③ 国交省JCIPを開く ↗</a>
+                <button type="button" class="action primary" id="empty-to-sim">1. 建設業許可を30秒診断する</button>
+                <a class="action" href="/contact/">2. 営業所の都道府県で無料相談する</a>
+                <a class="action" href={SITE.jcipUrl} target="_blank" rel="noopener">3. 国交省JCIPを開く ↗</a>
               </div>
             </div>
           </section>
@@ -149,7 +150,7 @@ const quickPrefs = publishedPrefectures.slice(0, 6);
               <div>
                 <span class="g-cat">{g.category}</span>
                 <h3>{g.title}</h3>
-                <p>{g.summary[0]}</p>
+                <p>{stripInlineMarkup(g.summary[0])}</p>
               </div>
               <span class="g-link">記事を読む（約{g.readTime}） →</span>
             </a>

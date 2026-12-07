@@ -44,6 +44,8 @@ const astroConfig = await readFile('astro.config.mjs', 'utf8');
 const siteMatch = astroConfig.match(/site:\s*['"]([^'"]+)['"]/);
 const origin = siteMatch ? siteMatch[1].replace(/\/$/, '') : 'https://kyoninka-madoguchi.com';
 
+// dist/404.html は Cloudflare Pages の HTTP 404 応答用（noindex・サイトマップ対象外）。公開ルートの突合から外して別途検証する
+const NOT_FOUND_ROUTE = '/404.html';
 const pages = new Map();
 for (const file of await walk('dist')) {
   if (!file.endsWith('.html')) continue;
@@ -51,7 +53,16 @@ for (const file of await walk('dist')) {
   pages.set(route, load(await readFile(file, 'utf8')));
 }
 
-assert.deepEqual(new Set(pages.keys()), expected, '公開ルートの差分があります');
+assert.ok(pages.has(NOT_FOUND_ROUTE), 'dist/404.html がありません（未存在URLが soft 404 になります）');
+const notFound$ = pages.get(NOT_FOUND_ROUTE);
+assert.ok(
+  /noindex/.test(notFound$('meta[name="robots"]').attr('content') || ''),
+  '404.html に meta robots noindex がありません'
+);
+assert.equal(notFound$('link[rel="canonical"]').length, 0, '404.html に canonical が出力されています');
+
+const publicRoutes = new Set([...pages.keys()].filter((r) => r !== NOT_FOUND_ROUTE));
+assert.deepEqual(publicRoutes, expected, '公開ルートの差分があります');
 
 const sitemap = load(await readFile('dist/sitemap-0.xml', 'utf8'), { xmlMode: true });
 const sitemapRoutes = new Set(
@@ -60,6 +71,10 @@ const sitemapRoutes = new Set(
     .get()
 );
 assert.deepEqual(sitemapRoutes, expected, 'サイトマップと公開ルートに差分があります');
+assert.ok(
+  ![...sitemapRoutes].some((r) => /\/404(\.html|\/)?$/.test(r)),
+  'サイトマップに 404 ページが含まれています'
+);
 
 // 制作者向け内部用語（読者に見せない）＆未展開強調記法
 const INTERNAL_TERMS = /公開ゲート|推測ラベル|誠実ラベル|保留一覧|保留理由/;
@@ -82,8 +97,8 @@ for (const [path, $] of pages) {
     assert.ok(!m, `${path} の${surface}に未展開の強調記法「${m?.[0]}」が残っています`);
   }
 
-  // 下層ページにはJSON-LD必須
-  if (path !== '/') {
+  // 下層ページにはJSON-LD必須（404 は対象外）
+  if (path !== '/' && path !== NOT_FOUND_ROUTE) {
     const ldScripts = $('script[type="application/ld+json"]').toArray();
     assert.ok(ldScripts.length >= 1, `${path} にJSON-LD構造化データがありません`);
     for (const s of ldScripts) {
@@ -107,5 +122,5 @@ for (const [path, $] of pages) {
 }
 
 console.log(
-  `✅ 検証成功：都道府県 ${prefs.length} 件（draft ${rawPrefs.length - prefs.length} 件非出力）・ガイド ${guideSlugs.length} 本・公開URL ${expected.size} 件・JSON-LD ${jsonLdCount} 件・内部リンク/アセット ${links} 件`
+  `✅ 検証成功：都道府県 ${prefs.length} 件（draft ${rawPrefs.length - prefs.length} 件非出力）・ガイド ${guideSlugs.length} 本・公開URL ${expected.size} 件＋404.html（noindex）・JSON-LD ${jsonLdCount} 件・内部リンク/アセット ${links} 件`
 );

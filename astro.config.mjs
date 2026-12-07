@@ -9,7 +9,8 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/go/'),
+      filter: (page) =>
+        !page.includes('/go/') && !page.endsWith('/404/') && !page.endsWith('/404.html'),
     }),
   ],
   vite: {

@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { permitGuides } from '../../data/guides';
+import { stripInlineMarkup } from '../../lib/inline-markup';
 import { SITE } from '../../lib/site';
 
 const breadcrumbData = {
@@ -34,8 +35,8 @@ const breadcrumbData = {
           <a href={`/guides/${g.slug}/`} class="soft-card g-card">
             <div>
               <span class="g-cat">{g.category}</span>
-              <h2>{g.title}</h2>
-              <p>{g.description}</p>
+              <h2>{stripInlineMarkup(g.title)}</h2>
+              <p>{stripInlineMarkup(g.description)}</p>
             </div>
             <strong>記事を読む（約{g.readTime}） →</strong>
           </a>

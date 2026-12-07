@@ -50,7 +50,7 @@ const breadcrumbData = {
   ],
 };
 ---
-<Layout title={guide.title} description={guide.description}>
+<Layout title={stripInlineMarkup(guide.title)} description={stripInlineMarkup(guide.description)}>
   <main>
     <div class="hero-band gh">
       <div class="frame">
@@ -61,7 +61,7 @@ const breadcrumbData = {
           <span class="hero-badge">{guide.category}</span>
           <span class="hero-meta">最終更新：{guide.updatedAt} ／ 読了目安 {guide.readTime}</span>
         </div>
-        <h1>{guide.title}</h1>
+        <h1>{stripInlineMarkup(guide.title)}</h1>
       </div>
     </div>
 
@@ -153,7 +153,7 @@ const breadcrumbData = {
 
             {sec.callout && (
               <div class={`callout callout-${sec.callout.type}`}>
-                <strong>{sec.callout.title}</strong>
+                <strong>{stripInlineMarkup(sec.callout.title)}</strong>
                 {sec.callout.lines.map((line) => <p set:html={renderInlineMarkup(line)} />)}
               </div>
             )}
@@ -164,7 +164,7 @@ const breadcrumbData = {
           <h2 class="gh2"><span class="gnum">FAQ</span><span>よくある質問</span></h2>
           <dl class="gfaq">
             {guide.faqs.map((f) => (
-              <div><dt>Q. {f.q}</dt><dd set:html={'A. ' + renderInlineMarkup(f.a)} /></div>
+              <div><dt>Q. {stripInlineMarkup(f.q)}</dt><dd set:html={'A. ' + renderInlineMarkup(f.a)} /></div>
             ))}
           </dl>
         </section>
@@ -172,7 +172,7 @@ const breadcrumbData = {
         <div class="gcta">
           <div class="gcta-eyebrow">FREE CONSULTATION</div>
           <h3>建設業許可・産廃許可の要件確認と見積もりを無料で相談する</h3>
-          <p>自社が要件を満たしているか、必要書類と行政書士報酬の総額目安を専門事務所へ無料確認できます。</p>
+          <p>要件を満たしているかの確認と、必要書類・行政書士報酬の総額目安の見積もりは、専門事務所へ無料で依頼可能です。</p>
           <a href="/contact/" class="cta-btn">無料相談・見積もりへ進む →</a>
           <p class="gcta-note">※PRを含みます。</p>
         </div>

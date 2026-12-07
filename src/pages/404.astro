@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../lib/site';
+
+const links = [
+  { href: '/', label: 'トップページへ戻る', note: '建設業許可の30秒診断・産廃許可の複数県試算・都道府県窓口検索' },
+  { href: '/tools/', label: '無料診断ツール一覧を見る', note: '要件・費用の目安や、保有資格で取れる業種を確認できます' },
+  { href: '/guides/', label: '専門ガイド一覧を見る', note: '費用・要件・必要書類などを手続きの流れに沿って解説しています' },
+];
+---
+<Layout
+  title="ページが見つかりません（404）"
+  description={`お探しのページは見つかりませんでした。${SITE.brand}のトップページ・無料診断ツール・専門ガイドからお探しください。`}
+  noindex={true}
+>
+  <main>
+    <div class="hero-band nf-hero">
+      <div class="frame">
+        <h1>ページが見つかりません（404）</h1>
+      </div>
+    </div>
+
+    <div class="frame nf-wrap">
+      <section class="soft-card nf-card" aria-labelledby="nf-lead">
+        <p id="nf-lead" class="nf-lead">お探しのページは、移動または削除された可能性があります。</p>
+        <p class="nf-sub">URLに誤りがないかご確認のうえ、下記のページからお探しください。</p>
+        <ul class="nf-links">
+          {links.map((l, i) => (
+            <li>
+              <a class={i === 0 ? 'action primary nf-btn' : 'action nf-btn'} href={l.href}>{l.label} →</a>
+              <span class="nf-note">{l.note}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .nf-hero { padding: 28px 0 44px; }
+  .nf-hero h1 { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 800; }
+  .nf-wrap { padding: 28px 0 64px; max-width: 760px; }
+  .nf-card { padding: clamp(20px, 4vw, 36px); }
+  .nf-lead { margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.7; }
+  .nf-sub { margin: 0 0 22px; font-size: 16px; line-height: 1.8; color: var(--sub); }
+  .nf-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  .nf-links li { display: grid; gap: 6px; }
+  .nf-btn { width: 100%; min-height: 48px; justify-content: center; }
+  .nf-note { font-size: 14px; color: var(--sub); line-height: 1.6; }
+</style>

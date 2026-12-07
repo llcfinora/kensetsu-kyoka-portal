@@ -52,7 +52,7 @@ npx wrangler d1 execute kyoninka-madoguchi-db --remote --command="SELECT COALESC
 | `src/lib/site.ts` | ブランド名・本番ドメイン・GA4 ID の一元管理 |
 | `src/pages/kensetsu/[pref_slug].astro` | 都道府県別 建設業許可ページ（`/kensetsu/{pref_slug}/`） |
 | `src/pages/index.astro` | トップページ（3タブ：建設業許可 30秒診断／産廃許可 複数県試算／都道府県窓口を探す） |
-| `src/data/prefectures.json` | 全47都道府県の一次DB（2026-12-07時点：18都道府県 `published` / 残り29県 `draft`） |
+| `src/data/prefectures.json` | 全47都道府県の一次DB（2026-12-07時点：24都道府県 `published` / 残り23県 `draft`） |
 | `src/data/sponsors.json` | 都道府県独占スポンサー行政書士枠（`active: true` で該当県ページに自動表示） |
 | `src/data/guides.ts` | 専門ガイド記事データ（4本） |
 | `src/lib/inline-markup.ts` | 記事共通インライン強調（`==` 黄マーカー / `!!` 赤太字 / `**` 太字ラベル）と `stripInlineMarkup` |
@@ -66,7 +66,7 @@ npx wrangler d1 execute kyoninka-madoguchi-db --remote --command="SELECT COALESC
 | `scripts/check-build.mjs` | 公開条件・サイトマップ・リンク切れ・JSON-LD・内部用語0件・未展開強調記法0件の自動検証 |
 | `docs/HANDOFF-AND-SETUP.md` | 移行手順・ユーザー準備物・Cloudflare/D1/GSC初期設定 |
 | `docs/SALES-AND-ADS-PLAYBOOK.md` | 行政書士「1件無料お渡し営業」＆日予算1,000円検索広告の実行書 |
-| `docs/PREFECTURE-RESEARCH-CHECKLIST.md` | 残り29県の一次確認＆公開化チェックリスト |
+| `docs/PREFECTURE-RESEARCH-CHECKLIST.md` | 残り23県の一次確認＆公開化チェックリスト |
 
 ---
 
@@ -116,7 +116,7 @@ node "C:UsersAoto.geminiconfigskillsirst-principles-seoscriptscheck-seo-health.
 ---
 
 ## 5. Claude での典型的な運用タスク例
-- **残り29県の公開拡充**：「`docs/PREFECTURE-RESEARCH-CHECKLIST.md` の未確認リストから5県選び、公式HPを一次確認して `src/data/prefectures.json` を `published` に更新し、`npm.cmd run check` を通して」
+- **残り23県の公開拡充**：「`docs/PREFECTURE-RESEARCH-CHECKLIST.md` の未確認リストから5県選び、公式HPを一次確認して `src/data/prefectures.json` を `published` に更新し、`npm.cmd run check` を通して」
 - **新規ガイド記事追加**：「`src/data/guides.ts` に『決算変更届の書き方と期限』の記事をCLAUDE.mdの1文改行ルールで追加し、`npm.cmd run check` を通して」
 - **地域独占スポンサー枠の掲載**：「`src/data/sponsors.json` に大阪府の提携行政書士（`pref_slug: "osaka"`, `active: true`）を追加し、`public/_redirects` の `/go/sponsor-osaka/` を更新して」
 - **他ジャンル（空き家解体・民泊）への横展開**：本ドメインには混ぜず、本リポジトリを別フォルダに複製して別ドメイン・別リポジトリで運用する（`src/data/` と `src/lib/` のみ差し替える）。
