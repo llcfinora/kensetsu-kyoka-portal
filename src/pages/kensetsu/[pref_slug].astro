@@ -24,6 +24,11 @@ interface Props {
 const { pref } = Astro.props;
 const sponsor = getSponsorByPrefSlug(pref.pref_slug);
 const relatedPrefs = getRelatedPrefectures(pref, 6);
+const trimEnd = (v: string) => v.trim().replace(/[。．]+$/, "");
+// 一次DBの値には「対応（JCIP …）」型と文章型（句点で終わる）が混在するため、テンプレートの接続を分ける
+const jcipFull = /^対応/.test(pref.electronic_apply);
+const deptShort = trimEnd(pref.department.split("。")[0]);
+const deptIsSentence = pref.department.includes("。");
 const title = `${pref.prefecture}の建設業許可申請｜窓口・法定手数料・電子申請（JCIP）・手引き`;
 
 const faqs = [
@@ -33,11 +38,15 @@ const faqs = [
   },
   {
     q: `${pref.prefecture}は建設業許可の電子申請（JCIP）に対応していますか？`,
-    a: `${pref.electronic_apply}です。事前にGビズIDプライムを取得することで、オンラインで新規・更新・決算変更届を提出できます。`,
+    a: jcipFull
+      ? `${pref.electronic_apply}です。事前にGビズIDプライムを取得することで、オンラインで新規・更新・決算変更届を提出できます。`
+      : `${trimEnd(pref.electronic_apply)}。対象となる手続きと手数料の納付方法は、${pref.prefecture}の最新の手引きで確認してください。`,
   },
   {
     q: `${pref.prefecture}の建設業許可の担当窓口はどこですか？`,
-    a: `${pref.department}（${pref.address}／電話：${pref.phone}）です。営業所所在地によって管轄の土木事務所・建設事務所・振興局が窓口になる場合は最新手引きをご確認ください。`,
+    a: deptIsSentence
+      ? `${trimEnd(pref.department)}。連絡先の例は${pref.address}、電話は${pref.phone}です。営業所所在地によって管轄の土木事務所・建設事務所・振興局が窓口になる場合は最新手引きをご確認ください。`
+      : `${pref.department}（${pref.address}／電話：${pref.phone}）です。営業所所在地によって管轄の土木事務所・建設事務所・振興局が窓口になる場合は最新手引きをご確認ください。`,
   },
 ];
 
@@ -62,7 +71,7 @@ const breadcrumbData = {
 ---
 <Layout
   title={title}
-  description={`${pref.prefecture}の建設業許可申請について、担当窓口（${pref.department}）・法定手数料・電子申請（JCIP）対応・公式手引きリンクと30秒要件診断をまとめています。`}
+  description={`${pref.prefecture}の建設業許可申請について、担当窓口（${deptShort}）・法定手数料・電子申請（JCIP）対応・公式手引きリンクと30秒要件診断をまとめています。`}
 >
   <main>
     <div class="hero-band pref-hero">
@@ -125,12 +134,13 @@ const breadcrumbData = {
             <span class="b-num">ルート1</span>
             <h3>電子申請（JCIP）で提出</h3>
             <p>GビズIDプライムを取得し、国土交通省JCIPから24時間オンライン申請できます。来庁・製本の手間を削減したい事業者におすすめです。</p>
+            {!jcipFull && <p class="b-scope">{pref.prefecture}の対応状況：{trimEnd(pref.electronic_apply)}。</p>}
             <a class="doc-link" href={SITE.jcipUrl} target="_blank" rel="noopener">JCIPログイン画面を開く ↗</a>
           </div>
           <div class="branch-item">
             <span class="b-num">ルート2</span>
             <h3>窓口・郵送で書面提出</h3>
-            <p>{pref.apply_method}。最新の様式と手数料納付方法（電子納付・キャッシュレス・証紙等）は必ず公式手引きでご確認ください。</p>
+            <p>{trimEnd(pref.apply_method)}。最新の様式と手数料納付方法（電子納付・キャッシュレス・証紙等）は必ず公式手引きでご確認ください。</p>
             <a class="doc-link" href={pref.form_url} target="_blank" rel="noopener">申請様式ページを開く ↗</a>
           </div>
           <div class="branch-item branch-pro">
@@ -261,6 +271,7 @@ const breadcrumbData = {
   .b-num { align-self: flex-start; padding: 2px 9px; border-radius: 5px; background: var(--brand-soft); color: var(--brand); font-size: 13px; font-weight: 800; }
   .branch-item h3 { margin: 0; font-size: 17px; font-weight: 800; }
   .branch-item p { margin: 0; font-size: 15px; color: var(--sub); flex: 1; }
+  .branch-item p.b-scope { flex: none; margin-top: 8px; font-size: 14px; }
   .branch-cta { width: 100%; font-size: 15px; }
   .branch-pr { font-size: 13px; color: var(--sub); text-align: center; }
 

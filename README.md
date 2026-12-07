@@ -9,7 +9,7 @@ Cloudflare Pages ＋ Pages Functions ＋ D1 で **月額0円** から運用・�
   2. 産廃収集運搬業 複数県申請・費用シミュレーター（`/` のタブ2、`/tools/sanpai-cost/`）
   3. 建設業29業種・保有国家資格チェッカー（`/tools/gyoshu-checker/`）
 - **都道府県別 建設業許可DB**（`/kensetsu/{pref_slug}/`）
-  - 公開中：24都道府県（一次確認済み）＋ 残り23県は `draft` 状態で管理
+  - 45都道府県公開（残り岩手・高知2県はJCIP明記なしのためdraft）
   - 都道府県独占スポンサー枠（`src/data/sponsors.json`）対応
 - **実務ガイド記事4本**（`/guides/{slug}/`）
   - 費用相場・5つの要件・必要書類とJCIP電子申請・産廃許可の費用と要件
@@ -26,4 +26,4 @@ npm.cmd run check   # ビルド＋自動検証
 - `CLAUDE.md` — Claude / Claude Code 運用マスター指示書
 - `docs/HANDOFF-AND-SETUP.md` — 移行手順・ユーザー準備物・本番デプロイ手順
 - `docs/SALES-AND-ADS-PLAYBOOK.md` — 行政書士直営業＆日予算1,000円検索広告テスト手順
-- `docs/PREFECTURE-RESEARCH-CHECKLIST.md` — 残り23県の拡充チェックリスト
+- `docs/PREFECTURE-RESEARCH-CHECKLIST.md` — 都道府県DBの公開状況と残り2県（岩手・高知）のチェックリスト
