@@ -8,16 +8,16 @@
 - **D1**：`kyoninka-madoguchi-db`（`b15e5af2-2615-4da7-bb43-a476c2fa2874`・schema 適用済み）
 - **技術スタック**：Astro `^5.17.1` / Tailwind CSS `^4.1.18` / `@astrojs/sitemap` / Pages Functions + D1
 
-## 現在地（2026-12-07）
+## 現在地（2026-12-08）
 - 無料ツール3本稼働（トップ3タブ：建設業許可30秒診断／産廃複数県試算／都道府県窓口検索、`/tools/gyoshu-checker/`）。
-- 都道府県DB：47枠中 **24都道府県公開**（北海道・宮城・福島・茨城・栃木・群馬・埼玉・千葉・東京・神奈川・新潟・長野・岐阜・静岡・愛知・三重・滋賀・京都・大阪・兵庫・岡山・広島・福岡・熊本）、残り23県は `draft`。2026-12-07 に第2弾6県（岐阜・三重・岡山・熊本・福島・滋賀）を一次確認のうえ公開。
+- 都道府県DB：**45都道府県公開（残り岩手・高知2県はJCIP明記なしのためdraft）**。2026-12-08 に第3弾21県（青森・秋田・山形・富山・石川・福井・山梨・奈良・和歌山・鳥取・島根・山口・徳島・香川・愛媛・佐賀・長崎・大分・宮崎・鹿児島・沖縄）を `research-master/kyoninka/prefectures_all47_master.json` の一次確認データから公開。公開URLは57件（`/kensetsu/` 45件＋固定12件）＋`404.html`。
 - 2026-12-07 外部リンク総点検：公開18都府県の外部URLを全件GETし、404・名前解決失敗だった9都道府県（北海道・宮城・千葉・東京・神奈川・愛知・京都・大阪・兵庫）24欄を公式のHTTPS 200ページへ差し替え。
 - soft 404 解消：`src/pages/404.astro`（noindex・canonicalなし・`/`・`/tools/`・`/guides/` への導線）を追加し、サイトマップから除外。未存在URLは Cloudflare Pages が HTTP 404 を返す。
 - ガイド記事4本。共通インライン強調（`src/lib/inline-markup.ts`）と枠付きリスト（`bullets` / `list`）に対応済み。2026-12-07 に `カ月` 表記統一・同一文末3連続の解消・`==`/`!!`/`**` 強調と項目ラベル付きリストを付与し、`check-seo-health.mjs --strict-house-rules` は警告0件。
-- `scripts/check-build.mjs` で内部用語0件・未展開強調記法0件に加え、`dist/404.html` の存在・noindex・canonicalなし・サイトマップ非掲載をアサート（公開URL 36件＋404）。
+- `scripts/check-build.mjs` で内部用語0件・未展開強調記法0件に加え、`dist/404.html` の存在・noindex・canonicalなし・サイトマップ非掲載をアサート（公開URL 57件＋404）。
 
 ## 次にやるタスク
-1. 残り23県の一次情報調査（`docs/PREFECTURE-RESEARCH-CHECKLIST.md`）と順次公開。
+1. 岩手・高知の2県で知事許可のJCIP対応が公式HPに明記されたかを定期的に再確認し、明記され次第公開（`docs/PREFECTURE-RESEARCH-CHECKLIST.md`）。
 2. ガイド4本を最新ブループリント基準（実SERPゲート、`==`/`!!`/`**` 強調、枠付きリスト、`yomiyasu` 推敲）へアップグレード。
 3. GA4 測定ID（`src/lib/site.ts` の `gaMeasurementId`）と問い合わせ通知 `WEBHOOK_URL` の設定確認。
 4. 行政書士向け地域スポンサー枠の営業と `public/_redirects`（`/go/*` は現在 `/contact/` への暫定302）の実URL切替。

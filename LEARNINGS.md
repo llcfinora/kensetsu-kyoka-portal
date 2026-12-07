@@ -4,14 +4,16 @@
 - **本番**：`https://kyoninka-madoguchi.com/`（ブランド `許認可の窓口`）。仮ドメイン `kensetsu-kyoka-navi.com` と旧ルート `/prefectures/` は廃止済みで、戻してはいけない。
 - **トップ `/`**：3タブ（建設業許可 30秒診断／産廃許可 複数県試算／都道府県窓口を探す）。
 - **無料ツール**：`/tools/sanpai-cost/`（産廃 複数県シミュレーター）、`/tools/gyoshu-checker/`（29業種 国家資格チェッカー）。
-- **都道府県DB（`/kensetsu/{pref_slug}/`）**：`src/data/prefectures.json`（47枠・24都道府県公開＋23県 draft）＋ `src/data/sponsors.json`（地域スポンサー枠）。産廃の県別DBは将来 `/sanpai/{pref_slug}/` に置く。
+- **都道府県DB（`/kensetsu/{pref_slug}/`）**：`src/data/prefectures.json`（47枠・45都道府県公開＋岩手・高知の2県 draft）＋ `src/data/sponsors.json`（地域スポンサー枠）。産廃の県別DBは将来 `/sanpai/{pref_slug}/` に置く。
 - **専門ガイド（`/guides/{slug}/`・4本）**：`kensetsu-cost` / `kensetsu-requirements` / `kensetsu-documents` / `sanpai-cost`。
 - **信頼性・リード基盤**：`/about/`, `/contact/`, `/privacy/`, Pages Functions（`functions/api/contact.ts`, `functions/api/log-sim.ts`）＋ D1 `kyoninka-madoguchi-db`（`db/schema.sql`）。
 
 ## 2. 県データの公開条件（`src/lib/prefectures.ts`）
 - `status === 'published'` に加え、`fee_new`・`electronic_apply`・`department`・`official_url` の4項目が非空かつ `要確認` / `公式HPに明記なし` を含まないレコードだけがビルド出力される。
 - 手引きPDF・申請様式は再配布せず、公式URLへ直リンクする。
-- 受付時間など必須4項目以外が公式HPで確認できない場合は、`hours` に「公式HPに明記なし（…）」と一次確認結果のまま記載して公開してよい（岐阜・福島）。推測で埋めない。
+- 受付時間など必須4項目以外が公式HPで確認できない場合は、`hours` に「公式HPに明記なし（…）」と一次確認結果のまま記載して公開してよい（岐阜・福島、第3弾の徳島・香川・佐賀・大分・宮崎・沖縄など）。推測で埋めない。
+- `isConfirmed` は「公式HPに明記なし」の文字列でしか弾かないため、「手引きに明記なし」のように表現が違うと通過してしまう（岩手の `electronic_apply`）。公開可否は文字列ゲートに頼らず `status` で明示的に管理する。
+- 第3弾以降の一次DBは `electronic_apply`・`department`・`apply_method` が句点で終わる文章型になっている（例：「JCIP対応。ログインにはGビズIDが必要。」）。`/kensetsu/[pref_slug].astro` は `trimEnd` で句点を落としてから接続し、`対応` で始まらない値は FAQ・ルート1に県別の対応範囲として表示する（沖縄は新規がJCIP対象外のため、一律の「オンラインで新規…提出できます」を出さない）。
 - 県庁サイトはURL体系ごと移転することが多い（2026-12-07時点で公開18都府県中9都道府県・24欄が404またはホスト名解決失敗）。年度ごとのPDF直リンクではなく、現行資料をたどれるHTML案内ページを登録し、四半期に一度は外部URLを全件GETで点検する。
 - 愛知県 `pref.aichi.jp` はアクセス制御（Incapsula）で手元から403・本文なし200になることがある。リンク切れ判定は別地点からの明示GETとタイトル取得で行う。
 - 県の建設業担当が独自ドメインで運営するサイトもある（例：茨城県 `kennsetugyou-ibaraki.jp`。フッターに「茨城県土木部監理課 建設業担当」と明記）。運営主体をページ上で確認してから一次URLとして採用する。
