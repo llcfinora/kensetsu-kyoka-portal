@@ -4,19 +4,25 @@
 - **本番**：`https://kyoninka-madoguchi.com/`（ブランド `許認可の窓口`）。仮ドメイン `kensetsu-kyoka-navi.com` と旧ルート `/prefectures/` は廃止済みで、戻してはいけない。
 - **トップ `/`**：3タブ（建設業許可 30秒診断／産廃許可 複数県試算／都道府県窓口を探す）。
 - **無料ツール**：`/tools/sanpai-cost/`（産廃 複数県シミュレーター）、`/tools/gyoshu-checker/`（29業種 国家資格チェッカー）。
-- **都道府県DB（`/kensetsu/{pref_slug}/`）**：`src/data/prefectures.json`（47枠・18都道府県公開＋29県 draft）＋ `src/data/sponsors.json`（地域スポンサー枠）。産廃の県別DBは将来 `/sanpai/{pref_slug}/` に置く。
+- **都道府県DB（`/kensetsu/{pref_slug}/`）**：`src/data/prefectures.json`（47枠・24都道府県公開＋23県 draft）＋ `src/data/sponsors.json`（地域スポンサー枠）。産廃の県別DBは将来 `/sanpai/{pref_slug}/` に置く。
 - **専門ガイド（`/guides/{slug}/`・4本）**：`kensetsu-cost` / `kensetsu-requirements` / `kensetsu-documents` / `sanpai-cost`。
 - **信頼性・リード基盤**：`/about/`, `/contact/`, `/privacy/`, Pages Functions（`functions/api/contact.ts`, `functions/api/log-sim.ts`）＋ D1 `kyoninka-madoguchi-db`（`db/schema.sql`）。
 
 ## 2. 県データの公開条件（`src/lib/prefectures.ts`）
 - `status === 'published'` に加え、`fee_new`・`electronic_apply`・`department`・`official_url` の4項目が非空かつ `要確認` / `公式HPに明記なし` を含まないレコードだけがビルド出力される。
 - 手引きPDF・申請様式は再配布せず、公式URLへ直リンクする。
+- 受付時間など必須4項目以外が公式HPで確認できない場合は、`hours` に「公式HPに明記なし（…）」と一次確認結果のまま記載して公開してよい（岐阜・福島）。推測で埋めない。
+- 県庁サイトはURL体系ごと移転することが多い（2026-12-07時点で公開18都府県中9都道府県・24欄が404またはホスト名解決失敗）。年度ごとのPDF直リンクではなく、現行資料をたどれるHTML案内ページを登録し、四半期に一度は外部URLを全件GETで点検する。
+- 愛知県 `pref.aichi.jp` はアクセス制御（Incapsula）で手元から403・本文なし200になることがある。リンク切れ判定は別地点からの明示GETとタイトル取得で行う。
 - 県の建設業担当が独自ドメインで運営するサイトもある（例：茨城県 `kennsetugyou-ibaraki.jp`。フッターに「茨城県土木部監理課 建設業担当」と明記）。運営主体をページ上で確認してから一次URLとして採用する。
 
 ## 3. UI・CSS実装ルール
 - **ヒーロー帯はバッジ＋H1のみ**：ファーストビューで即ツールが見える高さを確保する。
 - **埋め込みツールはコンテナクエリで2カラム切替**：`container-type: inline-size`＋`@container (min-width: 760px)`。記事内（約580〜600px）は縦1カラム。
 - **サイドバーボタンの色上書き防止**：`.acard a:not(.action):not(.cta-btn)` を使い、`.action.primary` の白文字を守る。
+- **404ページ**：`src/pages/404.astro` は `Layout` に `noindex={true}` を渡す（`noindex` のときは canonical を出力しない）。`astro.config.mjs` の sitemap `filter` で `/404` を除外し、`check-build.mjs` は `/404.html` を公開ルート突合から外して別途検証する。Cloudflare Pages はルートに `404.html` があると未存在URLに HTTP 404 を返す（無いと SPA 扱いで200の soft 404 になる）。
+- **ハウスルール監査の落とし穴**：`check-seo-health.mjs` の「同一文末3連続」は `<article>` 内の `<p>` を順に見るため、埋め込みツールの文言や記事末CTAの `<p>` も連続判定に含まれる。記事データだけでなくテンプレート側の固定文も語尾を確認する。期間は `カ月`・箇所は `カ所`、①〜③などの環境依存文字はボタン文言でも使わない。
+- **強調記法の出力先**：ガイドの `summary` はトップのカードにも流用されるため、カード・一覧・title・description・FAQ質問・callout見出しでは `stripInlineMarkup` を通す。
 - **共通インライン強調**：`src/lib/inline-markup.ts` の `renderInlineMarkup`（HTMLエスケープ後に `==`/`!!`/`**` だけをタグ化）を `set:html` で使い、JSON-LD・meta には `stripInlineMarkup` を通す。`scripts/check-build.mjs` が本文・JSON-LD・metaの未展開記法0件と内部用語0件をアサートする。
 
 ## 4. 運用・デプロイ
