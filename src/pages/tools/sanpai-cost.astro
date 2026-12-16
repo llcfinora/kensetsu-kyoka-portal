@@ -45,7 +45,6 @@ const breadcrumbData = {
         </nav>
         <span class="hero-badge">無料・登録不要</span>
         <h1>産廃収集運搬業許可 複数県申請・費用シミュレーター</h1>
-        <p>積込地と荷降地の自治体数・新規/更新・講習会受講状況を選ぶだけで、法定手数料と総額目安を即時計算します。</p>
       </div>
     </section>
 
@@ -73,14 +72,15 @@ const breadcrumbData = {
 </Layout>
 
 <style>
-  .th { padding: 24px 0 64px; }
-  .th h1 { margin: 10px 0 8px; font-size: clamp(22px, 3vw, 31px); font-weight: 800; }
-  .th p { margin: 0; color: #e2e8f0; font-size: 16px; max-width: 720px; }
-  .tw { margin-top: -38px; padding-bottom: 56px; display: grid; gap: 24px; }
-  .tbox, .tfaq { padding: clamp(18px, 3vw, 30px); }
-  .tfaq h2 { margin: 0 0 14px; font-size: 20px; font-weight: 800; }
-  .tfaq dl { margin: 0 0 20px; display: grid; gap: 14px; }
-  .tfaq dt { font-weight: 800; margin-bottom: 4px; }
-  .tfaq dd { margin: 0; color: var(--sub); }
+  .th { padding: 24px 0 72px; }
+  .th h1 { margin: 12px 0 0; font-size: clamp(22px, 3vw, 31px); font-weight: 800; line-height: 1.4; }
+  .tw { margin-top: -48px; padding-bottom: var(--section-gap); display: grid; gap: var(--card-gap); }
+  .tbox, .tfaq { padding: var(--card-pad); }
+  .tfaq h2 { margin: 0 0 16px; font-size: 20px; font-weight: 800; line-height: 1.45; }
+  .tfaq dl { margin: 0 0 28px; display: grid; }
+  .tfaq dl > div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .tfaq dl > div:first-child { padding-top: 0; }
+  .tfaq dt { font-weight: 800; margin-bottom: 8px; }
+  .tfaq dd { margin: 0; color: var(--sub); line-height: 1.8; }
   .tlinks { display: flex; flex-wrap: wrap; gap: 12px; }
 </style>

@@ -13,10 +13,7 @@ const quickPrefs = publishedPrefectures.slice(0, 6);
   <main>
     <section class="hero-band top-hero">
       <div class="frame">
-        <div class="top-meta">
-          <span class="hero-badge">無料・登録不要</span>
-          <span class="hero-meta">一次確認済み {publishedPrefectures.length}都道府県DB ＋ 3つの無料診断ツール</span>
-        </div>
+        <span class="hero-badge">無料・登録不要</span>
         <h1>建設業・産廃許可の要件・費用30秒診断と、都道府県窓口</h1>
       </div>
     </section>
@@ -106,7 +103,7 @@ const quickPrefs = publishedPrefectures.slice(0, 6);
           <div>
             <span class="eyebrow">FREE TOOLS</span>
             <h2>許認可の無料診断・試算ツール</h2>
-            <p class="sec-sub">建設業許可・産廃収集運搬業許可の費用と要件を、登録不要で試算できます。</p>
+            <p class="sec-sub">一次確認済みの{publishedPrefectures.length}都道府県DBとあわせて、建設業許可・産廃収集運搬業許可の費用と要件を登録不要で試算できます。</p>
           </div>
           <a href="/tools/" class="more-link">ツール一覧を見る →</a>
         </div>
@@ -229,54 +226,56 @@ const quickPrefs = publishedPrefectures.slice(0, 6);
 </script>
 
 <style>
-  .top-hero { padding: 20px 0 72px; }
-  .top-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .top-hero h1 { margin: 0; font-size: clamp(23px, 3.4vw, 33px); font-weight: 800; line-height: 1.32; color: #fff; }
-  .ws-wrap { margin-top: -52px; padding-bottom: 44px; }
+  .top-hero { padding: 24px 0 80px; }
+  .top-hero h1 { margin: 12px 0 0; font-size: clamp(23px, 3.4vw, 33px); font-weight: 800; line-height: 1.36; color: #fff; }
+  .ws-wrap { margin-top: -56px; }
   .ws-card { overflow: hidden; }
-  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--surface); border-bottom: 1px solid var(--line); scroll-margin-top: 8px; }
-  .tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; min-width: 0; min-height: 60px; padding: 6px 4px; font: inherit; font-size: 14px; font-weight: 700; line-height: 1.4; color: var(--sub); background: transparent; border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
-  .tabs button + button { border-left: 1px solid var(--line); }
+  /* タブ：区切り線なし。#EFEFEF 面の上で選択中だけ白面＋下線（状態表示）にする */
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px 4px 0; background: var(--surface-sunken); scroll-margin-top: 8px; }
+  .tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; min-width: 0; min-height: 60px; padding: 6px 4px; font: inherit; font-size: 14px; font-weight: 700; line-height: 1.4; color: var(--sub); background: transparent; border: 0; border-bottom: 3px solid transparent; border-radius: var(--r-md) var(--r-md) 0 0; cursor: pointer; }
+  .tabs button:hover { color: var(--brand); }
   .tabs button[aria-selected=true] { background: #fff; color: var(--brand); border-bottom-color: var(--brand); font-weight: 800; }
   .tabs button:focus-visible { outline-offset: -3px; }
   .tab-k, .tab-v { white-space: nowrap; }
   @media (min-width: 640px) {
     .tabs button { flex-direction: row; gap: 6px; min-height: 56px; padding: 8px; font-size: 15px; }
   }
-  .panel-more { margin: 18px 0 0; font-size: 15px; }
+  .panel-more { margin: 20px 0 0; font-size: 15px; }
   .panel-more a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
-  .panel { padding: clamp(14px, 3vw, 30px); min-width: 0; }
+  .panel { padding: var(--card-pad); min-width: 0; }
 
-  .pref-head h2 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
-  .pref-head p { margin: 0 0 14px; font-size: 15px; color: var(--sub); }
-  .pref-search-bar { margin-bottom: 12px; }
-  .pref-search-bar input { width: 100%; max-width: 440px; min-width: 0; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--line-strong); border-radius: 10px; font: inherit; font-size: 16px; background: #fff; }
+  .pref-head h2 { margin: 0 0 8px; font-size: 20px; font-weight: 800; line-height: 1.45; }
+  .pref-head p { margin: 0 0 16px; font-size: 15px; color: var(--sub); line-height: 1.8; }
+  .pref-search-bar { margin-bottom: 16px; }
+  .pref-search-bar input { width: 100%; max-width: 440px; min-width: 0; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line-control); border-radius: var(--r-md); font: inherit; font-size: 16px; background: #fff; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .quick-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; font-size: 14px; color: var(--sub); }
-  .quick-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 12px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-weight: 700; text-decoration: none; }
+  .quick-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; font-size: 14px; color: var(--sub); }
+  .quick-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 14px; border-radius: var(--r-md); background: var(--brand-soft); color: var(--brand); font-weight: 700; text-decoration: none; }
   .quick-links a:hover { background: var(--brand); color: #fff; }
-  .pref-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; }
-  .pref-grid a { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-decoration: none; color: var(--ink); min-height: 62px; transition: border-color 0.15s ease, background-color 0.15s ease; }
-  .pref-grid a:hover { border-color: var(--brand); background: var(--brand-soft); }
+  .pref-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 8px; }
+  .pref-grid a { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-sunken); text-decoration: none; color: var(--ink); min-height: 60px; transition: background-color 0.15s ease; }
+  .pref-grid a:hover { background: var(--brand-soft); }
   .pref-grid strong { display: block; font-size: 17px; color: var(--brand); }
   .pref-grid span { font-size: 14px; color: var(--sub); }
-  .pref-empty { padding: 20px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); margin-top: 12px; }
+  .pref-empty { padding: 20px; border-radius: var(--r-md); background: var(--surface-sunken); margin-top: 16px; }
   .pref-empty p { margin: 0 0 8px; font-size: 15px; }
-  .pref-empty-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .pref-empty-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 
-  .tools-band { padding: 10px 0 48px; }
-  .guides-band { background: #fff; border-top: 1px solid var(--line); padding: 44px 0 56px; }
-  .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
+  .tools-band { padding: var(--section-gap) 0; }
+  .guides-band { background: #fff; padding: var(--section-gap) 0; }
+  .guides-band .g-card { background: var(--surface-sunken); }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
   .eyebrow { display: block; font-size: 14px; font-weight: 800; letter-spacing: 0.08em; color: var(--brand); margin-bottom: 4px; }
-  .sec-head h2 { margin: 0; font-size: 22px; font-weight: 800; }
-  .sec-sub { margin: 6px 0 0; font-size: 15px; color: var(--sub); }
+  .sec-head h2 { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.45; }
+  .sec-sub { margin: 8px 0 0; font-size: 15px; color: var(--sub); line-height: 1.8; }
   .more-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 800; color: var(--brand); text-decoration: underline; }
 
-  .tools-grid, .guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 18px; }
-  .t-card, .g-card { display: flex; flex-direction: column; justify-content: space-between; padding: 22px; text-decoration: none; color: var(--ink); transition: border-color 0.15s ease, transform 0.15s ease; }
-  .t-card:hover, .g-card:hover { border-color: var(--brand); transform: translateY(-2px); }
-  .t-cat, .g-cat { display: inline-block; align-self: flex-start; padding: 3px 10px; border-radius: 5px; background: var(--brand-soft); color: var(--brand); font-size: 14px; font-weight: 800; margin-bottom: 10px; }
-  .t-card h3, .g-card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; line-height: 1.45; }
-  .t-card p, .g-card p { margin: 0; font-size: 15px; color: var(--sub); }
-  .t-card strong, .g-link { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 800; color: var(--brand); }
+  .tools-grid, .guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--card-gap); }
+  .t-card, .g-card { display: flex; flex-direction: column; justify-content: space-between; padding: var(--card-pad); text-decoration: none; color: var(--ink); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .t-card:hover, .g-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
+  .t-cat, .g-cat { display: inline-block; align-self: flex-start; padding: 3px 10px; border-radius: var(--r-sm); background: var(--brand-soft); color: var(--brand); font-size: 14px; font-weight: 800; margin-bottom: 12px; }
+  .guides-band .g-cat { background: #fff; }
+  .t-card h3, .g-card h3 { margin: 0 0 12px; font-size: 18px; font-weight: 800; line-height: 1.5; }
+  .t-card p, .g-card p { margin: 0; font-size: 15px; color: var(--sub); line-height: 1.8; }
+  .t-card strong, .g-link { margin-top: 20px; font-size: 14px; font-weight: 800; color: var(--brand); }
 </style>

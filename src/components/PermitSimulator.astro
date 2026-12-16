@@ -21,9 +21,8 @@ const initialContactHref = `/contact/?menu=${encodeURIComponent(init.menuId)}${
   aria-label="建設業許可 要件・費用30秒診断"
 >
   {variant !== 'guide' && (
-    <div class="psim-head">
-      <h2>{prefName ? `${prefName}の` : ''}建設業許可 要件・費用 <span>30秒診断</span></h2>
-      {prefName && <span class="psim-badge">{prefName}（知事新規 9万円）</span>}
+    <div class={variant === 'top' ? 'psim-head psim-head-sr' : 'psim-head'}>
+      <h2>{prefName ? `${prefName}の建設業許可 報酬込み総額試算・` : '建設業許可 要件・費用 '}<span>{prefName ? '要件診断' : '30秒診断'}</span></h2>
     </div>
   )}
 
@@ -215,50 +214,53 @@ const initialContactHref = `/contact/?menu=${encodeURIComponent(init.menuId)}${
   .psim { min-width: 0; }
   /* 2カラム切替はビューポートではなく設置先の幅で判定する。固定バー(.psim-sticky)の基準を変えないよう、コンテナは内側ラッパーに置く */
   .psim-cq { container-type: inline-size; min-width: 0; }
-  .psim-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 16px; }
-  .psim-head h2 { margin: 0; font-size: clamp(19px, 2.4vw, 22px); font-weight: 800; }
+  .psim-head { margin-bottom: 20px; }
+  .psim-head h2 { margin: 0; font-size: clamp(19px, 2.4vw, 22px); font-weight: 800; line-height: 1.45; }
   .psim-head h2 span { color: var(--brand); }
-  .psim-badge { padding: 4px 12px; border-radius: 6px; background: var(--brand-soft); color: var(--brand); font-size: 14px; font-weight: 800; }
+  /* トップではタブ名・H1と重複するため見出しは読み上げ専用にする */
+  .psim-head-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
   .psim-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
-  .psim-inputs { display: grid; gap: 16px; }
-  .psim-inputs fieldset { margin: 0; padding: 0; border: 0; }
+  .psim-inputs { display: grid; gap: 20px; }
+  .psim-inputs fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   .psim-inputs legend { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: var(--ink); }
   .psim-opts { display: grid; gap: 8px; grid-template-columns: 1fr; }
   .psim-choice { position: relative; cursor: pointer; }
   .psim-choice input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
-  .psim-choice span { display: flex; min-height: 46px; align-items: center; justify-content: center; padding: 8px 12px; border: 1.5px solid var(--line-strong); border-radius: 9px; background: #fff; font-size: 15px; font-weight: 700; text-align: center; transition: all 0.12s ease; }
+  .psim-choice span { display: flex; min-height: 46px; align-items: center; justify-content: center; padding: 8px 12px; border: 1px solid var(--line-control); border-radius: var(--r-md); background: #fff; font-size: 15px; font-weight: 700; text-align: center; transition: all 0.12s ease; }
   .psim-choice input:checked + span { background: var(--brand); border-color: var(--brand); color: #fff; }
-  .psim-checks { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .psim-checks-title { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
-  .psim-checks label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-size: 15px; }
+  .psim-choice input:focus-visible + span { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .psim-checks { display: grid; gap: 4px; padding: 16px 20px; border-radius: var(--r-md); background: var(--surface-sunken); }
+  .psim-checks-title { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .psim-checks label { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; font-size: 15px; line-height: 1.6; }
   .psim-checks input { width: 20px; height: 20px; accent-color: var(--brand); flex: none; }
 
-  .psim-result { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08); }
-  .psim-r-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; padding: 13px 18px; background: #0f172a; color: #fff; font-size: 14px; font-weight: 800; }
+  /* 結果パネル：外枠なし。濃色見出し帯＋#EFEFEF 面で入力側と区切る */
+  .psim-result { border-radius: var(--r-lg); overflow: hidden; background: var(--surface-sunken); }
+  .psim-r-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 20px; background: var(--panel-head); color: #fff; font-size: 14px; font-weight: 800; }
   .psim-r-sub { color: #fde68a; }
-  .psim-r-body { padding: 20px; }
-  .psim-price { display: block; font-size: clamp(28px, 3.4vw, 36px); font-weight: 900; line-height: 1.25; margin-bottom: 14px; }
+  .psim-r-body { padding: var(--card-pad); }
+  .psim-price { display: block; font-size: clamp(28px, 3.4vw, 36px); font-weight: 900; line-height: 1.25; margin-bottom: 16px; }
   .psim-bar-wrap { margin-bottom: 16px; }
-  .psim-bar { height: 12px; border-radius: 999px; overflow: hidden; display: flex; background: #e2e8f0; }
+  .psim-bar { height: 12px; border-radius: var(--r-pill); overflow: hidden; display: flex; background: #fff; }
   .psim-seg { height: 100%; transition: width 0.25s ease; }
   .s1 { background: #1e3a8a; } .s2 { background: #3b82f6; } .s3 { background: #d97706; }
   .psim-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 14px; color: var(--sub); }
-  .psim-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .psim-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .psim-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
   .d1 { background: #1e3a8a; } .d2 { background: #3b82f6; } .d3 { background: #d97706; }
   .psim-legend b { color: var(--ink); }
-  .psim-r-body dl { margin: 0 0 14px; padding-top: 12px; border-top: 1px solid var(--line); }
-  .psim-r-body dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; padding: 7px 0; font-size: 15px; }
+  .psim-r-body dl { margin: 0 0 16px; }
+  .psim-r-body dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
   .psim-r-body dt { color: var(--sub); margin: 0; white-space: nowrap; }
   .psim-r-body dd { margin: 0 0 0 auto; min-width: 0; font-weight: 800; text-align: right; text-wrap: balance; }
-  .psim-req { margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; background: #f0f5ff; border-left: 4px solid var(--brand); font-size: 14px; line-height: 1.65; color: var(--ink); }
+  .psim-req { margin: 0 0 16px; padding: 12px 16px; border-radius: var(--r-md); background: #fff; border-left: 3px solid var(--brand); font-size: 14px; line-height: 1.7; color: var(--ink); }
   .psim-req[data-status="warn"] { background: var(--warn-bg); border-left-color: var(--warn-border); }
   .psim-cta { width: 100%; }
-  .psim-note { margin: 10px 0 0; font-size: 14px; color: var(--sub); text-align: center; }
+  .psim-note { margin: 12px 0 0; font-size: 14px; color: var(--sub); text-align: center; }
 
-  .psim-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #0f172a; color: #fff; border-top: 2px solid var(--brand); box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.25); padding: 10px 16px; }
+  .psim-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--panel-head); color: #fff; box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.2); padding: 10px 16px; }
   .psim-sticky-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .psim-sticky-lbl { display: block; font-size: 14px; color: #bfdbfe; line-height: 1.2; }
+  .psim-sticky-lbl { display: block; font-size: 14px; color: #D4D4D4; line-height: 1.2; }
   .psim-sticky strong { font-size: 20px; font-weight: 900; color: #fff; }
   .psim-sticky-btn { min-height: 44px; padding: 8px 16px; font-size: 15px; white-space: nowrap; }
 
@@ -268,6 +270,6 @@ const initialContactHref = `/contact/?menu=${encodeURIComponent(init.menuId)}${
   }
   /* 記事内（variant=guide）は常に縦1カラム：上に入力、下に全幅の結果パネル */
   @container (min-width: 760px) {
-    .psim:not([data-variant="guide"]) .psim-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .psim:not([data-variant="guide"]) .psim-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; }
   }
 </style>

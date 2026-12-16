@@ -29,7 +29,12 @@ const trimEnd = (v: string) => v.trim().replace(/[。．]+$/, "");
 const jcipFull = /^対応/.test(pref.electronic_apply);
 const deptShort = trimEnd(pref.department.split("。")[0]);
 const deptIsSentence = pref.department.includes("。");
-const title = `${pref.prefecture}の建設業許可申請｜窓口・法定手数料・電子申請（JCIP）・手引き`;
+// 1位の県庁ページと差別化するため、県庁に無い「報酬込みの総額試算・要件診断」を title 前半に置く
+const title = `${pref.prefecture}の建設業許可の費用・要件診断｜報酬込み総額試算と窓口・電子申請`;
+const h1 = `${pref.prefecture}の建設業許可の費用・要件診断と申請窓口`;
+const feeNewShort = pref.fee_new.split('（')[0];
+const feeRenewShort = pref.fee_renew.split('（')[0];
+const description = `${pref.prefecture}の建設業許可にかかる行政書士報酬＋法定手数料（新規${feeNewShort}・更新${feeRenewShort}）の総額を30秒で試算し、許可要件もセルフ診断できます。担当窓口と電子申請（JCIP）の対応状況、公式の申請手引きもまとめています。`;
 
 const faqs = [
   {
@@ -46,7 +51,7 @@ const faqs = [
     q: `${pref.prefecture}の建設業許可の担当窓口はどこですか？`,
     a: deptIsSentence
       ? `${trimEnd(pref.department)}。連絡先の例は${pref.address}、電話は${pref.phone}です。営業所所在地によって管轄の土木事務所・建設事務所・振興局が窓口になる場合は最新手引きをご確認ください。`
-      : `${pref.department}（${pref.address}／電話：${pref.phone}）です。営業所所在地によって管轄の土木事務所・建設事務所・振興局が窓口になる場合は最新手引きをご確認ください。`,
+      : `${pref.department}（${pref.address}／電話：${pref.phone}）です。営業所所在地によっては、管轄の土木事務所・建設事務所・振興局が窓口になります。`,
   },
 ];
 
@@ -71,7 +76,7 @@ const breadcrumbData = {
 ---
 <Layout
   title={title}
-  description={`${pref.prefecture}の建設業許可申請について、担当窓口（${deptShort}）・法定手数料・電子申請（JCIP）対応・公式手引きリンクと30秒要件診断をまとめています。`}
+  description={description}
 >
   <main>
     <div class="hero-band pref-hero">
@@ -80,7 +85,7 @@ const breadcrumbData = {
           <a href="/">ホーム</a><span>/</span><a href="/#prefectures">都道府県窓口</a><span>/</span><strong>{pref.prefecture}</strong>
         </nav>
         <div class="pref-hero-row">
-          <h1>{title}</h1>
+          <h1>{h1}</h1>
           <span class="hero-badge">公式HP確認：{pref.verified_date}</span>
         </div>
       </div>
@@ -126,7 +131,12 @@ const breadcrumbData = {
         </section>
       )}
 
-      <!-- 3. 申請方法に応じた行動分岐 -->
+      <!-- 3. 報酬込み総額試算・要件診断（title で約束した内容をファーストビュー直下に置く） -->
+      <div class="soft-card pref-sim-box">
+        <PermitSimulator variant="pref" prefName={pref.prefecture} />
+      </div>
+
+      <!-- 4. 申請方法に応じた行動分岐 -->
       <section class="soft-card pref-branch">
         <h2>{pref.prefecture}での3つの申請ルート</h2>
         <div class="branch-grid">
@@ -140,7 +150,7 @@ const breadcrumbData = {
           <div class="branch-item">
             <span class="b-num">ルート2</span>
             <h3>窓口・郵送で書面提出</h3>
-            <p>{trimEnd(pref.apply_method)}。最新の様式と手数料納付方法（電子納付・キャッシュレス・証紙等）は必ず公式手引きでご確認ください。</p>
+            <p>{trimEnd(pref.apply_method)}。手数料の納付方法（電子納付・キャッシュレス・証紙等）は手引きに記載があります。</p>
             <a class="doc-link" href={pref.form_url} target="_blank" rel="noopener">申請様式ページを開く ↗</a>
           </div>
           <div class="branch-item branch-pro">
@@ -155,7 +165,7 @@ const breadcrumbData = {
         </div>
       </section>
 
-      <!-- 4. 手続き4ステップ -->
+      <!-- 5. 手続き4ステップ -->
       <section class="soft-card pref-steps">
         <h2>{pref.prefecture}で建設業許可を取得する4ステップ</h2>
         <ol class="step-list">
@@ -178,9 +188,9 @@ const breadcrumbData = {
         </ol>
       </section>
 
-      <!-- 5. 担当窓口・公式書類テーブル -->
+      <!-- 6. 担当窓口・公式書類テーブル -->
       <section class="soft-card pref-table-card">
-        <div class="tbl-head">{pref.prefecture}の建設業許可 担当窓口・公式書類一覧</div>
+        <h2>{pref.prefecture}の建設業許可 担当窓口・公式書類一覧</h2>
         <table>
           <tbody>
             <tr><th>担当窓口</th><td>{pref.department}</td></tr>
@@ -197,14 +207,9 @@ const breadcrumbData = {
         </table>
       </section>
 
-      <div class="pref-note-box">
+      <div class="pref-note-box callout-accent">
         <h2>{pref.prefecture}で申請するときの実務上の注意点</h2>
         <p>{pref.local_note}</p>
-      </div>
-
-      <!-- 6. 地域連動シミュレーター -->
-      <div class="soft-card pref-sim-box">
-        <PermitSimulator variant="pref" prefName={pref.prefecture} />
       </div>
 
       <!-- 7. 近隣・主要都道府県リンク＆関連ガイド -->
@@ -232,6 +237,7 @@ const breadcrumbData = {
           ))}
         </dl>
       </section>
+      <p class="pref-source">掲載情報は{pref.verified_date}に{pref.prefecture}の公式ホームページで確認した内容です。受付方法・手数料の納付方法・様式は改定されることがあるため、申請前に最新の手引きをご確認ください。試算額は一般的な報酬相場にもとづく目安です。</p>
     </div>
 
     <script type="application/ld+json" set:html={JSON.stringify(faqData).replace(/</g, '\\u003c')} />
@@ -240,67 +246,74 @@ const breadcrumbData = {
 </Layout>
 
 <style>
-  .pref-hero { padding: 20px 0 64px; }
-  .pref-hero-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .pref-hero { padding: 24px 0 72px; }
+  .pref-hero-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
   .pref-hero h1 { margin: 0; font-size: clamp(21px, 3vw, 30px); font-weight: 800; line-height: 1.38; }
-  .pref-body { margin-top: -42px; padding-bottom: 56px; display: grid; gap: 24px; }
-  .pref-answer-card { padding: clamp(18px, 3vw, 26px); }
-  .ans-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 16px; }
-  .ans-grid > div { padding: 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
-  .ans-grid .ans-main { background: var(--brand-soft); border: 2px solid var(--brand); }
+  .pref-body { margin-top: -48px; padding-bottom: var(--section-gap); display: grid; gap: var(--card-gap); }
+  .pref-answer-card { padding: var(--card-pad); }
+  .ans-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 20px; }
+  /* 白カード内の入れ子は枠線なしの塗り面だけで区切る */
+  .ans-grid > div { padding: 16px 20px; border-radius: var(--r-md); background: var(--surface-sunken); }
+  .ans-grid .ans-main { background: var(--brand-soft); }
   .ans-grid dt { font-size: 14px; font-weight: 700; color: var(--sub); margin-bottom: 4px; }
   .ans-grid .ans-main dt { color: var(--brand); }
   .ans-grid dd { margin: 0; font-size: clamp(20px, 2.6vw, 26px); font-weight: 900; line-height: 1.35; }
   .ans-actions { display: grid; grid-template-columns: 1fr; gap: 12px; }
 
-  .sponsor-card { padding: 22px; border-radius: 14px; background: #0f172a; color: #fff; border: 2px solid #f59e0b; }
-  .sp-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
-  .sp-badge { padding: 3px 10px; border-radius: 5px; background: #fde68a; color: #0f172a; font-size: 13px; font-weight: 800; }
-  .sp-area { font-size: 14px; color: #cbd5e1; }
-  .sponsor-card h2 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
-  .sponsor-card p { margin: 0 0 14px; color: #e2e8f0; font-size: 15px; }
+  .sponsor-card { padding: var(--card-pad); border-radius: var(--r-lg); background: var(--panel-head); color: #fff; }
+  .sp-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .sp-badge { padding: 3px 10px; border-radius: var(--r-sm); background: #fde68a; color: #18181B; font-size: 14px; font-weight: 800; }
+  .sp-area { font-size: 14px; color: #D4D4D4; }
+  .sponsor-card h2 { margin: 0 0 8px; font-size: 20px; font-weight: 800; }
+  .sponsor-card p { margin: 0 0 16px; color: #E5E5E5; font-size: 16px; }
   .sp-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-  .sp-fee { font-size: 15px; font-weight: 800; color: #fde68a; }
-  .sp-note { margin: 10px 0 0 !important; font-size: 13px !important; color: #cbd5e1 !important; }
+  .sp-fee { font-size: 16px; font-weight: 800; color: #fde68a; }
+  .sp-note { margin: 12px 0 0 !important; font-size: 14px !important; color: #D4D4D4 !important; }
 
-  .pref-branch, .pref-steps, .pref-links-box, .pref-sim-box, .pref-faq-box { padding: clamp(18px, 3vw, 26px); }
-  .pref-branch h2, .pref-steps h2, .pref-links-box h2, .pref-faq-box h2 { margin: 0 0 16px; font-size: 20px; font-weight: 800; }
-  .branch-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-  .branch-item { padding: 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
-  .branch-pro { background: #fff; border: 2px solid var(--brand); }
-  .b-num { align-self: flex-start; padding: 2px 9px; border-radius: 5px; background: var(--brand-soft); color: var(--brand); font-size: 13px; font-weight: 800; }
-  .branch-item h3 { margin: 0; font-size: 17px; font-weight: 800; }
-  .branch-item p { margin: 0; font-size: 15px; color: var(--sub); flex: 1; }
-  .branch-item p.b-scope { flex: none; margin-top: 8px; font-size: 14px; }
+  .pref-branch, .pref-steps, .pref-links-box, .pref-sim-box, .pref-faq-box { padding: var(--card-pad); }
+  .pref-branch h2, .pref-steps h2, .pref-links-box h2, .pref-faq-box h2, .pref-table-card h2 { margin: 0 0 16px; font-size: 20px; font-weight: 800; line-height: 1.45; }
+  .branch-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .branch-item { padding: 20px; border-radius: var(--r-md); background: var(--surface-sunken); display: flex; flex-direction: column; gap: 8px; }
+  .branch-pro { background: var(--brand-soft); }
+  .b-num { align-self: flex-start; padding: 2px 10px; border-radius: var(--r-sm); background: #fff; color: var(--brand); font-size: 14px; font-weight: 800; }
+  .branch-item h3 { margin: 4px 0 0; font-size: 17px; font-weight: 800; }
+  .branch-item p { margin: 0; font-size: 15px; color: var(--sub); flex: 1; line-height: 1.8; }
+  .branch-item p.b-scope { flex: none; margin-top: 4px; font-size: 14px; }
   .branch-cta { width: 100%; font-size: 15px; }
-  .branch-pr { font-size: 13px; color: var(--sub); text-align: center; }
+  .branch-pr { font-size: 14px; color: var(--sub); text-align: center; }
 
-  .step-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-  .step-list li { padding: 16px; border-radius: 12px; background: var(--surface); border-top: 3px solid var(--brand); }
-  .step-list strong { display: block; font-size: 15px; color: var(--brand); margin-bottom: 6px; }
-  .step-list p { margin: 0; font-size: 14px; color: var(--ink); }
+  .step-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; }
+  .step-list li { padding: 20px; border-radius: var(--r-md); background: var(--surface-sunken); }
+  .step-list strong { display: block; font-size: 15px; color: var(--brand); margin-bottom: 8px; }
+  .step-list p { margin: 0; font-size: 15px; color: var(--ink); line-height: 1.8; }
 
-  .pref-table-card { overflow: hidden; }
-  .tbl-head { padding: 14px 18px; background: #0f172a; color: #fff; font-weight: 800; }
+  /* テーブルは外枠・縦罫線なし：ヘッダー塗り #EFEFEF ＋ 行間の横線のみ */
+  .pref-table-card { padding: var(--card-pad); }
   .pref-table-card table { width: 100%; border-collapse: collapse; }
-  .pref-table-card th, .pref-table-card td { padding: 12px 16px; text-align: left; border-top: 1px solid var(--line); }
-  .pref-table-card th { width: 170px; background: var(--surface); font-size: 14px; font-weight: 700; color: var(--sub); }
-  .doc-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 14px; border-radius: 8px; background: var(--brand-soft); color: var(--brand); font-weight: 700; font-size: 14px; text-decoration: none; }
+  .pref-table-card th, .pref-table-card td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+  .pref-table-card tr:last-child th, .pref-table-card tr:last-child td { border-bottom: 0; }
+  .pref-table-card th { width: 170px; background: var(--surface-sunken); font-size: 14px; font-weight: 700; color: var(--sub); }
+  .pref-table-card td a:not(.doc-link) { color: var(--brand); font-weight: 700; }
+  .doc-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 14px; border-radius: var(--r-md); background: var(--brand-soft); color: var(--brand); font-weight: 700; font-size: 14px; text-decoration: none; }
   .doc-link:hover { background: var(--brand); color: #fff; }
-  .pref-note-box { padding: 20px; border-radius: 14px; background: #f0f5ff; border: 1px solid var(--line); border-left: 6px solid var(--brand); }
-  .pref-note-box h2 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
-  .pref-note-box p { margin: 0; font-size: 16px; line-height: 1.75; }
+  .pref-note-box { padding: var(--card-pad); border-radius: var(--r-lg); background: var(--surface-card); }
+  .pref-note-box h2 { margin: 0 0 12px; font-size: 18px; font-weight: 800; }
+  .pref-note-box p { margin: 0; font-size: 16px; line-height: 1.8; }
 
-  .rel-prefs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-  .rel-prefs a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--brand); font-weight: 700; font-size: 14px; text-decoration: none; }
-  .rel-prefs a:hover { border-color: var(--brand); background: var(--brand-soft); }
-  .pref-links-box h3 { margin: 0 0 10px; font-size: 17px; font-weight: 800; }
+  .rel-prefs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .rel-prefs a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: var(--r-md); background: var(--surface-sunken); color: var(--brand); font-weight: 700; font-size: 14px; text-decoration: none; }
+  .rel-prefs a:hover { background: var(--brand-soft); }
+  .pref-links-box h3 { margin: 0 0 12px; font-size: 17px; font-weight: 800; }
   .rel-guides { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
-  .rel-guides a { color: var(--brand); font-weight: 700; }
+  .rel-guides a { display: inline-block; padding-block: 10px; color: var(--brand); font-weight: 700; }
 
-  .pref-faq-box dl { margin: 0; display: grid; gap: 14px; }
-  .pref-faq-box dt { font-weight: 800; margin-bottom: 4px; }
-  .pref-faq-box dd { margin: 0; color: var(--sub); }
+  .pref-faq-box dl { margin: 0; display: grid; gap: 0; }
+  .pref-faq-box dl > div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .pref-faq-box dl > div:first-child { padding-top: 0; }
+  .pref-faq-box dl > div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .pref-faq-box dt { font-weight: 800; margin-bottom: 8px; }
+  .pref-faq-box dd { margin: 0; color: var(--sub); line-height: 1.8; }
+  .pref-source { margin: 0; font-size: 14px; color: var(--sub); line-height: 1.8; }
 
   @media (min-width: 640px) {
     .ans-grid, .ans-actions { grid-template-columns: 1fr 1fr; }
@@ -310,5 +323,7 @@ const breadcrumbData = {
   }
   @media (max-width: 639px) {
     .pref-table-card tr, .pref-table-card th, .pref-table-card td { display: block; width: 100%; }
+    .pref-table-card th { border-bottom: 0; padding-bottom: 8px; }
+    .pref-table-card td { padding-top: 8px; }
   }
 </style>

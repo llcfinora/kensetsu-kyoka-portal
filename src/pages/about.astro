@@ -1,6 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { SITE } from '../lib/site';
+import { SITE, operatorOrganization } from '../lib/site';
+
+// 運営サイト（WebSite）と運営法人（Organization）の関係を明示する
+const organizationData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.brand,
+  url: `${SITE.url}/`,
+  publisher: operatorOrganization,
+};
 
 const breadcrumbData = {
   '@context': 'https://schema.org',
@@ -25,7 +34,7 @@ const breadcrumbData = {
     <div class="frame sw">
       <article class="soft-card sb">
         <h2>1. 当サイトの運営目的</h2>
-        <p>{SITE.brand}は、建設業許可・産業廃棄物収集運搬業許可の取得や更新を検討している法人・個人事業主の方に向けて、要件診断・費用試算ツールと各都道府県の公式窓口データベースを無料で提供する情報ポータルです。</p>
+        <p>{SITE.brand}は、{SITE.operator.name}が運営する、建設業許可・産業廃棄物収集運搬業許可の取得や更新を検討している法人・個人事業主の方に向けて、要件診断・費用試算ツールと各都道府県の公式窓口データベースを無料で提供する情報ポータルです。</p>
 
         <h2>2. 一次資料の確認・掲載基準方針</h2>
         <p>都道府県ごとの窓口・法定手数料・電子申請（JCIP）対応・申請の手引きリンクは、国土交通省および各都道府県の公式ウェブサイトを確認のうえ掲載しています。</p>
@@ -45,29 +54,35 @@ const breadcrumbData = {
           <tbody>
             <tr><th>サイト名</th><td>{SITE.brand}</td></tr>
             <tr><th>サイトURL</th><td>{SITE.url}</td></tr>
+            <tr><th>運営会社</th><td><a href={SITE.operator.url} target="_blank" rel="noopener">{SITE.operator.name} ↗</a></td></tr>
             <tr><th>主な対象領域</th><td>建設業許可・産業廃棄物収集運搬業許可・関連許認可手続き</td></tr>
             <tr><th>お問い合わせ</th><td><a href="/contact/">お問い合わせ・掲載修正フォーム</a></td></tr>
           </tbody>
         </table>
       </article>
     </div>
+    <script type="application/ld+json" set:html={JSON.stringify(organizationData).replace(/</g, '\\u003c')} />
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData).replace(/</g, '\\u003c')} />
   </main>
 </Layout>
 
 <style>
-  .sh { padding: 24px 0 44px; }
-  .sh h1 { margin: 8px 0 0; font-size: clamp(22px, 3vw, 30px); font-weight: 800; }
-  .sw { padding: 28px 0 56px; max-width: 860px; }
-  .sb { padding: clamp(20px, 4vw, 38px); }
-  .sb h2 { margin: 28px 0 12px; padding-left: 12px; border-left: 4px solid var(--brand); font-size: 20px; font-weight: 800; }
+  .sh { padding: 24px 0 48px; }
+  .sh h1 { margin: 8px 0 0; font-size: clamp(22px, 3vw, 30px); font-weight: 800; line-height: 1.4; }
+  .sw { padding: 32px 0 var(--section-gap); max-width: 860px; }
+  .sb { padding: var(--card-pad); }
+  .sb h2 { margin: 44px 0 16px; font-size: 20px; font-weight: 800; line-height: 1.45; }
   .sb h2:first-child { margin-top: 0; }
-  .sb p { margin: 0 0 12px; font-size: 16px; line-height: 1.8; }
-  .sb table { width: 100%; border-collapse: collapse; margin-top: 12px; border: 1px solid var(--line); }
-  .sb th, .sb td { padding: 12px 14px; border-top: 1px solid var(--line); text-align: left; }
-  .sb th { width: 180px; background: var(--surface); font-weight: 700; color: var(--sub); }
+  .sb p { margin: 0 0 16px; font-size: 16px; line-height: 1.8; }
+  .sb ul { margin: 0 0 16px; padding-left: 22px; display: grid; gap: 8px; line-height: 1.8; }
   .sb a { color: var(--brand); font-weight: 700; }
+  /* 表は外枠・縦罫線なし：見出しセル塗り #EFEFEF ＋ 行間の横線のみ */
+  .sb table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .sb th, .sb td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .sb tr:last-child th, .sb tr:last-child td { border-bottom: 0; }
+  .sb th { width: 180px; background: var(--surface-sunken); font-weight: 700; color: var(--sub); }
   @media (max-width: 639px) {
     .sb tr, .sb th, .sb td { display: block; width: 100%; }
+    .sb th { border-bottom: 0; }
   }
 </style>

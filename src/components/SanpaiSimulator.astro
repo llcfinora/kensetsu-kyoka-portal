@@ -12,7 +12,6 @@ const initHref = `/contact/?menu=sanpai&summary=${encodeURIComponent(init.summar
   {variant === 'page' && (
     <div class="ssim-head">
       <h2>産廃収集運搬業許可 複数県申請 <span>30秒費用試算</span></h2>
-      <span class="ssim-badge">1自治体 新規8.1万円 / 更新7.3万円</span>
     </div>
   )}
 
@@ -178,55 +177,55 @@ const initHref = `/contact/?menu=sanpai&summary=${encodeURIComponent(init.summar
 <style>
   /* 2カラム切替はビューポートではなく設置先の幅で判定する */
   .ssim { min-width: 0; container-type: inline-size; }
-  .ssim-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 16px; }
-  .ssim-head h2 { margin: 0; font-size: clamp(19px, 2.4vw, 22px); font-weight: 800; }
+  .ssim-head { margin-bottom: 20px; }
+  .ssim-head h2 { margin: 0; font-size: clamp(19px, 2.4vw, 22px); font-weight: 800; line-height: 1.45; }
   .ssim-head h2 span { color: var(--brand); }
-  .ssim-badge { padding: 4px 12px; border-radius: 6px; background: var(--brand-soft); color: var(--brand); font-size: 14px; font-weight: 800; }
   .ssim-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
-  .ssim-inputs { display: grid; gap: 16px; }
-  .ssim-inputs fieldset { margin: 0; padding: 0; border: 0; }
+  .ssim-inputs { display: grid; gap: 20px; }
+  .ssim-inputs fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   .ssim-inputs legend { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: var(--ink); }
-  .ssim-range-row { display: flex; align-items: center; gap: 14px; }
-  .ssim-range-row input[type=range] { flex: 1; height: 40px; accent-color: var(--brand); cursor: pointer; }
-  .ssim-count-pill { display: inline-flex; align-items: baseline; gap: 4px; padding: 8px 14px; border-radius: 9px; background: var(--brand-soft); color: var(--brand); font-size: 15px; font-weight: 700; white-space: nowrap; }
+  .ssim-range-row { display: flex; align-items: center; gap: 16px; }
+  .ssim-range-row input[type=range] { flex: 1; min-width: 0; height: 44px; accent-color: var(--brand); cursor: pointer; }
+  .ssim-count-pill { display: inline-flex; align-items: baseline; gap: 4px; padding: 8px 14px; border-radius: var(--r-md); background: var(--brand-soft); color: var(--brand); font-size: 15px; font-weight: 700; white-space: nowrap; }
   .ssim-count-pill strong { font-size: 22px; font-weight: 900; }
-  .ssim-hint { margin: 6px 0 0; font-size: 14px; color: var(--sub); }
+  .ssim-hint { margin: 8px 0 0; font-size: 14px; color: var(--sub); line-height: 1.7; }
   .ssim-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
   .ssim-choice { position: relative; cursor: pointer; }
   .ssim-choice input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
-  .ssim-choice span { display: flex; min-height: 46px; align-items: center; justify-content: center; padding: 8px 12px; border: 1.5px solid var(--line-strong); border-radius: 9px; background: #fff; font-size: 15px; font-weight: 700; text-align: center; }
+  .ssim-choice span { display: flex; min-height: 46px; align-items: center; justify-content: center; padding: 8px 12px; border: 1px solid var(--line-control); border-radius: var(--r-md); background: #fff; font-size: 15px; font-weight: 700; text-align: center; }
   .ssim-choice input:checked + span { background: var(--brand); border-color: var(--brand); color: #fff; }
-  .ssim-check { padding-top: 12px; border-top: 1px solid var(--line); }
-  .ssim-check label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-size: 15px; }
+  .ssim-choice input:focus-visible + span { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .ssim-check { padding: 8px 20px; border-radius: var(--r-md); background: var(--surface-sunken); }
+  .ssim-check label { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; font-size: 15px; line-height: 1.6; }
   .ssim-check input { width: 20px; height: 20px; accent-color: var(--brand); flex: none; }
 
-  .ssim-result { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08); }
-  .ssim-r-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; padding: 13px 18px; background: #0f172a; color: #fff; font-size: 14px; font-weight: 800; }
+  .ssim-result { border-radius: var(--r-lg); overflow: hidden; background: var(--surface-sunken); }
+  .ssim-r-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 20px; background: var(--panel-head); color: #fff; font-size: 14px; font-weight: 800; }
   .ssim-r-sub { color: #fde68a; }
-  .ssim-r-body { padding: 20px; }
-  .ssim-price { display: block; font-size: clamp(28px, 3.4vw, 36px); font-weight: 900; line-height: 1.25; margin-bottom: 14px; }
+  .ssim-r-body { padding: var(--card-pad); }
+  .ssim-price { display: block; font-size: clamp(28px, 3.4vw, 36px); font-weight: 900; line-height: 1.25; margin-bottom: 16px; }
   .ssim-bar-wrap { margin-bottom: 16px; }
-  .ssim-bar { height: 12px; border-radius: 999px; overflow: hidden; display: flex; background: #e2e8f0; }
+  .ssim-bar { height: 12px; border-radius: var(--r-pill); overflow: hidden; display: flex; background: #fff; }
   .ssim-seg { height: 100%; transition: width 0.25s ease; }
   .s1 { background: #1e3a8a; } .s2 { background: #3b82f6; } .s3 { background: #d97706; }
   .ssim-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 14px; color: var(--sub); }
-  .ssim-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .ssim-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .ssim-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
   .d1 { background: #1e3a8a; } .d2 { background: #3b82f6; } .d3 { background: #d97706; }
   .ssim-legend b { color: var(--ink); }
-  .ssim-r-body dl { margin: 0 0 14px; padding-top: 12px; border-top: 1px solid var(--line); }
-  .ssim-r-body dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; padding: 7px 0; font-size: 15px; }
+  .ssim-r-body dl { margin: 0 0 16px; }
+  .ssim-r-body dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
   .ssim-r-body dt { color: var(--sub); margin: 0; white-space: nowrap; }
   .ssim-r-body dd { margin: 0 0 0 auto; min-width: 0; font-weight: 800; text-align: right; text-wrap: balance; }
-  .ssim-advice { margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; background: #f0f5ff; border-left: 4px solid var(--brand); font-size: 14px; line-height: 1.65; }
+  .ssim-advice { margin: 0 0 16px; padding: 12px 16px; border-radius: var(--r-md); background: #fff; border-left: 3px solid var(--brand); font-size: 14px; line-height: 1.7; }
   .ssim-cta { width: 100%; }
-  .ssim-note { margin: 10px 0 0; font-size: 14px; color: var(--sub); text-align: center; }
+  .ssim-note { margin: 12px 0 0; font-size: 14px; color: var(--sub); text-align: center; }
 
   @container (min-width: 520px) {
     .ssim-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   /* 記事内（variant=guide）は常に縦1カラム：上に入力、下に全幅の結果パネル */
   @container (min-width: 760px) {
-    .ssim:not([data-variant="guide"]) .ssim-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .ssim:not([data-variant="guide"]) .ssim-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; }
   }
 </style>

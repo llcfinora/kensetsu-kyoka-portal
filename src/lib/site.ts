@@ -8,4 +8,17 @@ export const SITE = {
   jcipUrl: 'https://prod.jcip.mlit.go.jp/TO/TO00001',
   mlitPermitUrl: 'https://www.mlit.go.jp/totikensangyo/const/1_6_bt_000080.html',
   gaMeasurementId: '', // GA4発行後に G-XXXXXXXXXX を入力すると自動出力される
+  // 運営法人（about ページ表示・JSON-LD の publisher / sameAs で使用）
+  operator: {
+    name: '合同会社Finora',
+    url: 'https://www.finora.jp/',
+  },
 } as const;
+
+/** 運営法人の Organization（JSON-LD 用） */
+export const operatorOrganization = {
+  '@type': 'Organization',
+  name: SITE.operator.name,
+  url: SITE.operator.url,
+  sameAs: [SITE.operator.url],
+};

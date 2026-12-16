@@ -9,9 +9,8 @@ const categories = ['施工管理', '建築・電気・管', '技能検定・そ
 ---
 <section class="gchk" data-gyoshu-checker data-variant={variant} aria-label="建設業29業種・保有国家資格チェッカー">
   {variant === 'page' && (
-    <div class="gchk-head">
-      <h2>保有資格から取れる<span>建設業29業種</span>チェッカー</h2>
-      <span class="gchk-badge">複数資格の同時チェック対応</span>
+    <div class="gchk-head gchk-head-sr">
+      <h2>保有資格から取れる建設業29業種チェッカー</h2>
     </div>
   )}
 
@@ -136,46 +135,50 @@ const categories = ['施工管理', '建築・電気・管', '技能検定・そ
 <style>
   /* 2カラム切替はビューポートではなく設置先の幅で判定する */
   .gchk { min-width: 0; container-type: inline-size; }
-  .gchk-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 16px; }
-  .gchk-head h2 { margin: 0; font-size: clamp(19px, 2.4vw, 22px); font-weight: 800; }
+  .gchk-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 20px; }
+  .gchk-head h2 { margin: 0; font-size: clamp(19px, 2.4vw, 22px); font-weight: 800; line-height: 1.45; }
   .gchk-head h2 span { color: var(--brand); }
-  .gchk-badge { padding: 4px 12px; border-radius: 6px; background: var(--brand-soft); color: var(--brand); font-size: 14px; font-weight: 800; }
+  /* ツールページでは直上のH1と重複するため見出しは読み上げ専用にする */
+  .gchk-head-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+  .gchk-badge { padding: 4px 12px; border-radius: var(--r-sm); background: var(--brand-soft); color: var(--brand); font-size: 14px; font-weight: 800; }
   .gchk-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
-  .gchk-lead { margin: 0 0 14px; font-size: 15px; color: var(--sub); }
-  .gchk-cat-group { margin-bottom: 16px; }
+  .gchk-lead { margin: 0 0 20px; font-size: 16px; color: var(--ink); line-height: 1.8; }
+  .gchk-cat-group { margin-bottom: 20px; }
   .gchk-cat-group h3 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--brand); }
   .gchk-qual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 8px; }
   .gchk-qual-item { position: relative; cursor: pointer; }
   .gchk-qual-item input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
-  .gchk-qual-item span { display: flex; align-items: center; min-height: 46px; padding: 8px 12px; border: 1.5px solid var(--line-strong); border-radius: 9px; background: #fff; font-size: 14px; font-weight: 700; line-height: 1.4; }
+  .gchk-qual-item span { display: flex; align-items: center; min-height: 46px; padding: 8px 12px; border: 1px solid var(--line-control); border-radius: var(--r-md); background: #fff; font-size: 14px; font-weight: 700; line-height: 1.4; }
   .gchk-qual-item input:checked + span { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .gchk-qual-item input:focus-visible + span { outline: 3px solid var(--brand); outline-offset: 2px; }
 
-  .gchk-result { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08); }
-  .gchk-r-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 13px 18px; background: #0f172a; color: #fff; font-size: 14px; font-weight: 800; }
+  .gchk-result { border-radius: var(--r-lg); overflow: hidden; background: var(--surface-sunken); }
+  .gchk-r-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 20px; background: var(--panel-head); color: #fff; font-size: 14px; font-weight: 800; }
   .gchk-r-count { color: #fde68a; font-size: 15px; white-space: nowrap; }
   .gchk-r-count strong { font-size: 22px; }
-  .gchk-r-body { padding: 18px; }
-  .gchk-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 14px; color: var(--sub); margin-bottom: 14px; }
+  .gchk-r-body { padding: var(--card-pad); }
+  .gchk-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--sub); margin-bottom: 16px; }
   .gchk-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-  .gchk-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+  .gchk-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
   .lg-spec { background: #1e3a8a; }
-  .lg-gen { background: #dbeafe; border: 1.5px solid #1e3a8a; }
-  .lg-none { background: #f1f5f9; border: 1px solid #cbd5e1; }
+  .lg-gen { background: #dbeafe; box-shadow: inset 0 0 0 1.5px #1e3a8a; }
+  .lg-none { background: #fff; box-shadow: inset 0 0 0 1px #858585; }
 
-  .gchk-trades { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 6px; }
-  .gchk-trades li { padding: 6px 10px; border-radius: 6px; font-size: 14px; font-weight: 700; transition: all 0.15s ease; }
-  .gchk-trades li[data-level="none"] { background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; }
-  .gchk-trades li[data-level="gen"] { background: #dbeafe; color: #1e3a8a; border: 1.5px solid #1e3a8a; }
-  .gchk-trades li[data-level="spec"] { background: #1e3a8a; color: #fff; border: 1.5px solid #1e3a8a; }
+  .gchk-trades { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .gchk-trades li { padding: 6px 10px; border-radius: var(--r-sm); font-size: 14px; font-weight: 700; transition: all 0.15s ease; }
+  .gchk-trades li[data-level="none"] { background: #fff; color: #525252; }
+  /* 判定状態の識別用（装飾枠ではなく状態表示） */
+  .gchk-trades li[data-level="gen"] { background: #dbeafe; color: #1e3a8a; box-shadow: inset 0 0 0 1.5px #1e3a8a; }
+  .gchk-trades li[data-level="spec"] { background: #1e3a8a; color: #fff; }
 
-  .gchk-notes { padding: 12px 14px; border-radius: 10px; background: #f0f5ff; border-left: 4px solid var(--brand); font-size: 14px; line-height: 1.65; margin-bottom: 16px; display: grid; gap: 6px; }
+  .gchk-notes { padding: 12px 16px; border-radius: var(--r-md); background: #fff; border-left: 3px solid var(--brand); font-size: 14px; line-height: 1.7; margin-bottom: 16px; display: grid; gap: 8px; }
   .gchk-notes :global(p) { margin: 0; }
   .gchk-cta { width: 100%; }
-  .gchk-note-foot { margin: 10px 0 0; font-size: 14px; color: var(--sub); text-align: center; }
+  .gchk-note-foot { margin: 12px 0 0; font-size: 14px; color: var(--sub); text-align: center; }
 
   /* 記事内（variant=guide）は常に縦1カラム：上に資格選択、下に全幅の結果パネル */
   @container (min-width: 760px) {
-    .gchk:not([data-variant="guide"]) .gchk-layout { grid-template-columns: minmax(0, 6.5fr) minmax(0, 5.5fr); }
+    .gchk:not([data-variant="guide"]) .gchk-layout { grid-template-columns: minmax(0, 6.5fr) minmax(0, 5.5fr); gap: 32px; }
     .gchk:not([data-variant="guide"]) .gchk-result { position: sticky; top: 20px; }
   }
 </style>
