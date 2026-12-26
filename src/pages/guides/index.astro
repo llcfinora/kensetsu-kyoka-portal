@@ -1,8 +1,22 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { permitGuides } from '../../data/guides';
+import { GUIDE_GROUPS, permitGuides } from '../../data/guides';
 import { stripInlineMarkup } from '../../lib/inline-markup';
 import { SITE } from '../../lib/site';
+
+const groups = GUIDE_GROUPS.map((gr) => ({ ...gr, guides: permitGuides.filter((g) => g.group === gr.id) })).filter((gr) => gr.guides.length > 0);
+
+const itemListData = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '建設業・産廃許認可ガイド一覧',
+  itemListElement: groups.flatMap((gr) => gr.guides).map((g, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: `${SITE.url}/guides/${g.slug}/`,
+    name: stripInlineMarkup(g.title),
+  })),
+};
 
 const breadcrumbData = {
   '@context': 'https://schema.org',
@@ -15,7 +29,7 @@ const breadcrumbData = {
 ---
 <Layout
   title="建設業・産廃許認可ガイド一覧"
-  description="建設業許可の費用相場・5つの要件・必要書類と電子申請（JCIP）・産廃収集運搬業許可の複数県申請ルールなど、一次資料ベースの実務ガイド一覧です。"
+  description={`建設業許可の費用・500万円の判定・経管と実務経験の証明・常勤性の確認書類・決算変更届・更新・法人成り、解体工事業登録や電気工事業登録との違いまで、一次資料ベースの実務ガイド${permitGuides.length}本を章立てでまとめました。`}
 >
   <main>
     <section class="hero-band g-hero">
@@ -25,24 +39,54 @@ const breadcrumbData = {
         </nav>
         <span class="hero-badge">実務ガイド・一次資料ベース</span>
         <h1>建設業・産廃許認可ガイド一覧</h1>
-        <p>建設業許可や産廃許可の費用・要件・電子申請（JCIP）の進め方を、無料試算ツールつきで解説しています。</p>
+        <p>建設業許可の取得から維持までの実務を{permitGuides.length}本のガイドで解説しています。</p>
       </div>
     </section>
 
     <section class="frame g-wrap">
-      <div class="g-grid">
-        {permitGuides.map((g) => (
-          <a href={`/guides/${g.slug}/`} class="soft-card g-card">
-            <div>
-              <span class="g-cat">{g.category}</span>
-              <h2>{stripInlineMarkup(g.title)}</h2>
-              <p>{stripInlineMarkup(g.description)}</p>
-            </div>
-            <strong>記事を読む（約{g.readTime}） →</strong>
-          </a>
+      <nav class="g-toc" aria-label="ガイドの章">
+        {groups.map((gr) => (
+          <a href={`#${gr.id}`}>{gr.title}<span>{gr.guides.length}本</span></a>
         ))}
-      </div>
+      </nav>
+
+      {groups.map((gr) => (
+        <section class="g-group" id={gr.id} aria-labelledby={`h-${gr.id}`}>
+          <h2 id={`h-${gr.id}`}>{gr.title}</h2>
+          <p class="g-group-lead">{gr.lead}</p>
+          <div class="g-grid">
+            {gr.guides.map((g) => (
+              <a href={`/guides/${g.slug}/`} class="soft-card g-card">
+                <div>
+                  <span class="g-cat">{g.category}</span>
+                  <h3>{stripInlineMarkup(g.title)}</h3>
+                  <p>{stripInlineMarkup(g.description)}</p>
+                </div>
+                <strong>記事を読む（約{g.readTime}） →</strong>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <section class="g-group" id="hikaku" aria-labelledby="h-hikaku">
+        <h2 id="h-hikaku">都道府県の比較一覧</h2>
+        <p class="g-group-lead">ガイドで手順を確認したら、営業所がある県の運用を一覧で確かめられます。</p>
+        <div class="hub-features">
+          <a class="hub-feature" href="/kensetsu/hikaku-jcip/">
+            <span class="g-cat">都道府県比較</span>
+            <strong>建設業許可の電子申請（JCIP）・郵送・窓口予約 都道府県別対応一覧 →</strong>
+            <span class="hf-sub">郵送できる県、予約が要る県、書面の提出先を比べられます。</span>
+          </a>
+          <a class="hub-feature" href="/kensetsu/hikaku-tesuryo/">
+            <span class="g-cat">都道府県比較</span>
+            <strong>建設業許可の手数料の納め方 47都道府県の収入証紙廃止・電子納付一覧 →</strong>
+            <span class="hf-sub">収入証紙の廃止状況と、キャッシュレス決済・電子納付の違いを比べられます。</span>
+          </a>
+        </div>
+      </section>
     </section>
+    <script type="application/ld+json" set:html={JSON.stringify(itemListData).replace(/</g, '\\u003c')} />
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData).replace(/</g, '\\u003c')} />
   </main>
 </Layout>
@@ -52,11 +96,23 @@ const breadcrumbData = {
   .g-hero h1 { margin: 12px 0 12px; font-size: clamp(22px, 3vw, 30px); font-weight: 800; line-height: 1.4; }
   .g-hero p { margin: 0; color: #E5E5E5; font-size: 16px; }
   .g-wrap { padding-top: 32px; padding-bottom: var(--section-gap); }
+  .g-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .g-toc a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border-radius: var(--r-md); background: var(--surface-card); color: var(--brand); font-size: 15px; font-weight: 700; text-decoration: none; }
+  .g-toc a span { font-size: 14px; font-weight: 700; color: var(--sub); }
+  .g-toc a:hover { background: var(--brand-soft); }
+  .g-group { padding-top: 32px; scroll-margin-top: 16px; }
+  .g-group > h2 { margin: 0 0 8px; font-size: 22px; font-weight: 800; line-height: 1.45; }
+  .g-group-lead { margin: 0 0 16px; font-size: 16px; color: var(--sub); line-height: 1.8; }
+  .hub-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--card-gap); }
+  .hub-feature { display: grid; gap: 4px; padding: var(--card-pad); border-radius: var(--r-lg); background: var(--surface-card); color: var(--ink); text-decoration: none; }
+  .hub-feature strong { color: var(--brand); font-size: 18px; font-weight: 800; line-height: 1.5; }
+  .hub-feature .hf-sub { font-size: 15px; color: var(--sub); line-height: 1.8; }
+  .hub-feature:hover strong { text-decoration: underline; text-underline-offset: 3px; }
   .g-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: var(--card-gap); }
   .g-card { display: flex; flex-direction: column; justify-content: space-between; padding: var(--card-pad); text-decoration: none; color: var(--ink); transition: transform 0.15s ease, box-shadow 0.15s ease; }
   .g-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
   .g-cat { display: inline-block; align-self: flex-start; padding: 3px 10px; border-radius: var(--r-sm); background: var(--brand-soft); color: var(--brand); font-size: 14px; font-weight: 800; margin-bottom: 12px; }
-  .g-card h2 { margin: 0 0 12px; font-size: 18px; font-weight: 800; line-height: 1.5; }
+  .g-card h3 { margin: 0 0 12px; font-size: 18px; font-weight: 800; line-height: 1.5; }
   .g-card p { margin: 0; font-size: 15px; color: var(--sub); line-height: 1.8; }
   .g-card strong { margin-top: 20px; color: var(--brand); font-size: 14px; }
 </style>

@@ -1,0 +1,450 @@
+---
+// 静的ルート /kensetsu/hikaku-jcip/ は動的ルート [pref_slug].astro より優先される（Astro のルート優先順位）。
+// pref_slug に "hikaku-jcip" を使う県はないため衝突しない。
+import Layout from '../../layouts/Layout.astro';
+import {
+  MAIL_SHORT,
+  REGION_ORDER,
+  RESERVATION_LABEL,
+  ROUTING_LABEL,
+  draftPrefectures,
+  firstSentence,
+  publishedPrefectures,
+  trimEnd,
+  type MailPolicy,
+  type PermitPrefecture,
+} from '../../lib/prefectures';
+import { SITE } from '../../lib/site';
+
+const prefs = [...publishedPrefectures].sort(
+  (a, b) => REGION_ORDER.indexOf(a.region as (typeof REGION_ORDER)[number]) - REGION_ORDER.indexOf(b.region as (typeof REGION_ORDER)[number])
+);
+const total = prefs.length;
+const bySlug = new Map(prefs.map((p) => [p.pref_slug, p]));
+const pick = (slugs: string[]) => slugs.map((s) => bySlug.get(s)).filter((p): p is PermitPrefecture => Boolean(p));
+const latestVerified = prefs.map((p) => p.verified_date).sort().at(-1) ?? '';
+
+const count = <T extends string>(key: (p: PermitPrefecture) => T | undefined, v: T) => prefs.filter((p) => key(p) === v).length;
+const jcipFullCount = count((p) => p.jcip_scope, 'full');
+const mailCounts: Record<MailPolicy, number> = {
+  allowed: count((p) => p.mail_policy, 'allowed'),
+  partial: count((p) => p.mail_policy, 'partial'),
+  not_allowed: count((p) => p.mail_policy, 'not_allowed'),
+  unstated: count((p) => p.mail_policy, 'unstated'),
+};
+const resvPrefs = prefs.filter((p) => p.reservation === 'required' || p.reservation === 'partial');
+const centralPrefs = prefs.filter((p) => p.routing_type === 'central');
+const splitPrefs = prefs.filter((p) => p.routing_type === 'split');
+const branchCount = count((p) => p.routing_type, 'branch');
+const partialJcip = prefs.filter((p) => p.jcip_scope === 'partial');
+const mailNg = prefs.filter((p) => p.mail_policy === 'not_allowed');
+const mailPartial = prefs.filter((p) => p.mail_policy === 'partial');
+const arrivalPrefs = prefs.filter((p) => /到着/.test(p.local_note));
+const limitedDays = prefs.filter((p) => !resvPrefs.includes(p) && /^(毎週)?[月火水木金]・?[月火水木金～〜]/.test(p.hours));
+
+// JCIP で申請しても書面の別送・書面申請が必要になる例（各県の一次DBの記載から）
+const jcipCaveats = [
+  { slug: 'tottori', text: 'JCIPで申請しても、納付の証明（POSレジの控1または納付済証を貼った用紙）は県土整備事務所・県土整備局へ別に提出します。' },
+  { slug: 'miyazaki', text: '電子申請で使う証紙の用紙は、本庁管理課へ持参するか書留で郵送します。' },
+  { slug: 'kagoshima', text: 'JCIPの手数料納付用紙は、郵送または窓口で提出します。' },
+  { slug: 'aichi', text: '許可の有効期限まで30日を切った更新申請はJCIPの対象外で、書面での窓口申請になります。' },
+  { slug: 'okinawa', text: '新規は県の電子申請の対象に含まれず、書面で申請します。更新・業種追加はJCIPで申請できます。' },
+].filter((c) => bySlug.has(c.slug));
+const succession = pick(['yamagata', 'fukui', 'tottori', 'nagasaki']);
+
+const nameList = (list: PermitPrefecture[]) => list.map((p) => p.prefecture).join('・');
+
+const title = `建設業許可の電子申請（JCIP）・郵送・窓口予約 都道府県別対応一覧｜${total}都道府県比較`;
+const h1 = '建設業許可の電子申請（JCIP）・郵送・窓口予約 都道府県別対応一覧';
+const description = `建設業許可（知事許可）の電子申請JCIPの対象範囲、紙の申請書を郵送できるか、窓口の予約要否と書面の提出先を${total}都道府県で比較。郵送できない県・予約制の県・JCIPでも書類の別送が要る県を一次資料から整理しました。`;
+
+const jcipNote = (v: string) =>
+  v
+    .replace(/^対応（JCIP 建設業許可・経営事項審査電子申請システム）$/, '')
+    .replace(/^JCIP対応。?/, '')
+    .replace(/^対応（(.+)）$/, '$1')
+    .trim();
+
+const faqs = [
+  {
+    q: '建設業許可の電子申請（JCIP）はどの都道府県で使えますか？',
+    a: `この一覧に掲載した${total}都道府県のすべてが知事許可のJCIP申請に対応しています。${partialJcip.length > 0 ? `ただし${nameList(partialJcip)}は新規がJCIPの対象外で、更新・業種追加だけが対象です。` : ''}`,
+  },
+  {
+    q: '建設業許可の申請書を郵送できない都道府県はどこですか？',
+    a: `公式案内で郵送不可（原則不可を含む）と明記しているのは${nameList(mailNg)}です。${nameList(mailPartial)}は申請区分によって郵送できます。郵送の可否が公式案内に書かれていない県も${mailCounts.unstated}都道府県あります。`,
+  },
+  {
+    q: '建設業許可の窓口に予約が必要な都道府県はどこですか？',
+    a: `${resvPrefs.map((p) => `${p.prefecture}（${p.reservation_note ?? RESERVATION_LABEL[p.reservation!]}）`).join('、')}が予約について案内しています。予約の記載がない県でも受付曜日や時間帯が限られることがあるため、来庁前に手引きを確認してください。`,
+  },
+  {
+    q: 'JCIPに必要なGビズIDプライムはどのくらいで取得できますか？',
+    a: 'GビズIDの公式FAQによると、書類郵送で申請した場合は書類の到着後最大1カ月以内、マイナンバーカードを使うオンライン申請なら最短即日で発行されます。',
+  },
+];
+
+const faqData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const breadcrumbData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: '電子申請・郵送・窓口予約の都道府県比較', item: `${SITE.url}/kensetsu/hikaku-jcip/` },
+  ],
+};
+
+const tiles = [
+  { label: 'JCIPで新規から申請できる', value: jcipFullCount, unit: `／${total}` },
+  { label: '紙の申請書を郵送できる', value: mailCounts.allowed, unit: `／${total}` },
+  { label: '郵送できない・一部のみ', value: mailCounts.not_allowed + mailCounts.partial, unit: `／${total}` },
+  { label: '本庁で一括受付', value: centralPrefs.length, unit: `／${total}` },
+];
+
+const mailOptions: [MailPolicy, string][] = [
+  ['allowed', '郵送可'],
+  ['partial', '一部のみ郵送可'],
+  ['not_allowed', '郵送不可'],
+  ['unstated', '郵送の記載なし'],
+];
+---
+<Layout title={title} description={description}>
+  <main>
+    <div class="hero-band hub-hero">
+      <div class="frame">
+        <nav class="crumbs" aria-label="パンくずリスト">
+          <a href="/">ホーム</a><span>/</span><a href="/#prefectures">都道府県窓口</a><span>/</span><strong>電子申請・郵送の比較</strong>
+        </nav>
+        <div class="hub-hero-row">
+          <h1>{h1}</h1>
+          <span class="hero-badge">公式HP確認：{latestVerified}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame hub-body">
+      <div class="elevated-card hub-answer">
+        <dl class="hub-tiles">
+          {tiles.map((t) => (
+            <div>
+              <dt>{t.label}</dt>
+              <dd><strong>{t.value}</strong><span>{t.unit}</span></dd>
+            </div>
+          ))}
+        </dl>
+        <p class="hub-answer-lead">
+          {total}都道府県のうち{jcipFullCount}都道府県は新規からJCIPで申請でき、紙の申請書を郵送できると明記しているのは{mailCounts.allowed}都道府県です。
+        </p>
+        <a class="action primary" href="#ichiran">都道府県別の一覧表を見る ↓</a>
+      </div>
+
+      <section class="soft-card hub-sec" id="keikou">
+        <h2>全国のJCIP電子申請・郵送・事前予約の傾向と実務上の注意点</h2>
+        <p class="sec-lead">
+          各都道府県の公式案内を比べると、電子申請の準備期間、JCIPでも残る書面の手続き、郵送の受付日、窓口の予約、書面の提出先の5点で運用が分かれます。
+        </p>
+
+        <h3>GビズIDプライムの取得を最初に済ませる</h3>
+        <p>JCIPへのログインにはGビズIDプライムが必要です。</p>
+        <p>
+          GビズIDの<a href="https://gbiz-id.go.jp/top/faq/faq.html" target="_blank" rel="noopener">公式FAQ ↗</a>では、書類郵送による申請は書類の到着後最大1カ月以内、マイナンバーカードを使うオンライン申請なら最短即日で発行されるとしています。
+        </p>
+        <p>更新の期限が近い場合は、オンライン申請でIDを用意するか、行政書士の代理申請を検討してください。</p>
+
+        <h3>JCIPで申請しても書面の別送や書面申請が要る県がある</h3>
+        <p>電子申請にしても、納付の証明や証紙の用紙だけは紙で出す県があります。</p>
+        <ul class="fact-list">
+          {jcipCaveats.map((c) => {
+            const p = bySlug.get(c.slug)!;
+            return <li><a href={`/kensetsu/${p.pref_slug}/`}>{p.prefecture}</a>：{c.text}</li>;
+          })}
+        </ul>
+        {succession.length > 0 && (
+          <p>事業承継・譲渡の認可は、{nameList(succession)}などがJCIPの対象外として書面での申請を案内しています。</p>
+        )}
+
+        <h3>郵送の受付日は「到着日」になる県がある</h3>
+        <p>
+          {nameList(arrivalPrefs)}は、郵送した書類の受付日を窓口に届いた日としています。
+        </p>
+        <p>消印の日付では間に合わないため、更新の期限が迫っているときは到着日から逆算して、追跡できる方法で発送してください。</p>
+        <p>
+          紙の申請書を郵送できないと明記している県は{nameList(mailNg)}で、{nameList(mailPartial)}は申請区分によって郵送できます。
+        </p>
+
+        <h3>窓口が予約制・受付曜日限定の県</h3>
+        <ul class="fact-list">
+          {resvPrefs.map((p) => (
+            <li><a href={`/kensetsu/${p.pref_slug}/`}>{p.prefecture}</a>：{p.reservation_note ? `${p.reservation_note}。` : RESERVATION_LABEL[p.reservation!]}</li>
+          ))}
+          {limitedDays.map((p) => (
+            <li><a href={`/kensetsu/${p.pref_slug}/`}>{p.prefecture}</a>：受付は{trimEnd(firstSentence(p.hours))}</li>
+          ))}
+        </ul>
+
+        <h3>書面の提出先は本庁か出先機関かで分かれる</h3>
+        <p>
+          紙の申請書を本庁でまとめて受け付けるのは{nameList(centralPrefs)}の{centralPrefs.length}都道府県です。
+        </p>
+        <p>
+          {branchCount}都道府県は主たる営業所を管轄する土木事務所・振興局などが提出先で、{nameList(splitPrefs)}は申請区分や地域によって提出先が分かれます。
+        </p>
+      </section>
+
+      <section class="soft-card hub-sec" id="ichiran">
+        <h2>都道府県別 電子申請（JCIP）・郵送・窓口予約の対応一覧</h2>
+        <p class="sec-lead">地域と郵送の可否で絞り込めます。都道府県名を押すと、窓口・手数料・総額の早見表をまとめた各県のページへ移動します。</p>
+
+        <div class="filters" data-hub-filters hidden>
+          <div class="f-group" role="group" aria-label="地域で絞り込む">
+            <button type="button" class="f-chip" data-region="" aria-pressed="true">すべて</button>
+            {REGION_ORDER.map((r) => (
+              <button type="button" class="f-chip" data-region={r} aria-pressed="false">{r}</button>
+            ))}
+          </div>
+          <div class="f-row">
+            <label class="f-select">
+              <span>郵送の可否</span>
+              <select data-mail-filter>
+                <option value="">すべて</option>
+                {mailOptions.map(([v, l]) => <option value={v}>{l}（{mailCounts[v]}）</option>)}
+              </select>
+            </label>
+            <label class="f-check">
+              <input type="checkbox" data-resv-filter />
+              <span>窓口予約の案内がある県だけ</span>
+            </label>
+          </div>
+          <p class="f-count" aria-live="polite"><strong data-hub-count>{total}</strong>都道府県を表示中</p>
+        </div>
+
+        <table class="hub-table">
+          <caption class="sr-only">都道府県別の建設業許可 電子申請・郵送・窓口予約の対応状況</caption>
+          <thead>
+            <tr>
+              <th scope="col">都道府県</th>
+              <th scope="col">JCIP電子申請</th>
+              <th scope="col">書面の提出先・郵送</th>
+              <th scope="col">窓口予約・受付時間・注意点</th>
+              <th scope="col">公式手引き</th>
+            </tr>
+          </thead>
+          <tbody>
+            {prefs.map((p) => {
+              const note = jcipNote(p.electronic_apply);
+              return (
+                <tr data-region={p.region} data-mail={p.mail_policy ?? 'unstated'} data-resv={p.reservation ? '1' : ''}>
+                  <th scope="row">
+                    <a class="pref-name" href={`/kensetsu/${p.pref_slug}/`}>{p.prefecture}</a>
+                    <span class="sub">{p.region}</span>
+                  </th>
+                  <td data-label="JCIP電子申請">
+                    <span class={`chip ${p.jcip_scope === 'partial' ? 'chip-mid' : 'chip-ok'}`}>{p.jcip_scope === 'partial' ? '一部対応' : '対応'}</span>
+                    {note && <span class="cell-note">{trimEnd(note)}</span>}
+                  </td>
+                  <td data-label="書面の提出先・郵送">
+                    {p.mail_policy && (
+                      <span class={`chip ${p.mail_policy === 'allowed' ? 'chip-ok' : p.mail_policy === 'not_allowed' ? 'chip-ng' : 'chip-mid'}`}>{MAIL_SHORT[p.mail_policy]}</span>
+                    )}
+                    {p.routing_type && <span class="cell-strong">{ROUTING_LABEL[p.routing_type]}</span>}
+                    {p.submission_routing && <span class="cell-note">{p.submission_routing}</span>}
+                  </td>
+                  <td data-label="予約・受付・注意点">
+                    {p.reservation && <span class="chip chip-mid">{RESERVATION_LABEL[p.reservation]}</span>}
+                    <span class="cell-note"><span class="k">受付</span>{trimEnd(firstSentence(p.hours))}</span>
+                    <span class="cell-note"><span class="k">注意</span>{trimEnd(firstSentence(p.local_note))}</span>
+                  </td>
+                  <td data-label="公式手引き">
+                    <a class="doc-link" href={p.guidebook_url} target="_blank" rel="noopener" aria-label={`${p.prefecture}の申請手引きを開く（新しいタブ）`}>手引きを開く ↗</a>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p class="f-empty" data-hub-empty hidden>条件に合う都道府県はありません。絞り込みを解除してください。</p>
+        {draftPrefectures.length > 0 && (
+          <p class="hub-foot-note">
+            {nameList(draftPrefectures)}は、知事許可のJCIP対応を公式案内で確かめられていないため一覧に載せていません。
+          </p>
+        )}
+      </section>
+
+      <section class="soft-card hub-sec hub-next">
+        <h2>申請方法が決まったら費用と必要書類を確認する</h2>
+        <div class="next-grid">
+          <a href="/guides/kensetsu-documents/" class="next-card">
+            <strong>必要書類一覧と電子申請の進め方</strong>
+            <span>GビズIDの取得からJCIPでの提出までの手順</span>
+          </a>
+          <a href="/kensetsu/hikaku-tesuryo/" class="next-card">
+            <strong>手数料の納め方と収入証紙の都道府県比較</strong>
+            <span>証紙の廃止状況、キャッシュレス決済、JCIPの電子納付</span>
+          </a>
+          <a href="/guides/kensetsu-cost/" class="next-card">
+            <strong>建設業許可の費用相場と内訳</strong>
+            <span>法定手数料と行政書士報酬の相場表</span>
+          </a>
+          <a href="/guides/kensetsu-requirements/" class="next-card">
+            <strong>建設業許可の5つの要件</strong>
+            <span>経営業務の管理責任者・専任技術者・財産要件</span>
+          </a>
+          <a href="/#simulator" class="next-card">
+            <strong>報酬込み総額の30秒診断</strong>
+            <span>許可区分と申請の種類から総額を試算</span>
+          </a>
+        </div>
+        <div class="hub-cta">
+          <a class="cta-btn" href="/contact/?menu=new-governor">JCIPの代理申請を行政書士に無料で相談する</a>
+          <p>※PRを含みます。</p>
+        </div>
+      </section>
+
+      <section class="soft-card hub-sec hub-faq">
+        <h2>電子申請・郵送・窓口予約でよくある質問</h2>
+        <dl>
+          {faqs.map((f) => (
+            <div><dt>Q. {f.q}</dt><dd>A. {f.a}</dd></div>
+          ))}
+        </dl>
+      </section>
+
+      <p class="hub-source">
+        一覧は各都道府県の公式ホームページ（建設業許可の案内・手引き）を{latestVerified}までに確認した内容をもとにしています。「郵送の記載なし」は、公式案内に郵送の可否が書かれていなかったことを示します。受付時間・予約・郵送の扱いは年度ごとに変わることがあるため、申請前に各県の最新の手引きをご確認ください。
+      </p>
+    </div>
+
+    <script type="application/ld+json" set:html={JSON.stringify(faqData).replace(/</g, '\\u003c')} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData).replace(/</g, '\\u003c')} />
+  </main>
+</Layout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-hub-filters]');
+  if (root) {
+    root.hidden = false;
+    const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('.hub-table tbody tr'));
+    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-region]'));
+    const mailSel = root.querySelector<HTMLSelectElement>('[data-mail-filter]')!;
+    const resvChk = root.querySelector<HTMLInputElement>('[data-resv-filter]')!;
+    const countEl = root.querySelector<HTMLElement>('[data-hub-count]')!;
+    const emptyEl = document.querySelector<HTMLElement>('[data-hub-empty]')!;
+    let region = '';
+    const apply = () => {
+      let shown = 0;
+      for (const tr of rows) {
+        const ok =
+          (!region || tr.dataset.region === region) &&
+          (!mailSel.value || tr.dataset.mail === mailSel.value) &&
+          (!resvChk.checked || tr.dataset.resv === '1');
+        tr.hidden = !ok;
+        if (ok) shown++;
+      }
+      countEl.textContent = String(shown);
+      emptyEl.hidden = shown > 0;
+    };
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        region = chip.dataset.region ?? '';
+        for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+        apply();
+      });
+    }
+    mailSel.addEventListener('change', apply);
+    resvChk.addEventListener('change', apply);
+  }
+</script>
+
+<style>
+  .hub-hero { padding: 24px 0 72px; }
+  .hub-hero-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .hub-hero h1 { margin: 0; font-size: clamp(21px, 3vw, 30px); font-weight: 800; line-height: 1.4; max-width: 860px; }
+  .hub-body { margin-top: -48px; padding-bottom: var(--section-gap); display: grid; gap: var(--card-gap); }
+  .hub-answer, .hub-sec { padding: var(--card-pad); min-width: 0; }
+  .hub-tiles { margin: 0 0 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .hub-tiles > div { padding: 16px; border-radius: var(--r-md); background: var(--surface-sunken); }
+  .hub-tiles dt { font-size: 14px; font-weight: 700; color: var(--sub); line-height: 1.5; }
+  .hub-tiles dd { margin: 4px 0 0; display: flex; align-items: baseline; gap: 2px; }
+  .hub-tiles dd strong { font-size: clamp(28px, 4vw, 34px); font-weight: 900; color: var(--brand); line-height: 1.1; }
+  .hub-tiles dd span { font-size: 15px; font-weight: 700; color: var(--sub); }
+  .hub-answer-lead { margin: 0 0 16px; font-size: 16px; font-weight: 600; line-height: 1.8; }
+
+  .hub-sec { scroll-margin-top: 16px; }
+  .hub-sec h2 { margin: 0 0 16px; font-size: 20px; font-weight: 800; line-height: 1.5; }
+  .hub-sec h3 { margin: 32px 0 12px; font-size: 17px; font-weight: 800; line-height: 1.5; }
+  .hub-sec p { margin: 0 0 12px; font-size: 16px; line-height: 1.8; }
+  .hub-sec p a, .fact-list a { color: var(--brand); font-weight: 700; text-underline-offset: 3px; }
+  .sec-lead { margin-bottom: 8px !important; }
+  .fact-list { margin: 0 0 12px; padding: 16px 20px 16px 36px; border-radius: var(--r-md); background: var(--surface-sunken); display: grid; gap: 8px; }
+  .fact-list li { font-size: 15px; line-height: 1.8; }
+
+  .filters { margin: 20px 0 16px; display: grid; gap: 12px; }
+  .f-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .f-chip { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line-control); border-radius: var(--r-md); background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .f-chip[aria-pressed='true'] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .f-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .f-select { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--sub); }
+  .f-select select { min-height: 44px; padding: 6px 12px; border: 1px solid var(--line-control); border-radius: var(--r-md); background: #fff; color: var(--ink); font: inherit; font-size: 15px; }
+  .f-check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .f-check input { width: 20px; height: 20px; accent-color: var(--brand); }
+  .f-count { margin: 0 !important; font-size: 14px !important; color: var(--sub); }
+  .f-count strong { font-size: 16px; color: var(--ink); }
+  .f-empty, .hub-foot-note { margin-top: 16px !important; font-size: 14px !important; color: var(--sub); }
+
+  /* 表は外枠・縦罫線なし：ヘッダー塗り #EFEFEF ＋ 行間の横線のみ */
+  .hub-table { width: 100%; border-collapse: collapse; }
+  .hub-table thead th { background: var(--surface-sunken); padding: 12px; font-size: 14px; font-weight: 800; text-align: left; white-space: nowrap; }
+  .hub-table thead th:first-child { border-radius: var(--r-md) 0 0 var(--r-md); }
+  .hub-table thead th:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; }
+  .hub-table tbody th, .hub-table tbody td { padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 14px; line-height: 1.7; }
+  .hub-table tbody th { width: 120px; }
+  .pref-name { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand); font-size: 16px; font-weight: 800; text-underline-offset: 3px; }
+  .sub { display: block; font-size: 14px; font-weight: 400; color: var(--sub); }
+  .chip { display: inline-block; margin-bottom: 4px; padding: 2px 8px; border-radius: var(--r-sm); font-size: 14px; font-weight: 800; line-height: 1.6; }
+  .chip-ok { background: #DCFCE7; color: #14532D; }
+  .chip-mid { background: #FEF3C7; color: #78350F; }
+  .chip-ng { background: #FEE2E2; color: #7F1D1D; }
+  .cell-strong { display: block; font-weight: 700; }
+  .cell-note { display: block; color: var(--ink); }
+  .cell-note + .cell-note { margin-top: 4px; }
+  .k { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: var(--r-sm); background: var(--surface-sunken); font-size: 14px; font-weight: 700; color: var(--sub); }
+  .doc-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 12px; border-radius: var(--r-md); background: var(--brand-soft); color: var(--brand); font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap; }
+  .doc-link:hover { background: var(--brand); color: #fff; }
+
+  .next-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; }
+  .next-card { display: grid; gap: 4px; padding: 16px 20px; border-radius: var(--r-md); background: var(--surface-sunken); color: var(--ink); text-decoration: none; }
+  .next-card strong { color: var(--brand); font-size: 16px; font-weight: 800; }
+  .next-card span { font-size: 14px; color: var(--sub); line-height: 1.7; }
+  .next-card:hover { background: var(--brand-soft); }
+  .hub-cta { margin-top: 24px; display: grid; gap: 8px; justify-items: start; }
+  .hub-cta p { margin: 0; font-size: 14px; color: var(--sub); }
+
+  .hub-faq dl { margin: 0; }
+  .hub-faq dl > div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .hub-faq dl > div:first-child { padding-top: 0; }
+  .hub-faq dl > div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .hub-faq dt { font-weight: 800; margin-bottom: 8px; }
+  .hub-faq dd { margin: 0; color: var(--sub); line-height: 1.8; }
+  .hub-source { margin: 0; font-size: 14px; color: var(--sub); line-height: 1.8; }
+
+  @media (min-width: 760px) {
+    .hub-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  /* 狭い幅では1県＝1枚のカードに組み替える（横スクロールさせない） */
+  @media (max-width: 899px) {
+    .hub-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .hub-table, .hub-table tbody, .hub-table tr, .hub-table th, .hub-table td { display: block; width: 100% !important; }
+    .hub-table tbody tr { margin-bottom: 12px; padding: 12px 16px 16px; border-radius: var(--r-md); background: var(--surface-sunken); }
+    .hub-table tbody tr[hidden] { display: none; }
+    .hub-table tbody th, .hub-table tbody td { padding: 8px 0; border-bottom: 0; }
+    .hub-table tbody th { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding-top: 0; }
+    .hub-table tbody td { border-top: 1px solid var(--line); }
+    .hub-table tbody td::before { content: attr(data-label); display: block; margin-bottom: 4px; font-size: 14px; font-weight: 800; color: var(--sub); }
+    .sub { display: inline; }
+    .k { background: #fff; }
+  }
+</style>

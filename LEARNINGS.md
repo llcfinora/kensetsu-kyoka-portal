@@ -43,3 +43,26 @@
 - H1 は title より短い「{県}の建設業許可の費用・要件診断と申請窓口」にして、モバイルのファーストビューを圧迫しないようにした。
 - 免責・確認の注記（最新の手引きで確認を、など）は県ページ末尾の `.pref-source` 1か所に集約した。ルート2・FAQ では繰り返さない。
 - 運営法人 `合同会社Finora`（https://www.finora.jp/）は `src/lib/site.ts` の `SITE.operator` と `operatorOrganization` で一元管理する。about の運営会社行、WebSite JSON-LD の publisher、ガイド Article の publisher（sameAs）で使う。
+
+## 6. 2026-12-26 Phase 1（脱テンプレ・横断比較ハブ）
+- **県ページの重複**：旧版は45県で7つのH2のうち「3つの申請ルート」「取得する4ステップ」など一般論が全県同文で、県名を伏せると全県共通の文が本文の30.4%を占めていた。一般論は要件・書類ガイドへの1文リンクに集約し、窓口・JCIP・郵送、申請区分別の総額早見表、ローカル運用、産廃窓口を一次DBから描画したことで15.2%まで下がった（平均本文 2,071→2,501字）。測り方は「<main> のテキストを句点で分割→県名を伏せる→45県すべてに出る文の文字数比率」。
+- **構造化フィールド**：`routing_type`・`submission_routing`・`mail_policy`・`reservation`・`reservation_note`・`jcip_scope`・`copies_rule`・`sanpai` は既存の一次DBと research-master の確認記録の記述だけから起こした（`scripts/data/enrich-phase1.mjs`）。明記がない県は欄自体を作らず、ページは値がある欄だけ描画する。郵送の可否が書かれていない県は `unstated`（表示は「郵送の記載なし」）にし、推測で可・不可に振り分けない。
+- **Phase 2 の受け口**：`standard_processing_days`・`payment_methods`・`stamp_status`・`stamp_abolished_date`（YYYY-MM-DD）・`fulltime_confirm_docs`・`local_unique_rules`（文字列か配列）と `deep_sources`（`{label,url}`）・`deep_verified_date` を JSON に足すだけで、県ページの「ローカル運用と注意点」に行が増える（`buildLocalRuleRows`）。
+- **総額早見表**：法定手数料は県DBの `fee_new` / `fee_renew` から、報酬・実費は無料診断ツールと費用ガイドと同じレンジを `buildCostRows` で一元管理している。ツールやガイドの相場を変えるときは `src/lib/prefectures.ts` も同時に直す。産廃の81,000円は確認済みの県だけ県の値、他県は政令の標準額である旨を `.pref-source` に書く。
+- **GビズIDの発行期間**：公式FAQ（https://gbiz-id.go.jp/top/faq/faq.html、2026-12-26確認）は「書類郵送は書類到着後最大1か月以内」「マイナンバーカードのオンライン申請は最短即日」。旧ガイドの「2〜3週間」は公式と合わないため修正した。
+- **ハブのルート**：`src/pages/kensetsu/hikaku-jcip.astro` は静的ルートなので `[pref_slug].astro` より優先される。新しい静的ルートを足したら `scripts/check-build.mjs` の `expected` にも追加する。
+- **タップ領域**：表のセル内に単独で置く電話・リンクは行高だけでは19〜20pxになる。`td a` に `display:inline-flex; min-height:44px` を付ける（県ページの窓口表・about の運営者表）。文中のインラインリンクは WCAG 2.5.8 の例外として Playwright 監査で別集計にしている。
+- **CRLF の落とし穴**：リポジトリ内の多くのファイルは CRLF。Node で文字列置換するときは `
+` を `
+` に正規化してから照合し、書き戻すときに元へ戻す。
+
+## 7. 2026-12-26 Phase 2（手数料ハブ・12都府県の詳細・実務ガイド10本）
+- **収入証紙の47都道府県調査**：`research-master/kyoninka/dec26_stamps_and_12prefs.json` の `stamp_survey` を `scripts/data/enrich-phase2.mjs` で `prefectures.json` に統合した。`stamp_status` は `abolished`（21）／`scheduled`（12）／`active`（14）の列挙で、`stamp_abolished_date` は公式案内の表記どおりの文章（日付型ではない）。draft の岩手・高知も比較ハブ用に値を持つが、県ページは出さず、ハブでは県名をテキストにして公式案内リンクだけ張る。
+- **調査メモは読者に出さない**：一次資料の `note` は「旧版の記載は採用せず」など制作者向けの文面なので、出典名は URL とメモの種類から組み立てる（`sourceLabel`。メモ冒頭の「資料名」があればそれを使う）。同じ資料名が続くときは（2）（3）を付ける。
+- **ページ内のURL重複**：県ページは「窓口欄 → 手数料欄 → ローカル運用欄」の順に `usedUrls` で既出URLを除いてから出典を描画する（`takeNew`）。納付方法の根拠が公式ページと同じ県は「上の窓口欄にある公式ページにも掲載」と1文で示す。
+- **不許可・取下げの手数料**：還付しないことを公式に確認できたのは滋賀県（https://www.pref.shiga.lg.jp/ha00/7271.html）だけ。全県共通の断定はせず、「滋賀県のように明記している県がある」と書く。
+- **12都府県の詳細**：`deep_12prefs` の提出先は既存の短い `submission_routing`（比較ハブ・導入文用）を残し、詳しい文章を `submission_detail` に入れた。12都府県は「提出先・部数・標準処理期間・常勤性・独自ルール・標準処理期間の比較・一次資料」と専用FAQで本文4,641〜5,143字（診断ツールを除く `<main>` のテキスト）。その他33県は平均3,128字。
+- **Neon 原稿の取り込み**：10本は `scripts/data/import-phase2-guides.mjs` で `src/data/guides-phase2.ts` に変換し、その後の推敲は TS を直接編集した（スクリプトは再実行しない）。`check-build.mjs` は `guides.ts` と `guides-phase2.ts` の両方から `slug: '…'` を拾う。取り込み時に一次資料で裏付けられない数値・一般化を外した主な点：決算変更届の「始末書必須の県が多い」「納税証明書は3年まで」（法令に一律の始末書規定はなく、関東地方整備局は大臣許可で遅延理由・再発防止策を確認する場合がある、と改めた）、常勤性の「資格確認書は大半の県で不可」（東京・神奈川・埼玉・千葉は事業所名入りなら可、滋賀県と四国地方整備局は不可）、解体・電気・法人成りの手数料額、残高証明書の「1カ月・4週間」、更新ハガキの「原則届かない」。
+- **法令URL**：e-Gov は `https://laws.e-gov.go.jp/law/{法令ID}` の通常URLを使い、`?occasion_date` や API URL は使わない。電気工事業法の法令IDは `345AC1000000096`（`345AC0000000096` は別法令）。
+- **同一文末3連続**：Neon 原稿は「〜ます。」が続きやすく、strict 検査で10本すべてが落ちた。埋め込みツールの結果文（「〜です。〜進めます。」）も記事本文の `<p>` として数えられるため、ツール節の導入文は「〜してみましょう。」で終えると連続を切りやすい。
+- **愛知県の公式サイト**：`pref.aichi.jp` はボット対策（Imperva）で curl もヘッドレス Chromium も 302/403 になる（トップページも同じ）。リンク切れ判定から外し、ブラウザで確認する。

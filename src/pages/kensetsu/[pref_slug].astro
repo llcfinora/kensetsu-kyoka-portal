@@ -2,9 +2,23 @@
 import Layout from '../../layouts/Layout.astro';
 import PermitSimulator from '../../components/PermitSimulator.astro';
 import {
+  MAIL_LABEL,
+  MAIL_SHORT,
+  RESERVATION_LABEL,
+  ROUTING_LABEL,
+  SANPAI_RESERVATION_LABEL,
+  STAMP_LABEL,
+  STAMP_TONE,
+  buildCostRows,
+  buildLocalRuleRows,
+  firstSentence,
   getRelatedPrefectures,
   getSponsorByPrefSlug,
   publishedPrefectures,
+  splitSentences,
+  stampSentence,
+  toList,
+  trimEnd,
   type PermitPrefecture,
 } from '../../lib/prefectures';
 import { permitGuides } from '../../data/guides';
@@ -22,37 +36,172 @@ interface Props {
 }
 
 const { pref } = Astro.props;
+const P = pref.prefecture;
 const sponsor = getSponsorByPrefSlug(pref.pref_slug);
 const relatedPrefs = getRelatedPrefectures(pref, 6);
-const trimEnd = (v: string) => v.trim().replace(/[。．]+$/, "");
+const costRows = buildCostRows(pref);
+const localRows = buildLocalRuleRows(pref);
+const sanpai = pref.sanpai;
+const HUB_URL = '/kensetsu/hikaku-jcip/';
+const FEE_HUB_URL = '/kensetsu/hikaku-tesuryo/';
+const isDeep = Boolean(pref.deep_sources?.length);
+const uniqueRules = toList(pref.local_unique_rules);
+
+// 同じ公式URLをページ内で何度も張らない（上の欄で出したURLは下の欄で省く）
+const usedUrls = new Set([pref.guidebook_url, pref.official_url, pref.form_url, SITE.jcipUrl]);
+const takeNew = (urls: { label: string; url: string }[]) =>
+  urls.filter((u) => u.url && !usedUrls.has(u.url) && (usedUrls.add(u.url), true));
+
+// 手数料の納め方：根拠は「納付方法のページ」と「証紙の廃止・継続のページ」
+const paymentLines = splitSentences(pref.payment_methods);
+const stampEvidence = takeNew([
+  ...(pref.payment_source_url ? [{ label: `${P}の手数料の納付方法を開く`, url: pref.payment_source_url }] : []),
+  ...(pref.stamp_source_url ? [{ label: `${P}の収入証紙の案内を開く`, url: pref.stamp_source_url }] : []),
+]);
+const paymentOnOfficial = pref.payment_source_url && [pref.official_url, pref.guidebook_url, pref.form_url].includes(pref.payment_source_url);
+const deepEvidence = takeNew(pref.deep_sources ?? []);
+
+// 県ページから読まれやすい実務ガイド（費用・要件・書類・常勤性・経管・決算変更届・更新）
+const PREF_GUIDE_SLUGS = [
+  'kensetsu-cost',
+  'kensetsu-requirements',
+  'kensetsu-documents',
+  ...(isDeep ? [] : ['kenkou-hokensho-haishi-joukin', 'keikan-5nen-shoumei-kakuteishinkoku']),
+  'jitsumu-keiken-10nen-shoumei',
+  'kessan-henkotodoke-wasure',
+  'kensetsu-koushin-kigengire',
+];
+// 手引きの細部まで確認した都府県どうしで標準処理期間を比べる（自県を先頭に）
+const processingPeers = isDeep
+  ? [pref, ...publishedPrefectures.filter((p) => p.deep_sources?.length && p.standard_processing_days && p.pref_slug !== pref.pref_slug)]
+  : [];
+
+const prefGuides = PREF_GUIDE_SLUGS.map((slug) => permitGuides.find((g) => g.slug === slug)).filter((g) => g !== undefined);
+
 // 一次DBの値には「対応（JCIP …）」型と文章型（句点で終わる）が混在するため、テンプレートの接続を分ける
 const jcipFull = /^対応/.test(pref.electronic_apply);
-const deptShort = trimEnd(pref.department.split("。")[0]);
-const deptIsSentence = pref.department.includes("。");
+const jcipShort = pref.jcip_scope === 'partial' ? trimEnd(firstSentence(pref.electronic_apply)) : 'JCIP対応';
+const deptIsSentence = pref.department.includes('。');
+const applyFirst = trimEnd(firstSentence(pref.apply_method));
+const localNoteLines = pref.local_note.split(/(?<=。)/).map((s) => s.trim()).filter(Boolean);
+
 // 1位の県庁ページと差別化するため、県庁に無い「報酬込みの総額試算・要件診断」を title 前半に置く
-const title = `${pref.prefecture}の建設業許可の費用・要件診断｜報酬込み総額試算と窓口・電子申請`;
-const h1 = `${pref.prefecture}の建設業許可の費用・要件診断と申請窓口`;
+const title = `${P}の建設業許可の費用・要件診断｜報酬込み総額試算と窓口・電子申請`;
+const h1 = `${P}の建設業許可の費用・要件診断と申請窓口`;
 const feeNewShort = pref.fee_new.split('（')[0];
 const feeRenewShort = pref.fee_renew.split('（')[0];
-const description = `${pref.prefecture}の建設業許可にかかる行政書士報酬＋法定手数料（新規${feeNewShort}・更新${feeRenewShort}）の総額を30秒で試算し、許可要件もセルフ診断できます。担当窓口と電子申請（JCIP）の対応状況、公式の申請手引きもまとめています。`;
+const description = `${P}の建設業許可にかかる行政書士報酬＋法定手数料（新規${feeNewShort}・更新${feeRenewShort}）の総額を30秒で試算し、許可要件もセルフ診断できます。担当窓口と電子申請（JCIP）の対応状況、公式の申請手引きもまとめています。`;
+
+// 書面の提出先と郵送可否を1文ずつで伝える（県ごとに値が異なる）
+const routingSentence = pref.submission_routing
+  ? `${P}で紙の申請書を出す先は、${pref.submission_routing}です。`
+  : '';
+const mailSentence = (() => {
+  switch (pref.mail_policy) {
+    case 'allowed':
+      return '紙の許可申請書は郵送でも受け付けています。';
+    case 'partial':
+      return '郵送で出せるのは一部の申請区分に限られます。';
+    case 'not_allowed':
+      return '紙の許可申請書は郵送できず、窓口への持参かJCIPで提出します。';
+    case 'unstated':
+      return '紙の許可申請書を郵送できるかは公式案内に書かれていないため、郵送したい場合は提出先へ問い合わせてください。';
+    default:
+      return '';
+  }
+})();
+
+const statusTiles = [
+  { label: '電子申請（JCIP）', value: jcipShort, tone: pref.jcip_scope === 'partial' ? 'mid' : 'ok' },
+  ...(pref.mail_policy
+    ? [{
+        label: '紙の申請書の郵送',
+        value: pref.mail_policy === 'unstated' ? '公式案内に記載なし' : MAIL_SHORT[pref.mail_policy],
+        tone: pref.mail_policy === 'allowed' ? 'ok' : pref.mail_policy === 'not_allowed' ? 'ng' : 'mid',
+      }]
+    : []),
+  ...(pref.stamp_status ? [{ label: '手数料の収入証紙', value: STAMP_LABEL[pref.stamp_status].replace('収入証紙は', '').replace('収入証紙を', ''), tone: STAMP_TONE[pref.stamp_status] }] : []),
+  ...(pref.routing_type ? [{ label: '書面の提出先', value: ROUTING_LABEL[pref.routing_type], tone: 'plain' }] : []),
+  ...(pref.reservation ? [{ label: '窓口の予約', value: RESERVATION_LABEL[pref.reservation], tone: pref.reservation === 'not_required' ? 'ok' : 'mid' }] : []),
+];
+
+const mailFaqAnswer = (() => {
+  const route = `${P}の提出方法は「${applyFirst}」です。`;
+  switch (pref.mail_policy) {
+    case 'allowed':
+      return `はい、紙の申請書は郵送でも提出できます。${route}`;
+    case 'partial':
+      return `申請区分によっては郵送できます。${route}`;
+    case 'not_allowed':
+      return `いいえ、紙の許可申請書は郵送できません。${route}`;
+    default:
+      return `${P}の公式案内には、紙の許可申請書を郵送できるかの記載がありません。${route}郵送したい場合は提出先の窓口へ問い合わせてください。`;
+  }
+})();
 
 const faqs = [
   {
-    q: `${pref.prefecture}の建設業許可（知事・新規）の法定手数料はいくらですか？`,
+    q: `${P}の建設業許可（知事・新規）の法定手数料はいくらですか？`,
     a: `${pref.fee_new}です。5年ごとの更新申請・業種追加申請の法定手数料は${pref.fee_renew}となります。`,
   },
   {
-    q: `${pref.prefecture}は建設業許可の電子申請（JCIP）に対応していますか？`,
+    q: `${P}は建設業許可の電子申請（JCIP）に対応していますか？`,
     a: jcipFull
       ? `${pref.electronic_apply}です。事前にGビズIDプライムを取得することで、オンラインで新規・更新・決算変更届を提出できます。`
-      : `${trimEnd(pref.electronic_apply)}。対象となる手続きと手数料の納付方法は、${pref.prefecture}の最新の手引きで確認してください。`,
+      : `${trimEnd(pref.electronic_apply)}。対象となる手続きと手数料の納付方法は、${P}の最新の手引きで確認してください。`,
   },
   {
-    q: `${pref.prefecture}の建設業許可の担当窓口はどこですか？`,
+    q: `${P}の建設業許可の担当窓口はどこですか？`,
     a: deptIsSentence
-      ? `${trimEnd(pref.department)}。連絡先の例は${pref.address}、電話は${pref.phone}です。営業所所在地によって管轄の土木事務所・建設事務所・振興局が窓口になる場合は最新手引きをご確認ください。`
-      : `${pref.department}（${pref.address}／電話：${pref.phone}）です。営業所所在地によっては、管轄の土木事務所・建設事務所・振興局が窓口になります。`,
+      ? `${trimEnd(pref.department)}。連絡先の例は${pref.address}、電話は${pref.phone}です。`
+      : `${pref.department}（${pref.address}／電話：${pref.phone}）です。${pref.submission_routing ? `書面の提出先は${pref.submission_routing}です。` : ''}`,
   },
+  {
+    q: `${P}では建設業許可の申請書を郵送できますか？`,
+    a: mailFaqAnswer,
+  },
+  ...(pref.stamp_status
+    ? [{
+        q: `${P}の建設業許可の手数料は収入証紙で納めますか？`,
+        a: `${stampSentence(pref)}${paymentLines.slice(0, 2).join('')}`,
+      }]
+    : []),
+  ...(isDeep && pref.submission_detail
+    ? [{
+        q: `${P}では紙の申請書をどこに提出しますか？`,
+        a: splitSentences(pref.submission_detail).join(''),
+      }]
+    : []),
+  ...(uniqueRules.length > 0
+    ? [{
+        q: `${P}の手引きで特に気をつける運用ルールはありますか？`,
+        a: `${uniqueRules.slice(0, 2).join('')}このほかの独自ルールは、このページの「独自の運用ルール」欄にまとめています。`,
+      }]
+    : []),
+  ...(pref.standard_processing_days
+    ? [{
+        q: `${P}の建設業許可の審査期間（標準処理期間）はどのくらいですか？`,
+        a: splitSentences(pref.standard_processing_days).join(''),
+      }]
+    : []),
+  ...(isDeep && pref.copies_rule
+    ? [{
+        q: `${P}に紙で申請するときは何部用意しますか？`,
+        a: splitSentences(pref.copies_rule).join(''),
+      }]
+    : []),
+  ...(pref.fulltime_confirm_docs
+    ? [{
+        q: `${P}では常勤性を確認する書類として何を出しますか？`,
+        a: `${splitSentences(pref.fulltime_confirm_docs).slice(0, 3).join('')}健康保険証が使えなくなった後の書類の選び方は、ガイド「健康保険証廃止後の常勤性確認書類」でも整理しています。`,
+      }]
+    : []),
+  ...(sanpai
+    ? [{
+        q: `${P}の産廃収集運搬業許可の窓口と手数料は？`,
+        a: `新規許可の法定手数料は${sanpai.fee_new}で、担当は${sanpai.department}です。${sanpai.apply_note.split('。')[0]}。`,
+      }]
+    : []),
 ];
 
 const faqData = {
@@ -70,19 +219,16 @@ const breadcrumbData = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE.url}/` },
-    { '@type': 'ListItem', position: 2, name: `${pref.prefecture}の建設業許可`, item: `${SITE.url}/kensetsu/${pref.pref_slug}/` },
+    { '@type': 'ListItem', position: 2, name: `${P}の建設業許可`, item: `${SITE.url}/kensetsu/${pref.pref_slug}/` },
   ],
 };
 ---
-<Layout
-  title={title}
-  description={description}
->
+<Layout title={title} description={description}>
   <main>
     <div class="hero-band pref-hero">
       <div class="frame">
         <nav class="crumbs" aria-label="パンくずリスト">
-          <a href="/">ホーム</a><span>/</span><a href="/#prefectures">都道府県窓口</a><span>/</span><strong>{pref.prefecture}</strong>
+          <a href="/">ホーム</a><span>/</span><a href="/#prefectures">都道府県窓口</a><span>/</span><strong>{P}</strong>
         </nav>
         <div class="pref-hero-row">
           <h1>{h1}</h1>
@@ -92,23 +238,25 @@ const breadcrumbData = {
     </div>
 
     <div class="frame pref-body">
-      <!-- 2. オーバーラップ立体「答えカード」 -->
+      <!-- 答えカード：手数料・JCIP・提出先・郵送を一目で -->
       <div class="elevated-card pref-answer-card">
         <dl class="ans-grid">
           <div class="ans-main">
             <dt>知事許可（新規）法定手数料</dt>
-            <dd><span class="price-marker">{pref.fee_new}</span></dd>
+            <dd><span class="price-marker">{feeNewShort}</span></dd>
           </div>
-          <div>
-            <dt>電子申請（JCIP）</dt>
-            <dd>{pref.electronic_apply}</dd>
-          </div>
+          {statusTiles.slice(0, 3).map((t) => (
+            <div>
+              <dt>{t.label}</dt>
+              <dd class={`tone-${t.tone}`}>{t.value}</dd>
+            </div>
+          ))}
         </dl>
         <div class="ans-actions">
           <a class="action primary" href={pref.guidebook_url} target="_blank" rel="noopener">
-            {pref.prefecture}の申請手引きを開く ↗
+            {P}の申請手引きを開く ↗
           </a>
-          <a class="action" href={`tel:${pref.phone.replace(/-/g, '')}`}>
+          <a class="action" href={`tel:${pref.phone.replace(/[^\d]/g, '')}`}>
             窓口に電話する（{pref.phone}）
           </a>
         </div>
@@ -116,9 +264,9 @@ const breadcrumbData = {
 
       <!-- 地域独占スポンサー行政書士枠（契約済みエリアのみ自動表示） -->
       {sponsor && (
-        <section class="sponsor-card" aria-label={`${pref.prefecture}の推奨行政書士事務所`}>
+        <section class="sponsor-card" aria-label={`${P}の推奨行政書士事務所`}>
           <div class="sp-top">
-            <span class="sp-badge">{pref.prefecture} 対応パートナー事務所</span>
+            <span class="sp-badge">{P} 対応パートナー事務所</span>
             <span class="sp-area">{sponsor.area_label}</span>
           </div>
           <h2>{sponsor.office_name}</h2>
@@ -131,90 +279,236 @@ const breadcrumbData = {
         </section>
       )}
 
-      <!-- 3. 報酬込み総額試算・要件診断（title で約束した内容をファーストビュー直下に置く） -->
+      <!-- 報酬込み総額試算・要件セルフ診断（title で約束した内容をファーストビュー直下に置く） -->
       <div class="soft-card pref-sim-box">
-        <PermitSimulator variant="pref" prefName={pref.prefecture} />
+        <PermitSimulator variant="pref" prefName={P} />
+        <p class="sim-guide-links">
+          5つの許可要件の確認方法は<a href="/guides/kensetsu-requirements/">建設業許可の5つの要件</a>、必要書類とJCIPの手順は<a href="/guides/kensetsu-documents/">必要書類一覧と電子申請の進め方</a>で詳しく解説しています。
+        </p>
       </div>
 
-      <!-- 4. 申請方法に応じた行動分岐 -->
-      <section class="soft-card pref-branch">
-        <h2>{pref.prefecture}での3つの申請ルート</h2>
-        <div class="branch-grid">
-          <div class="branch-item">
-            <span class="b-num">ルート1</span>
-            <h3>電子申請（JCIP）で提出</h3>
-            <p>GビズIDプライムを取得し、国土交通省JCIPから24時間オンライン申請できます。来庁・製本の手間を削減したい事業者におすすめです。</p>
-            {!jcipFull && <p class="b-scope">{pref.prefecture}の対応状況：{trimEnd(pref.electronic_apply)}。</p>}
-            <a class="doc-link" href={SITE.jcipUrl} target="_blank" rel="noopener">JCIPログイン画面を開く ↗</a>
-          </div>
-          <div class="branch-item">
-            <span class="b-num">ルート2</span>
-            <h3>窓口・郵送で書面提出</h3>
-            <p>{trimEnd(pref.apply_method)}。手数料の納付方法（電子納付・キャッシュレス・証紙等）は手引きに記載があります。</p>
-            <a class="doc-link" href={pref.form_url} target="_blank" rel="noopener">申請様式ページを開く ↗</a>
-          </div>
-          <div class="branch-item branch-pro">
-            <span class="b-num">ルート3</span>
-            <h3>建設業専門の行政書士へ委任</h3>
-            <p>実務経験の証明・残高証明のタイミング調整・JCIP代理申請まで丸ごと任せられます。最短スケジュールと総額を無料確認できます。</p>
-            <a class="cta-btn branch-cta" href={`/contact/?menu=new-governor&pref=${encodeURIComponent(pref.prefecture)}`}>
-              {pref.prefecture}対応の行政書士へ無料相談
-            </a>
-            <span class="branch-pr">※PRを含みます。</span>
-          </div>
+      <!-- 申請窓口・受付時間・JCIP・郵送 -->
+      <section class="soft-card pref-sec" id="madoguchi">
+        <h2>{P}の申請窓口・受付時間と電子申請（JCIP）・郵送の可否</h2>
+        {(routingSentence || mailSentence) && (
+          <p class="sec-lead">{routingSentence}{mailSentence}</p>
+        )}
+        <table class="kv-table">
+          <tbody>
+            <tr><th scope="row">担当窓口</th><td>{pref.department}</td></tr>
+            {pref.submission_routing && <tr><th scope="row">書面の提出先</th><td>{pref.submission_routing}</td></tr>}
+            <tr><th scope="row">窓口の住所</th><td>{pref.address}</td></tr>
+            <tr><th scope="row">受付時間</th><td>{pref.hours}</td></tr>
+            <tr><th scope="row">電話番号</th><td><a href={`tel:${pref.phone.replace(/[^\d]/g, '')}`}>{pref.phone}</a></td></tr>
+            <tr><th scope="row">電子申請（JCIP）</th><td>{pref.electronic_apply}</td></tr>
+            <tr><th scope="row">書面の提出方法</th><td>{pref.apply_method}</td></tr>
+            {pref.mail_policy && <tr><th scope="row">紙の申請書の郵送</th><td>{MAIL_LABEL[pref.mail_policy]}</td></tr>}
+            {pref.reservation && <tr><th scope="row">窓口の予約</th><td>{RESERVATION_LABEL[pref.reservation]}{pref.reservation_note && `：${pref.reservation_note}。`}</td></tr>}
+            <tr>
+              <th scope="row">公式資料</th>
+              <td>
+                <div class="doc-links">
+                  <a class="doc-link" href={pref.official_url} target="_blank" rel="noopener">公式ページを開く ↗</a>
+                  {pref.form_url !== pref.official_url && (
+                    <a class="doc-link" href={pref.form_url} target="_blank" rel="noopener">申請様式を開く ↗</a>
+                  )}
+                  <a class="doc-link" href={SITE.jcipUrl} target="_blank" rel="noopener">JCIPログイン画面を開く ↗</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <a class="hub-link" href={HUB_URL}>
+          <span>全国比較</span>
+          <strong>電子申請・郵送・窓口予約の対応を全国の都道府県で比べる →</strong>
+        </a>
+      </section>
+
+      <!-- 申請区分別の総額早見表 -->
+      <section class="soft-card pref-sec" id="hiyou">
+        <h2>{P}で新規・更新・業種追加を依頼したときの費用総額早見表（法定手数料＋行政書士報酬相場）</h2>
+        <p class="sec-lead">
+          {P}の法定手数料（新規{feeNewShort}・更新{feeRenewShort}）に、行政書士へ依頼したときの報酬相場と証明書類の実費を足すと、用意しておきたい総額は次のとおりです。
+        </p>
+        <div class="cost-wrap">
+          <table class="cost-table">
+            <caption>{P}の建設業許可・産廃許可　申請区分別の総額目安</caption>
+            <thead>
+              <tr>
+                <th scope="col">申請区分</th>
+                <th scope="col">法定手数料</th>
+                <th scope="col">行政書士報酬の目安</th>
+                <th scope="col">実費など</th>
+                <th scope="col">総額の目安</th>
+              </tr>
+            </thead>
+            <tbody>
+              {costRows.map((r) => (
+                <tr class={r.key === 'new' ? 'is-main' : ''}>
+                  <th scope="row">
+                    <span class="c-label">{r.label}</span>
+                    <span class="c-note">{r.note}</span>
+                  </th>
+                  <td data-label="法定手数料">{r.legalFee}</td>
+                  <td data-label="報酬の目安">{r.proFee}</td>
+                  <td data-label="実費など">{r.extra}</td>
+                  <td data-label="総額の目安" class="c-total">{r.total}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="cost-foot">
+          <a class="cta-btn" href={`/contact/?menu=new-governor&pref=${encodeURIComponent(P)}`}>
+            {P}対応の行政書士に総額を無料で見積もってもらう
+          </a>
+          <p class="cost-pr">※PRを含みます。</p>
+          <p class="cost-more">
+            費用の内訳と安く抑えるコツは<a href="/guides/kensetsu-cost/">建設業許可の費用相場と内訳</a>、産廃は<a href="/tools/sanpai-cost/">複数県の申請費用シミュレーター</a>で試算できます。
+          </p>
         </div>
       </section>
 
-      <!-- 5. 手続き4ステップ -->
-      <section class="soft-card pref-steps">
-        <h2>{pref.prefecture}で建設業許可を取得する4ステップ</h2>
-        <ol class="step-list">
-          <li>
-            <strong>STEP 1：5要件・社会保険の確認</strong>
-            <p>経営業務の管理責任者（5年以上）・専任技術者（資格または実務10年）・500万円要件・社会保険加入を確認します。</p>
-          </li>
-          <li>
-            <strong>STEP 2：GビズIDと公的証明書を準備</strong>
-            <p>電子申請用のGビズIDプライムを申し込み、登記事項証明書・納税証明書・身分証明書・残高証明書等を揃えます。</p>
-          </li>
-          <li>
-            <strong>STEP 3：JCIPまたは管轄窓口へ提出・納付</strong>
-            <p>{pref.prefecture}の手引きに沿って申請書・確認資料を提出し、法定手数料（知事新規9万円）を納付します。</p>
-          </li>
-          <li>
-            <strong>STEP 4：審査・許可通知書の受領（目安30〜45日）</strong>
-            <p>補正指示があれば速やかに対応し、許可通知書を受領します。取得後は毎年の決算変更届と5年ごとの更新が必要です。</p>
-          </li>
-        </ol>
+      <!-- 手数料の納め方：収入証紙・キャッシュレス・電子納付 -->
+      {pref.stamp_status && (
+        <section class="soft-card pref-sec" id="nouhu">
+          <h2>{P}の建設業許可手数料の納め方（{STAMP_LABEL[pref.stamp_status]}）</h2>
+          <p class="sec-lead">{stampSentence(pref)}</p>
+          <dl class="stamp-facts">
+            <div>
+              <dt>収入証紙の状況</dt>
+              <dd class={`tone-${STAMP_TONE[pref.stamp_status]}`}>{STAMP_LABEL[pref.stamp_status]}</dd>
+            </div>
+            {pref.stamp_abolished_date && (
+              <div>
+                <dt>販売・利用終了の時期</dt>
+                <dd>{pref.stamp_abolished_date}</dd>
+              </div>
+            )}
+            {pref.stamp_use_status && (
+              <div>
+                <dt>いま証紙を使えるか</dt>
+                <dd>{pref.stamp_use_status}</dd>
+              </div>
+            )}
+          </dl>
+          {paymentLines.length > 0 && (
+            <div class="pay-box">
+              <h3>{P}で使える手数料の納付方法</h3>
+              <ul>
+                {paymentLines.map((line) => <li>{line}</li>)}
+              </ul>
+            </div>
+          )}
+          {(stampEvidence.length > 0 || paymentOnOfficial) && (
+            <div class="doc-links stamp-links">
+              {stampEvidence.map((e) => (
+                <a class="doc-link" href={e.url} target="_blank" rel="noopener">{e.label} ↗</a>
+              ))}
+            </div>
+          )}
+          {paymentOnOfficial && (
+            <p class="sec-more">納付方法は、上の窓口欄にある{P}の公式ページにも掲載されています。</p>
+          )}
+          <p class="sec-more">
+            {pref.pref_slug === 'shiga'
+              ? '滋賀県は、申請を取り下げた場合も許可されなかった場合も申請手数料は還付できないと案内しています。'
+              : '滋賀県のように、取り下げや不許可でも申請手数料を還付しないと明記している県があります。'}要件を満たしているか不安な場合は、申請前に上の診断ツールで確認しておきましょう。
+          </p>
+          <a class="hub-link" href={FEE_HUB_URL}>
+            <span>全国比較</span>
+            <strong>収入証紙の廃止状況と納付方法を47都道府県で比べる →</strong>
+          </a>
+        </section>
+      )}
+
+      <!-- ローカル運用と注意点（手引きを詳しく確認した12都府県は提出先・部数・審査期間・常勤性・独自ルールまで） -->
+      <section class="soft-card pref-sec" id="local">
+        <h2>{isDeep ? `${P}の手引きにある提出先・部数・審査期間と常勤性の確認書類` : `${P}の手引きで確認すべきローカル運用と注意点`}</h2>
+        <div class="local-note">
+          {localNoteLines.map((line) => <p>{line}</p>)}
+        </div>
+        {localRows.length > 0 && (
+          <dl class="local-rows">
+            {localRows.map((row) => (
+              <div>
+                <dt>{row.label}</dt>
+                <dd>
+                  {row.items.length === 1 ? row.items[0] : (
+                    <ul>{row.items.map((it) => <li>{it}</li>)}</ul>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {uniqueRules.length > 0 && (
+          <div class="unique-rules">
+            <h3>{P}の手引きにある独自の運用ルール（{uniqueRules.length}項目）</h3>
+            <ol>
+              {uniqueRules.map((r) => <li>{r}</li>)}
+            </ol>
+          </div>
+        )}
+        {processingPeers.length > 1 && (
+          <div class="peer-box">
+            <h3>{P}と主な都府県の標準処理期間の比較</h3>
+            <p class="peer-lead">手引きの細部まで確認した都府県の標準処理期間です。書類の補正があると期間が延びると案内している県もあるため、余裕を持って申請してください。</p>
+            <ul class="peer-list">
+              {processingPeers.map((p) => (
+                <li class={p.pref_slug === pref.pref_slug ? 'is-self' : ''}>
+                  {p.pref_slug === pref.pref_slug ? <strong>{p.prefecture}</strong> : <a href={`/kensetsu/${p.pref_slug}/`}>{p.prefecture}</a>}
+                  <span>{firstSentence(p.standard_processing_days!)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {isDeep && (
+          <p class="sec-more">
+            常勤性の確認書類は都道府県ごとに指定が違います。全国の傾向は<a href="/guides/kenkou-hokensho-haishi-joukin/">健康保険証廃止後の常勤性確認書類</a>、経営経験の裏付け件数は<a href="/guides/keikan-5nen-shoumei-kakuteishinkoku/">経管（常勤役員等）5年経験の証明書類</a>で解説しています。
+          </p>
+        )}
+        {deepEvidence.length > 0 && (
+          <div class="deep-src">
+            <strong>確認した{P}の一次資料（{pref.deep_verified_date ?? pref.verified_date}確認）</strong>
+            <ul>
+              {deepEvidence.map((e) => (
+                <li><a href={e.url} target="_blank" rel="noopener">{e.label} ↗</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
-      <!-- 6. 担当窓口・公式書類テーブル -->
-      <section class="soft-card pref-table-card">
-        <h2>{pref.prefecture}の建設業許可 担当窓口・公式書類一覧</h2>
-        <table>
-          <tbody>
-            <tr><th>担当窓口</th><td>{pref.department}</td></tr>
-            <tr><th>窓口の住所</th><td>{pref.address}</td></tr>
-            <tr><th>受付時間</th><td>{pref.hours}</td></tr>
-            <tr><th>電話番号</th><td><a href={`tel:${pref.phone.replace(/-/g, '')}`}>{pref.phone}</a></td></tr>
-            <tr><th>新規手数料</th><td><strong>{pref.fee_new}</strong></td></tr>
-            <tr><th>更新・業種追加</th><td>{pref.fee_renew}</td></tr>
-            <tr><th>申請方法</th><td>{pref.apply_method}</td></tr>
-            <tr><th>公式ページ</th><td><a class="doc-link" href={pref.official_url} target="_blank" rel="noopener">公式ページを開く ↗</a></td></tr>
-            <tr><th>申請の手引き</th><td><a class="doc-link" href={pref.guidebook_url} target="_blank" rel="noopener">申請の手引きを開く ↗</a></td></tr>
-            <tr><th>申請様式</th><td><a class="doc-link" href={pref.form_url} target="_blank" rel="noopener">申請様式を開く ↗</a></td></tr>
-          </tbody>
-        </table>
-      </section>
+      <!-- 産廃収集運搬業（公式案内で確認できた県だけ） -->
+      {sanpai && (
+        <section class="soft-card pref-sec" id="sanpai">
+          <h2>{P}の産廃収集運搬業許可（新規{sanpai.fee_new}）の担当窓口と予約・提出方法</h2>
+          <p class="sec-lead">
+            建設現場から出る産業廃棄物を自社で運ぶ場合は、建設業許可とは別に{P}の産廃収集運搬業許可が必要です。
+          </p>
+          <table class="kv-table">
+            <tbody>
+              <tr><th scope="row">担当課・申請窓口</th><td>{sanpai.department}</td></tr>
+              <tr><th scope="row">新規の法定手数料</th><td><strong>{sanpai.fee_new}</strong>（普通産業廃棄物・積替え保管なし）</td></tr>
+              {sanpai.reservation && <tr><th scope="row">予約・事前連絡</th><td>{SANPAI_RESERVATION_LABEL[sanpai.reservation]}</td></tr>}
+              <tr><th scope="row">提出方法と注意点</th><td>{sanpai.apply_note}</td></tr>
+              <tr>
+                <th scope="row">公式案内</th>
+                <td><a class="doc-link" href={sanpai.official_url} target="_blank" rel="noopener">{P}の産廃許可の案内を開く ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="sec-more">
+            講習会・車両・複数県申請の進め方は<a href="/guides/sanpai-cost/">産廃収集運搬業許可の費用と要件</a>で解説しています。
+          </p>
+        </section>
+      )}
 
-      <div class="pref-note-box callout-accent">
-        <h2>{pref.prefecture}で申請するときの実務上の注意点</h2>
-        <p>{pref.local_note}</p>
-      </div>
-
-      <!-- 7. 近隣・主要都道府県リンク＆関連ガイド -->
-      <section class="soft-card pref-links-box">
-        <h2>近隣・主要都道府県の建設業許可窓口</h2>
+      <!-- 近隣県と全国比較・関連ガイド -->
+      <section class="soft-card pref-sec pref-links-box">
+        <h2>{P}の近隣県と全国の比較</h2>
         <div class="rel-prefs">
           {relatedPrefs.map((r) => (
             <a href={`/kensetsu/${r.pref_slug}/`}>{r.prefecture}の建設業許可 →</a>
@@ -222,22 +516,25 @@ const breadcrumbData = {
         </div>
         <h3>あわせて読みたい実務ガイド</h3>
         <ul class="rel-guides">
-          {permitGuides.map((g) => (
-            <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>
+          {prefGuides.map((g) => (
+            <li><a href={`/guides/${g.slug}/`}>{g.shortTitle}</a></li>
           ))}
         </ul>
+        <a class="more-guides" href="/guides/">実務ガイドの一覧を見る（全{permitGuides.length}本） →</a>
       </section>
 
-      <!-- 8. FAQ -->
-      <section class="soft-card pref-faq-box">
-        <h2>よくある質問（{pref.prefecture}）</h2>
+      <!-- FAQ -->
+      <section class="soft-card pref-sec pref-faq-box">
+        <h2>{P}の建設業許可でよくある質問</h2>
         <dl>
           {faqs.map((f) => (
             <div><dt>Q. {f.q}</dt><dd>A. {f.a}</dd></div>
           ))}
         </dl>
       </section>
-      <p class="pref-source">掲載情報は{pref.verified_date}に{pref.prefecture}の公式ホームページで確認した内容です。受付方法・手数料の納付方法・様式は改定されることがあるため、申請前に最新の手引きをご確認ください。試算額は一般的な報酬相場にもとづく目安です。</p>
+      <p class="pref-source">
+        掲載情報は{pref.verified_date}に{P}の公式ホームページで確認した内容です{sanpai ? `（産廃収集運搬業は${sanpai.verified_date}に確認）` : ''}。受付方法・手数料の納付方法・様式は改定されることがあるため、申請前に最新の手引きをご確認ください。総額の目安のうち行政書士報酬・実費・講習会受講料は一般的な相場で、法定手数料以外は事務所や案件の難易度によって変わります。{!sanpai && '産廃収集運搬業の新規手数料81,000円は、地方公共団体の手数料の標準に関する政令で定める標準額です。'}
+      </p>
     </div>
 
     <script type="application/ld+json" set:html={JSON.stringify(faqData).replace(/</g, '\\u003c')} />
@@ -257,8 +554,14 @@ const breadcrumbData = {
   .ans-grid .ans-main { background: var(--brand-soft); }
   .ans-grid dt { font-size: 14px; font-weight: 700; color: var(--sub); margin-bottom: 4px; }
   .ans-grid .ans-main dt { color: var(--brand); }
-  .ans-grid dd { margin: 0; font-size: clamp(20px, 2.6vw, 26px); font-weight: 900; line-height: 1.35; }
+  .ans-grid dd { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.5; }
+  .ans-grid .ans-main dd { font-size: clamp(24px, 3vw, 30px); font-weight: 900; line-height: 1.3; }
   .ans-actions { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+  .tone-ok { color: #166534; }
+  .tone-ng { color: #B91C1C; }
+  .tone-mid { color: #92400E; }
+  .tone-plain { color: var(--ink); }
 
   .sponsor-card { padding: var(--card-pad); border-radius: var(--r-lg); background: var(--panel-head); color: #fff; }
   .sp-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
@@ -270,35 +573,77 @@ const breadcrumbData = {
   .sp-fee { font-size: 16px; font-weight: 800; color: #fde68a; }
   .sp-note { margin: 12px 0 0 !important; font-size: 14px !important; color: #D4D4D4 !important; }
 
-  .pref-branch, .pref-steps, .pref-links-box, .pref-sim-box, .pref-faq-box { padding: var(--card-pad); }
-  .pref-branch h2, .pref-steps h2, .pref-links-box h2, .pref-faq-box h2, .pref-table-card h2 { margin: 0 0 16px; font-size: 20px; font-weight: 800; line-height: 1.45; }
-  .branch-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-  .branch-item { padding: 20px; border-radius: var(--r-md); background: var(--surface-sunken); display: flex; flex-direction: column; gap: 8px; }
-  .branch-pro { background: var(--brand-soft); }
-  .b-num { align-self: flex-start; padding: 2px 10px; border-radius: var(--r-sm); background: #fff; color: var(--brand); font-size: 14px; font-weight: 800; }
-  .branch-item h3 { margin: 4px 0 0; font-size: 17px; font-weight: 800; }
-  .branch-item p { margin: 0; font-size: 15px; color: var(--sub); flex: 1; line-height: 1.8; }
-  .branch-item p.b-scope { flex: none; margin-top: 4px; font-size: 14px; }
-  .branch-cta { width: 100%; font-size: 15px; }
-  .branch-pr { font-size: 14px; color: var(--sub); text-align: center; }
+  .pref-sim-box, .pref-sec { padding: var(--card-pad); min-width: 0; }
+  .sim-guide-links { margin: 20px 0 0; font-size: 15px; color: var(--sub); line-height: 1.8; }
+  .sim-guide-links a, .sec-lead a, .cost-more a, .sec-more a { color: var(--brand); font-weight: 700; text-underline-offset: 3px; }
+  .pref-sec { scroll-margin-top: 16px; }
+  .pref-sec h2 { margin: 0 0 16px; font-size: 20px; font-weight: 800; line-height: 1.5; }
+  .sec-lead { margin: 0 0 20px; font-size: 16px; line-height: 1.8; }
+  .sec-more, .cost-more { margin: 16px 0 0; font-size: 15px; color: var(--sub); line-height: 1.8; }
 
-  .step-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; }
-  .step-list li { padding: 20px; border-radius: var(--r-md); background: var(--surface-sunken); }
-  .step-list strong { display: block; font-size: 15px; color: var(--brand); margin-bottom: 8px; }
-  .step-list p { margin: 0; font-size: 15px; color: var(--ink); line-height: 1.8; }
-
-  /* テーブルは外枠・縦罫線なし：ヘッダー塗り #EFEFEF ＋ 行間の横線のみ */
-  .pref-table-card { padding: var(--card-pad); }
-  .pref-table-card table { width: 100%; border-collapse: collapse; }
-  .pref-table-card th, .pref-table-card td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); }
-  .pref-table-card tr:last-child th, .pref-table-card tr:last-child td { border-bottom: 0; }
-  .pref-table-card th { width: 170px; background: var(--surface-sunken); font-size: 14px; font-weight: 700; color: var(--sub); }
-  .pref-table-card td a:not(.doc-link) { color: var(--brand); font-weight: 700; }
+  /* テーブルは外枠・縦罫線なし：見出し列の塗り #EFEFEF ＋ 行間の横線のみ */
+  .kv-table { width: 100%; border-collapse: collapse; }
+  .kv-table th, .kv-table td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.8; }
+  .kv-table tr:last-child th, .kv-table tr:last-child td { border-bottom: 0; }
+  .kv-table th { width: 180px; background: var(--surface-sunken); font-size: 14px; font-weight: 700; color: var(--sub); }
+  .kv-table td a:not(.doc-link) { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand); font-weight: 700; }
+  .doc-links { display: flex; flex-wrap: wrap; gap: 8px; }
   .doc-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 14px; border-radius: var(--r-md); background: var(--brand-soft); color: var(--brand); font-weight: 700; font-size: 14px; text-decoration: none; }
   .doc-link:hover { background: var(--brand); color: #fff; }
-  .pref-note-box { padding: var(--card-pad); border-radius: var(--r-lg); background: var(--surface-card); }
-  .pref-note-box h2 { margin: 0 0 12px; font-size: 18px; font-weight: 800; }
-  .pref-note-box p { margin: 0; font-size: 16px; line-height: 1.8; }
+
+  .hub-link { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 48px; padding: 14px 20px; border-radius: var(--r-md); background: var(--brand-soft); color: var(--brand); text-decoration: none; }
+  .hub-link span { padding: 2px 8px; border-radius: var(--r-sm); background: var(--brand); color: #fff; font-size: 14px; font-weight: 800; }
+  .hub-link strong { font-size: 15px; font-weight: 800; }
+  .hub-link:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+
+  .cost-wrap { min-width: 0; }
+  .cost-table { width: 100%; border-collapse: collapse; }
+  .cost-table caption { text-align: left; font-size: 14px; font-weight: 700; color: var(--sub); padding-bottom: 8px; }
+  .cost-table thead th { background: var(--surface-sunken); padding: 12px 14px; font-size: 14px; font-weight: 800; text-align: left; white-space: nowrap; }
+  .cost-table thead th:first-child { border-radius: var(--r-md) 0 0 var(--r-md); }
+  .cost-table thead th:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; }
+  .cost-table tbody th, .cost-table tbody td { padding: 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 15px; line-height: 1.6; }
+  .cost-table tbody td { white-space: nowrap; }
+  .c-label { display: block; font-weight: 800; }
+  .c-note { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--sub); }
+  .c-total { font-weight: 900; font-size: 16px; color: var(--brand); }
+  .cost-table tr.is-main .c-total { font-size: 18px; }
+  .cost-foot { margin-top: 24px; display: grid; gap: 8px; justify-items: start; }
+  .cost-pr { margin: 0; font-size: 14px; color: var(--sub); }
+  .cost-more { margin-top: 8px; }
+
+  .local-note { display: grid; gap: 12px; }
+  .local-note p { margin: 0; font-size: 16px; line-height: 1.8; }
+  .local-rows { margin: 24px 0 0; display: grid; gap: 12px; }
+  .local-rows > div { padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-sunken); }
+  .local-rows dt { font-size: 14px; font-weight: 800; color: var(--brand); margin-bottom: 4px; }
+  .local-rows dd { margin: 0; font-size: 16px; line-height: 1.8; }
+  .local-rows ul { margin: 0; padding-left: 20px; }
+  .deep-src { margin-top: 20px; font-size: 14px; color: var(--sub); line-height: 1.8; }
+  .deep-src ul { margin: 4px 0 0; padding-left: 20px; }
+  .deep-src a { display: inline-block; padding-block: 10px; color: var(--brand); font-weight: 700; }
+
+  .stamp-facts { margin: 0 0 20px; display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .stamp-facts > div { padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-sunken); }
+  .stamp-facts dt { font-size: 14px; font-weight: 700; color: var(--sub); margin-bottom: 4px; }
+  .stamp-facts dd { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.6; }
+  .pay-box h3, .unique-rules h3 { margin: 0 0 10px; font-size: 17px; font-weight: 800; line-height: 1.5; }
+  .pay-box ul, .unique-rules ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+  .pay-box ul { list-style: disc; }
+  .unique-rules ol { list-style: decimal; }
+  .pay-box li, .unique-rules li { font-size: 16px; line-height: 1.8; }
+  .stamp-links { margin-top: 20px; }
+  .unique-rules { margin-top: 28px; }
+  .peer-box { margin-top: 28px; }
+  .peer-box h3 { margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.5; }
+  .peer-lead { margin: 0 0 12px; font-size: 15px; color: var(--sub); line-height: 1.8; }
+  .peer-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; border-radius: var(--r-md); background: var(--surface-sunken); }
+  .peer-list li { display: grid; grid-template-columns: 6em 1fr; gap: 4px 12px; align-items: center; padding: 6px 16px; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.7; }
+  .peer-list li:last-child { border-bottom: 0; }
+  .peer-list li.is-self { background: var(--brand-soft); border-radius: var(--r-md) var(--r-md) 0 0; }
+  .peer-list a { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand); font-weight: 700; }
+  .peer-list strong { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand); }
+  .more-guides { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; color: var(--brand); font-weight: 800; text-underline-offset: 3px; }
 
   .rel-prefs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
   .rel-prefs a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: var(--r-md); background: var(--surface-sunken); color: var(--brand); font-weight: 700; font-size: 14px; text-decoration: none; }
@@ -316,14 +661,26 @@ const breadcrumbData = {
   .pref-source { margin: 0; font-size: 14px; color: var(--sub); line-height: 1.8; }
 
   @media (min-width: 640px) {
-    .ans-grid, .ans-actions { grid-template-columns: 1fr 1fr; }
-  }
-  @media (min-width: 820px) {
-    .branch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ans-grid { grid-template-columns: 1fr 1fr; }
+    .stamp-facts { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .ans-actions { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 639px) {
-    .pref-table-card tr, .pref-table-card th, .pref-table-card td { display: block; width: 100%; }
-    .pref-table-card th { border-bottom: 0; padding-bottom: 8px; }
-    .pref-table-card td { padding-top: 8px; }
+    .kv-table tr, .kv-table th, .kv-table td { display: block; width: 100%; }
+    .kv-table th { border-bottom: 0; padding-bottom: 8px; }
+    .kv-table td { padding-top: 8px; }
+  }
+  /* 早見表：狭い幅では1区分＝1枚のカードに組み替える（横スクロールさせない） */
+  @media (max-width: 759px) {
+    .cost-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .cost-table, .cost-table tbody, .cost-table tr, .cost-table th, .cost-table td { display: block; width: 100%; }
+    .cost-table caption { display: block; }
+    .cost-table tbody tr { margin-bottom: 12px; padding: 16px; border-radius: var(--r-md); background: var(--surface-sunken); }
+    .cost-table tbody th, .cost-table tbody td { padding: 0; border-bottom: 0; }
+    .cost-table tbody th { margin-bottom: 8px; }
+    .cost-table tbody td { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding: 6px 0; white-space: normal; border-top: 1px solid var(--line); }
+    .cost-table tbody td::before { content: attr(data-label); font-size: 14px; font-weight: 700; color: var(--sub); white-space: nowrap; }
+    .cost-table tbody td { text-align: right; }
+    .cost-table tbody td::before { text-align: left; }
   }
 </style>

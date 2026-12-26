@@ -24,7 +24,7 @@ const prefs = rawPrefs.filter(
     isConfirmed(p.official_url)
 );
 
-const guidesSrc = await readFile('src/data/guides.ts', 'utf8');
+const guidesSrc = (await readFile('src/data/guides.ts', 'utf8')) + (await readFile('src/data/guides-phase2.ts', 'utf8'));
 const guideSlugs = [...guidesSrc.matchAll(/slug:\s*'([a-z0-9-]+)'/g)].map((m) => m[1]);
 
 const expected = new Set([
@@ -36,6 +36,8 @@ const expected = new Set([
   '/tools/sanpai-cost/',
   '/tools/gyoshu-checker/',
   '/guides/',
+  '/kensetsu/hikaku-jcip/',
+  '/kensetsu/hikaku-tesuryo/',
 ]);
 for (const slug of guideSlugs) expected.add(`/guides/${slug}/`);
 for (const p of prefs) expected.add(`/kensetsu/${p.pref_slug}/`);

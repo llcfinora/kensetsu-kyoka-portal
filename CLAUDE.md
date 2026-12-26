@@ -50,11 +50,17 @@ npx wrangler d1 execute kyoninka-madoguchi-db --remote --command="SELECT COALESC
 | パス | 役割 |
 | :--- | :--- |
 | `src/lib/site.ts` | ブランド名・本番ドメイン・GA4 ID の一元管理 |
-| `src/pages/kensetsu/[pref_slug].astro` | 都道府県別 建設業許可ページ（`/kensetsu/{pref_slug}/`） |
+| `src/pages/kensetsu/[pref_slug].astro` | 都道府県別 建設業許可ページ（`/kensetsu/{pref_slug}/`）。答えカード→総額試算→窓口・JCIP・郵送→申請区分別の総額早見表→手数料の納め方（収入証紙）→ローカル運用（12都府県は提出先・部数・標準処理期間・常勤性・独自ルールまで）→産廃窓口（値がある県のみ）→FAQ |
+| `src/pages/kensetsu/hikaku-jcip.astro` | 都道府県横断比較ハブ（`/kensetsu/hikaku-jcip/`）。JCIP・郵送・窓口予約・提出先を全公開県で集計し、地域・郵送可否で絞り込める |
+| `src/pages/kensetsu/hikaku-tesuryo.astro` | 手数料の納め方ハブ（`/kensetsu/hikaku-tesuryo/`）。47都道府県の収入証紙の廃止状況（廃止済／移行予定／継続）と納付方法を一覧化し、状況・地域で絞り込める。岩手・高知は県ページへリンクせず公式案内のみ |
 | `src/pages/index.astro` | トップページ（3タブ：建設業許可 30秒診断／産廃許可 複数県試算／都道府県窓口を探す） |
-| `src/data/prefectures.json` | 全47都道府県の一次DB（2026-12-08時点：45都道府県公開（残り岩手・高知2県はJCIP明記なしのためdraft）） |
+| `src/data/prefectures.json` | 全47都道府県の一次DB（45都道府県公開・岩手・高知2県はdraft）。2026-12-26 に収入証紙・納付方法を47件、詳細フィールドを12都府県へ追加 |
 | `src/data/sponsors.json` | 都道府県独占スポンサー行政書士枠（`active: true` で該当県ページに自動表示） |
-| `src/data/guides.ts` | 専門ガイド記事データ（4本） |
+| `src/data/guides.ts` | 専門ガイド記事データ（初期4本）と `GUIDE_GROUPS`（ガイド一覧の5章）。`group`・`related`・`table`（caption/note付き）・`sources`（`{label,url}`）・`prefNavi` に対応。`permitGuides` は `guides-phase2.ts` の10本と結合した全14本 |
+| `src/data/guides-phase2.ts` | 2026-12-26 追加の実務ガイド10本（決算変更届・実務経験・500万円判定・常勤性・更新・解体・法人成り・残高証明書・電気工事業・経管） |
+| `src/components/GuideTable.astro` | ガイド記事の比較表（セル・キャプションのインライン強調を展開） |
+| `scripts/data/enrich-phase1.mjs` | `prefectures.json` の構造化フィールド（提出先・郵送・予約・部数・産廃窓口）を一次確認記録から付与した移行スクリプト（出典をコメントに記載） |
+| `scripts/data/enrich-phase2.mjs` | 収入証紙・納付方法（47都道府県）と12都府県の詳細（提出先・部数・標準処理期間・常勤性・独自ルール・一次資料）を `dec26_stamps_and_12prefs.json` から統合するスクリプト |
 | `src/lib/inline-markup.ts` | 記事共通インライン強調（`==` 黄マーカー / `!!` 赤太字 / `**` 太字ラベル）と `stripInlineMarkup` |
 | `src/lib/permit-simulator.ts` | 建設業許可 要件・費用30秒診断ロジック |
 | `src/lib/sanpai-simulator.ts` | 産廃収集運搬業 複数県申請・費用計算ロジック |

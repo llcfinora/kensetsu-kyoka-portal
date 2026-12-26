@@ -17,7 +17,35 @@
     "official_url": "https://www.pref.hokkaido.lg.jp/kn/ksk/kenjohp/sinsa/shinseisyo.html",
     "guidebook_url": "https://www.pref.hokkaido.lg.jp/kn/ksk/kenjohp/sinsa/shinseisyo.html",
     "form_url": "https://www.pref.hokkaido.lg.jp/kn/ksk/kenjohp/sinsa/shinseisyo.html",
-    "local_note": "北海道知事許可の提出先は道庁本庁ではなく、主たる営業所の所在地を管轄する総合振興局・振興局（石狩・渡島・上川・十勝・釧路など全14振興局）です。遠方エリアではJCIPによる電子申請を使うと移動負担を大きく減らせます。"
+    "local_note": "北海道知事許可の提出先は道庁本庁ではなく、主たる営業所の所在地を管轄する総合振興局・振興局（石狩・渡島・上川・十勝・釧路など全14振興局）です。遠方エリアではJCIPによる電子申請を使うと移動負担を大きく減らせます。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所の所在地を管轄する総合振興局・振興局（全14振興局）",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "stamp_status": "active",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は北海道収入証紙。JCIPでは申請先の振興局を選び、道電子申請システムで納付を申し込む。上川総合振興局ではペイジー・カードのほか、証紙の郵送・持参も案内している。",
+    "payment_source_url": "https://www.pref.hokkaido.lg.jp/kn/ksk/kenjohp/sinsa/kensetu_kyoka.html",
+    "stamp_source_url": "https://www.pref.hokkaido.lg.jp/st/kir/143642.html",
+    "stamp_sources": [
+      {
+        "label": "北海道の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.hokkaido.lg.jp/kn/ksk/kenjohp/sinsa/kensetu_kyoka.html"
+      },
+      {
+        "label": "北海道「建設業許可・経営事項審査電子申請システム用 電子納付リンク一覧」",
+        "url": "https://www.pref.hokkaido.lg.jp/kn/ksk/133253.html"
+      },
+      {
+        "label": "北海道「建設業許可・経営事項審査電子申請システムについて」",
+        "url": "https://www.kamikawa.pref.hokkaido.lg.jp/kk/akk/ksd/doboku/140323.html"
+      },
+      {
+        "label": "北海道の収入証紙に関する案内",
+        "url": "https://www.pref.hokkaido.lg.jp/st/kir/143642.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "青森県",
@@ -37,7 +65,45 @@
     "official_url": "https://pub.pref.aomori.lg.jp/kouji/permission.html",
     "guidebook_url": "https://pub.pref.aomori.lg.jp/kouji/images/permission/files/top/kyoka-gaiyo.pdf",
     "form_url": "https://pub.pref.aomori.lg.jp/kouji/permission_download.html",
-    "local_note": "書面は正本1部と副本2部を用意します。郵送の受付日は書類の到着日です。副本などの返却に使う封筒を同封してください。"
+    "local_note": "書面は正本1部と副本2部を用意します。郵送の受付日は書類の到着日です。副本などの返却に使う封筒を同封してください。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を所管する県土整備事務所建設管理課（県内6地区）",
+    "mail_policy": "allowed",
+    "jcip_scope": "full",
+    "copies_rule": "正本1部・副本2部",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "環境エネルギー部資源循環推進課（地域の窓口は地域県民局環境管理部）",
+      "reservation": "required",
+      "apply_note": "許可申請は予約制です。県の案内で申請先を特定し、書類を持参する日時を調整します。",
+      "official_url": "https://www.pref.aomori.lg.jp/soshiki/kankyo/shigen/sanpai_shorigyou.html",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "scheduled",
+    "stamp_abolished_date": "2028年3月末販売終了予定、同年9月末利用終了予定",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は青森県収入証紙。JCIPによる新規・更新は条例第3条ただし書で証紙以外の納入も認めている。具体的な電子決済手段は許可担当課へ確認。",
+    "payment_source_url": "https://pub.pref.aomori.lg.jp/kouji/images/permission/files/top/kyoka-gaiyo.pdf",
+    "stamp_source_url": "https://www.pref.aomori.lg.jp/soshiki/suito/keiri/shoshihaishi.html",
+    "stamp_sources": [
+      {
+        "label": "青森県の建設業許可 手数料の納付方法",
+        "url": "https://pub.pref.aomori.lg.jp/kouji/images/permission/files/top/kyoka-gaiyo.pdf"
+      },
+      {
+        "label": "青森県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.aomori.lg.jp/soshiki/suito/keiri/shoshihaishi.html"
+      },
+      {
+        "label": "青森県の手数料条例",
+        "url": "https://reiki.pref.aomori.lg.jp/reiki_honbun/c001RG00000421.html"
+      },
+      {
+        "label": "青森県の電子申請・電子納付の案内",
+        "url": "https://pub.pref.aomori.lg.jp/kouji/examination_jcip.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "岩手県",
@@ -57,7 +123,27 @@
     "official_url": "https://www.pref.iwate.jp/kendozukuri/kensetsu/1095856/1010860.html",
     "guidebook_url": "https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/010/860/kyokanotebiki0808-1.pdf",
     "form_url": "https://www.pref.iwate.jp/kendozukuri/kensetsu/1095856/1010861.html",
-    "local_note": "相談のために来庁するときは、日時と相談内容を事前に電話で伝えます。法定書類は正本1部と副本2部、別綴じの確認資料は1部です。"
+    "local_note": "相談のために来庁するときは、日時と相談内容を事前に電話で伝えます。法定書類は正本1部と副本2部、別綴じの確認資料は1部です。",
+    "stamp_status": "active",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は岩手県収入証紙を申請書の所定欄に貼る。窓口の形式審査を受けた後に購入して貼ることもできる。新規・更新ともJCIPで申請できる。JCIPの納付手段は県の電子申請案内に明記なし（担当課へ確認）。",
+    "payment_source_url": "https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/010/860/kyokanotebiki0808-1.pdf",
+    "stamp_source_url": "https://www.pref.iwate.jp/kensei/tetsuzuki/shoushi/1012326.html",
+    "stamp_sources": [
+      {
+        "label": "岩手県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/010/860/kyokanotebiki0808-1.pdf"
+      },
+      {
+        "label": "岩手県の収入証紙に関する案内",
+        "url": "https://www.pref.iwate.jp/kensei/tetsuzuki/shoushi/1012326.html"
+      },
+      {
+        "label": "岩手県「電子申請が可能となる手続き」",
+        "url": "https://www.pref.iwate.jp/kendozukuri/kensetsu/1095856/1061347.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "宮城県",
@@ -77,7 +163,38 @@
     "official_url": "https://www.pref.miyagi.jp/soshiki/jigyokanri/",
     "guidebook_url": "https://www.pref.miyagi.jp/soshiki/jigyokanri/newkensetsugyoukyoka2602.html",
     "form_url": "https://www.pref.miyagi.jp/soshiki/jigyokanri/kyokashinseisho20201001.html",
-    "local_note": "宮城県知事許可の新規・更新申請は、主たる営業所の所在地を管轄する5つの土木事務所（仙台・大河原・北部・東部・気仙沼）が窓口です。仙台市・名取市・多賀城市などは仙台土木事務所（022-297-4113）が担当します。"
+    "local_note": "宮城県知事許可の新規・更新申請は、主たる営業所の所在地を管轄する5つの土木事務所（仙台・大河原・北部・東部・気仙沼）が窓口です。仙台市・名取市・多賀城市などは仙台土木事務所（022-297-4113）が担当します。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を管轄する5つの土木事務所（仙台・大河原・北部・東部・気仙沼）",
+    "mail_policy": "unstated",
+    "reservation": "partial",
+    "jcip_scope": "full",
+    "reservation_note": "土木事務所によっては予約が必要です。受付時間と予約の要否は管轄の土木事務所に確認します",
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2025年9月30日販売終了、2026年3月31日利用終了",
+    "stamp_use_status": "利用終了",
+    "payment_methods": "書面はセルフレジの提出用レシートを貼る。仙台土木事務所では窓口キャッシュレス決済も可能。JCIPはネットバンキングで納付し、セルフレジは使えない。",
+    "payment_source_url": "https://www.pref.miyagi.jp/documents/11957/202605banfull.pdf",
+    "stamp_source_url": "https://www.pref.miyagi.jp/soshiki/kaishi/index.html",
+    "stamp_sources": [
+      {
+        "label": "宮城県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.miyagi.jp/documents/11957/202605banfull.pdf"
+      },
+      {
+        "label": "宮城県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.miyagi.jp/soshiki/kaishi/index.html"
+      },
+      {
+        "label": "宮城県の電子申請・電子納付の案内",
+        "url": "https://www.pref.miyagi.jp/documents/11957/202603kyoka_denshi.pdf"
+      },
+      {
+        "label": "宮城県の収入証紙に関する案内",
+        "url": "https://www.mit.pref.miyagi.jp/%E5%8F%8E%E5%85%A5%E8%A8%BC%E7%B4%99%E5%8F%96%E3%82%8A%E6%89%B1%E3%81%84%E7%B5%82%E4%BA%86%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "秋田県",
@@ -97,7 +214,37 @@
     "official_url": "https://www.pref.akita.lg.jp/pages/archive/1416",
     "guidebook_url": "https://www.pref.akita.lg.jp/uploads/public/archive_0000001416_00/202602/R802%E5%BB%BA%E8%A8%AD%E6%A5%AD%E8%A8%B1%E5%8F%AF%E3%81%AE%E6%89%8B%E5%BC%95%E3%81%8D.pdf",
     "form_url": "https://www.pref.akita.lg.jp/pages/archive/2865",
-    "local_note": "書面は正本と副本を各1部提出します。自社控えが必要な場合は追加の部数を用意してください。"
+    "local_note": "書面は正本と副本を各1部提出します。自社控えが必要な場合は追加の部数を用意してください。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を管轄する地域振興局総務企画部総務経理課",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "copies_rule": "正本1部・副本1部（自社控えが必要なら追加で用意）",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "生活環境部循環型社会推進課・県の各保健所",
+      "reservation": "required",
+      "apply_note": "来所は事前予約制で、郵送を希望する場合も事前に担当者へ連絡します。県外事業者で県内に支店等がなく積替え保管を行わない場合は、いずれの県保健所にも申請できます。",
+      "official_url": "https://www.pref.akita.lg.jp/pages/archive/2681",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "scheduled",
+    "stamp_abolished_date": "2028年3月末販売終了、同年9月末利用終了の方針（正式決定は県議会の議決後）",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は秋田県収入証紙を証紙納付書に貼って添付するか、窓口でキャッシュレス決済。JCIPはペイジー（ネットバンキング）で納付する。",
+    "payment_source_url": "https://www.pref.akita.lg.jp/uploads/public/archive_0000001416_00/202602/R802%E5%BB%BA%E8%A8%AD%E6%A5%AD%E8%A8%B1%E5%8F%AF%E3%81%AE%E6%89%8B%E5%BC%95%E3%81%8D.pdf",
+    "stamp_source_url": "https://www.pref.akita.lg.jp/pages/archive/100163",
+    "stamp_sources": [
+      {
+        "label": "秋田県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.akita.lg.jp/uploads/public/archive_0000001416_00/202602/R802%E5%BB%BA%E8%A8%AD%E6%A5%AD%E8%A8%B1%E5%8F%AF%E3%81%AE%E6%89%8B%E5%BC%95%E3%81%8D.pdf"
+      },
+      {
+        "label": "秋田県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.akita.lg.jp/pages/archive/100163"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "山形県",
@@ -117,7 +264,35 @@
     "official_url": "https://www.pref.yamagata.jp/180030/kensei/nyuusatsujouhou/nyuusatsujouhou/2nd_chotatsu/nyuusatsujouhou/kn/kg.html",
     "guidebook_url": "https://www.pref.yamagata.jp/documents/3902/kyokatebiki.pdf",
     "form_url": "https://www.pref.yamagata.jp/180030/kensei/nyuusatsujouhou/nyuusatsujouhou/2nd_chotatsu/nyuusatsujouhou/kn/kg.html",
-    "local_note": "郵送時は副本返却用のレターパックプラスまたは切手を貼った返信用封筒を同封します。手数料の電子納付では申請先の総合支庁に対応するフォームを選びます。"
+    "local_note": "郵送時は副本返却用のレターパックプラスまたは切手を貼った返信用封筒を同封します。手数料の電子納付では申請先の総合支庁に対応するフォームを選びます。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を管轄する総合支庁の建設総務課",
+    "mail_policy": "allowed",
+    "jcip_scope": "full",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "環境エネルギー部循環型社会推進課・各総合支庁の環境課",
+      "reservation": "required",
+      "apply_note": "来所前に電話等で予約します。県外事業者でも県内に事務所や車両の駐車場等がある場合は、その所在地を管轄する総合支庁に相談します。",
+      "official_url": "https://www500.pref.yamagata.jp/050010/kurashi/kankyo/haikibutsu/shorigyousha/horigyotetsuduki2020.html",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "active",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面・電子とも山形県収入証紙か「やまがたe申請」での電子納付（カード・コード決済）。後者の申込みは書面なら持参・郵送の前、電子申請なら納付指示後。支払いは後納。",
+    "payment_source_url": "https://www.pref.yamagata.jp/documents/3902/kyokatebiki.pdf",
+    "stamp_source_url": "https://www.pref.yamagata.jp/480001/kensei/zaisei/2nd_kenshoshi/urisabakisho.html",
+    "stamp_sources": [
+      {
+        "label": "山形県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.yamagata.jp/documents/3902/kyokatebiki.pdf"
+      },
+      {
+        "label": "山形県の収入証紙に関する案内",
+        "url": "https://www.pref.yamagata.jp/480001/kensei/zaisei/2nd_kenshoshi/urisabakisho.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "福島県",
@@ -137,7 +312,33 @@
     "official_url": "https://www.pref.fukushima.lg.jp/sec/41025c/kyokashinsei.html",
     "guidebook_url": "https://www.pref.fukushima.lg.jp/sec/41025c/kensetsu-kyokayoushikidownload1.html",
     "form_url": "https://www.pref.fukushima.lg.jp/sec/41025c/kensetsu-kyokayoushikidownload1.html",
-    "local_note": "紙で新規・更新を申請する場合は、事前審査用に送った1部が正本になります。収入証紙を貼った台紙は事前審査後に送ります。"
+    "local_note": "紙で新規・更新を申請する場合は、事前審査用に送った1部が正本になります。収入証紙を貼った台紙は事前審査後に送ります。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を管轄する建設事務所",
+    "mail_policy": "allowed",
+    "jcip_scope": "full",
+    "copies_rule": "事前審査用に郵送した1部が正本になります",
+    "stamp_status": "scheduled",
+    "stamp_abolished_date": "2028年9月末販売終了予定、2029年3月末利用終了予定",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は正式申請時に福島県収入証紙を正本に貼る。JCIPはペイジー（ネットバンキング）で納付し、証紙は使えない。",
+    "payment_source_url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/744757.pdf",
+    "stamp_source_url": "https://www.pref.fukushima.lg.jp/sec/55015a/revenue-stamp.html",
+    "stamp_sources": [
+      {
+        "label": "福島県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/744757.pdf"
+      },
+      {
+        "label": "福島県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.fukushima.lg.jp/sec/55015a/revenue-stamp.html"
+      },
+      {
+        "label": "福島県「電子申請について」",
+        "url": "https://www.pref.fukushima.lg.jp/sec/41025c/denshishinsei.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "茨城県",
@@ -157,7 +358,80 @@
     "official_url": "https://kennsetugyou-ibaraki.jp/archive-permit/",
     "guidebook_url": "https://kennsetugyou-ibaraki.jp/archive-permit/",
     "form_url": "https://kennsetugyou-ibaraki.jp/download/",
-    "local_note": "茨城県の申請書の提出先は県庁の監理課ではなく、主たる営業所を管轄する5つの土木事務所（水戸・土浦・常陸大宮・潮来・筑西）の総務課で、受付時間は事務所ごとに異なります。郵送で提出できるのは更新申請と各種届出に限られ、新規・業種追加などの申請は郵送できません。JCIPで電子申請した場合の手数料は「いばらき電子申請・届出サービス」での電子納付となり、茨城県収入証紙は土木事務所では販売していません。"
+    "local_note": "茨城県の申請書の提出先は県庁の監理課ではなく、主たる営業所を管轄する5つの土木事務所（水戸・土浦・常陸大宮・潮来・筑西）の総務課で、受付時間は事務所ごとに異なります。郵送で提出できるのは更新申請と各種届出に限られ、新規・業種追加などの申請は郵送できません。JCIPで電子申請した場合の手数料は「いばらき電子申請・届出サービス」での電子納付となり、茨城県収入証紙は土木事務所では販売していません。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を管轄する土木事務所総務課（水戸・土浦・常陸大宮・潮来・筑西）",
+    "mail_policy": "partial",
+    "jcip_scope": "full",
+    "stamp_status": "active",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は茨城県収入証紙を貼付するか、管轄の土木事務所を選んで「いばらき電子申請・届出サービス」で電子納付。JCIP申請は同サービスでの電子納付に限り、新規89,990円・更新49,990円。電子納付はペイジー（ネットバンキング・ATM）、カード、コード決済、コンビニ決済に対応。",
+    "payment_source_url": "https://kennsetugyou-ibaraki.jp/wp-content/uploads/2022/10/%E8%A8%B1%E5%8F%AF%E3%81%AE%E6%89%8B%E5%BC%95%E3%81%8D-%E8%A8%B1%E5%8F%AF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6R8.08%E4%BB%A5%E9%99%8D.pdf",
+    "stamp_source_url": "https://www.pref.ibaraki.jp/kaikei/kaikanri/chizu.html",
+    "stamp_sources": [
+      {
+        "label": "茨城県の建設業許可 申請の手引き",
+        "url": "https://kennsetugyou-ibaraki.jp/archive-permit/"
+      },
+      {
+        "label": "茨城県の建設業許可 手数料の納付方法",
+        "url": "https://kennsetugyou-ibaraki.jp/wp-content/uploads/2022/10/%E8%A8%B1%E5%8F%AF%E3%81%AE%E6%89%8B%E5%BC%95%E3%81%8D-%E8%A8%B1%E5%8F%AF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6R8.08%E4%BB%A5%E9%99%8D.pdf"
+      },
+      {
+        "label": "茨城県の収入証紙に関する案内",
+        "url": "https://www.pref.ibaraki.jp/kaikei/kaikanri/chizu.html"
+      },
+      {
+        "label": "茨城県の電子申請・電子納付の案内",
+        "url": "https://kennsetugyou-ibaraki.jp/conversion_to_electronics/"
+      },
+      {
+        "label": "茨城県の電子申請・電子納付の案内（2）",
+        "url": "https://kennsetugyou-ibaraki.jp/kakusyutetuduki-densinoufu/"
+      },
+      {
+        "label": "茨城県の建設業許可に関する公式案内",
+        "url": "https://www.pref.ibaraki.jp/doboku/kanri/kensetsu/kennsetugyoutanntouho-mupe-jimenu.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26",
+    "submission_detail": "主たる営業所を管轄する土木事務所の総務課に提出。水戸市・笠間市は水戸土木事務所、つくば市・取手市は土浦土木事務所が担当する。",
+    "copies_rule": "書面は正本1部と写し2部の計3部。写し1部を許可通知書交付時に申請者控えとして返却。JCIPは確認資料をPDF・JPEG等で添付し、書面での提出は不可。データ連携により省略できる資料がある。",
+    "standard_processing_days": "各土木事務所の受理からおおむね30日。土日祝日、補正や追加資料の依頼から回答までの期間、手数料の納付確認までの期間を除く。",
+    "fulltime_confirm_docs": "常勤役員等・営業所技術者等が健康保険または厚生年金保険に加入する事業者に所属する場合は、標準報酬決定通知書の写し（原則、年金機構理事長印付き。標準報酬決定一覧表の写しも可）。新規雇用なら受付印付きの資格取得届の写し。75歳以上は別の選択肢がある。表1-13の「上記以外」の区分では、住民税特別徴収税額通知書（特別徴収義務者用）や雇用保険被保険者資格取得確認通知書の写しなどから選ぶ。個人事業主本人が該当する場合は常勤性の確認書類が不要。",
+    "local_unique_rules": [
+      "書面の新規・業種追加・認可申請は郵送対象外。認可申請はJCIPも対象外。",
+      "常勤役員等の経営経験を工事請負契約書や注文書で示す場合は、決算期を基準に1年につき1件以上の写しが目安。",
+      "閲覧用の法定書類、非閲覧の法定書類、確認資料は別に綴じ、法定書類は左側をひもで綴じる。",
+      "JCIPの許可通知書は電子署名付きPDFで交付し、紙の許可通知書は発行しない。"
+    ],
+    "deep_verified_date": "2026-12-26",
+    "deep_sources": [
+      {
+        "label": "茨城県の建設業許可 申請の手引き",
+        "url": "https://kennsetugyou-ibaraki.jp/archive-permit/"
+      },
+      {
+        "label": "茨城県の建設業許可 手数料の納付方法",
+        "url": "https://kennsetugyou-ibaraki.jp/wp-content/uploads/2022/10/%E8%A8%B1%E5%8F%AF%E3%81%AE%E6%89%8B%E5%BC%95%E3%81%8D-%E8%A8%B1%E5%8F%AF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6R8.08%E4%BB%A5%E9%99%8D.pdf"
+      },
+      {
+        "label": "茨城県の収入証紙に関する案内",
+        "url": "https://www.pref.ibaraki.jp/kaikei/kaikanri/chizu.html"
+      },
+      {
+        "label": "茨城県の電子申請・電子納付の案内",
+        "url": "https://kennsetugyou-ibaraki.jp/conversion_to_electronics/"
+      },
+      {
+        "label": "茨城県の電子申請・電子納付の案内（2）",
+        "url": "https://kennsetugyou-ibaraki.jp/kakusyutetuduki-densinoufu/"
+      },
+      {
+        "label": "茨城県の建設業許可に関する公式案内",
+        "url": "https://www.pref.ibaraki.jp/doboku/kanri/kensetsu/kennsetugyoutanntouho-mupe-jimenu.html"
+      }
+    ]
   },
   {
     "prefecture": "栃木県",
@@ -177,7 +451,45 @@
     "official_url": "https://www.pref.tochigi.lg.jp/h01/work/kensetsugyou/kyoka/1281922464534.html",
     "guidebook_url": "https://www.pref.tochigi.lg.jp/h01/work/kensetsugyou/kyoka/kensetsugyoutebikiyoushiki.html",
     "form_url": "https://www.pref.tochigi.lg.jp/h01/work/kensetsugyou/kyoka/kensetsugyoutebikiyoushiki.html",
-    "local_note": "栃木県の申請書の提出先は主たる営業所を管轄する各土木事務所の総務課で、県庁の監理課は申請先・届出先ではありません。栃木県収入証紙の販売は令和8年3月31日で終了しており（使用は令和9年3月31日まで）、手数料は栃木県電子申請システムでの電子納付か各土木事務所窓口のPOSレジ（キャッシュレス決済）で納めます。郵送する場合は特定記録郵便・簡易書留・レターパックなど追跡できる方法とし、提出部数は正本1部・副本1部です。"
+    "local_note": "栃木県の申請書の提出先は主たる営業所を管轄する各土木事務所の総務課で、県庁の監理課は申請先・届出先ではありません。栃木県収入証紙の販売は令和8年3月31日で終了しており（使用は令和9年3月31日まで）、手数料は栃木県電子申請システムでの電子納付か各土木事務所窓口のPOSレジ（キャッシュレス決済）で納めます。郵送する場合は特定記録郵便・簡易書留・レターパックなど追跡できる方法とし、提出部数は正本1部・副本1部です。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を管轄する各土木事務所総務課（県庁の監理課は提出先ではありません）",
+    "mail_policy": "allowed",
+    "jcip_scope": "full",
+    "copies_rule": "正本1部・副本1部",
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2026年3月31日廃止（販売終了）、購入済み証紙は2027年3月31日まで利用可",
+    "stamp_use_status": "購入済み分のみ利用可",
+    "payment_methods": "土木事務所などのPOSレジでキャッシュレス決済し、申請書用レシートを貼る。県電子申請システムでカード等を使って納付する場合は申込内容照会画面を印刷して添付。購入済みの栃木県収入証紙は2027年3月31日まで使える。",
+    "payment_source_url": "https://www.pref.tochigi.lg.jp/h01/20260401denshisyuno.html",
+    "stamp_source_url": "https://www.pref.tochigi.lg.jp/i02/shunyushoshi.html",
+    "stamp_sources": [
+      {
+        "label": "栃木県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.tochigi.lg.jp/h01/20260401denshisyuno.html"
+      },
+      {
+        "label": "栃木県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.tochigi.lg.jp/i02/shunyushoshi.html"
+      },
+      {
+        "label": "栃木県「建設業許可の申請手続について」",
+        "url": "https://www.pref.tochigi.lg.jp/h01/work/kensetsugyou/kyoka/1281922464534.html"
+      },
+      {
+        "label": "栃木県のキャッシュレス納付の案内",
+        "url": "https://www.pref.tochigi.lg.jp/h01/20241001posreji.html"
+      },
+      {
+        "label": "栃木県のキャッシュレス納付の案内（2）",
+        "url": "https://www.pref.tochigi.lg.jp/h01/documents/20240930165757.pdf"
+      },
+      {
+        "label": "栃木県の電子申請・電子納付の案内",
+        "url": "https://www.pref.tochigi.lg.jp/h01/documents/denshinofu_tejunsyo.pdf"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "群馬県",
@@ -197,7 +509,83 @@
     "official_url": "https://www.pref.gunma.jp/page/11905.html",
     "guidebook_url": "https://www.pref.gunma.jp/page/11905.html",
     "form_url": "https://www.pref.gunma.jp/page/11905.html",
-    "local_note": "群馬県の窓口受付は毎週月・水・木曜日の午前10:00〜11:30と午後13:00〜15:00に限られ、予約は不要です。郵送で提出する場合は簡易書留など配達状況を追跡できる方法とし、書類の受領日は建設企画課に到着した日になります。手数料は紙申請では群馬県収入証紙で納付し、JCIPで電子申請した場合は電子納付（Pay-easy）または群馬県証紙を選べます。"
+    "local_note": "群馬県の窓口受付は毎週月・水・木曜日の午前10:00〜11:30と午後13:00〜15:00に限られ、予約は不要です。郵送で提出する場合は簡易書留など配達状況を追跡できる方法とし、書類の受領日は建設企画課に到着した日になります。手数料は紙申請では群馬県収入証紙で納付し、JCIPで電子申請した場合は電子納付（Pay-easy）または群馬県証紙を選べます。",
+    "routing_type": "central",
+    "submission_routing": "県庁の建設企画課建設業対策室",
+    "mail_policy": "allowed",
+    "reservation": "not_required",
+    "jcip_scope": "full",
+    "reservation_note": "窓口の受付は月・水・木曜日の決まった時間帯に限られます",
+    "stamp_status": "scheduled",
+    "stamp_abolished_date": "2027年9月30日販売終了予定、2028年3月31日利用終了予定",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は群馬県収入証紙を貼付し、消印を押さない。払込書を希望する場合は事前に建設業対策室に相談。JCIPは納付連絡後にペイジー（対象金融機関のネットバンキング）または県証紙を選択。証紙の場合は専用台紙に貼り、簡易書留で郵送する。",
+    "payment_source_url": "https://www.pref.gunma.jp/uploaded/attachment/650400.pdf",
+    "stamp_source_url": "https://www.pref.gunma.jp/page/704842.html",
+    "stamp_sources": [
+      {
+        "label": "群馬県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.gunma.jp/uploaded/attachment/650400.pdf"
+      },
+      {
+        "label": "群馬県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.gunma.jp/page/704842.html"
+      },
+      {
+        "label": "群馬県の常勤性の確認資料",
+        "url": "https://www.pref.gunma.jp/page/11905.html"
+      },
+      {
+        "label": "群馬県「建設業許可申請」",
+        "url": "https://www.pref.gunma.jp/page/677394.html"
+      },
+      {
+        "label": "群馬県の電子申請の手引き",
+        "url": "https://www.pref.gunma.jp/uploaded/attachment/717018.pdf"
+      },
+      {
+        "label": "群馬県の建設業許可Q&A",
+        "url": "https://www.pref.gunma.jp/uploaded/attachment/650402.pdf"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26",
+    "submission_detail": "県庁の県土整備部建設企画課建設業対策室（前橋市大手町、県庁21階南フロア）に直接持参または郵送。申請区分を問わず郵送に対応する。",
+    "copies_rule": "書面は正本1通と許可要件の確認資料。収受印を希望する場合に副本（申請者控え）を添え、郵送返却を希望する場合は切手付き返信用封筒も同封。JCIPは様式をシステム上で作成し、原本指定の資料も原本をPDF化して添付する。",
+    "standard_processing_days": "申請書類がすべて整ってから約1カ月。しおりの「許可申請の主な流れ」と県のQ&Aにある審査期間の目安で、補正や審査状況によって延びる場合がある。",
+    "fulltime_confirm_docs": "法人の常勤役員等は社会保険の被保険者標準報酬決定通知書の写しなど。算定基礎届は不可。法人の営業所技術者等がこの通知書を使う場合は、住民税特別徴収税額通知書（特別徴収義務者用）の写しまたは個人番号なしの住民票も添える。役員ならこの追加資料を省略できる。個人事業主本人は直近の所得税確定申告書第一表の写し。",
+    "local_unique_rules": [
+      "来庁は予約不要で月・水・木曜の10時～11時30分と13時～15時に限る。",
+      "書面申請の郵送は書留。証紙の貼付額が5万円以下なら簡易書留も可。",
+      "許可申請書の閲覧対象部分は長辺左側をひもで綴じ、閲覧対象外の書類と確認資料は別々にクリップ等で留める。",
+      "JCIP申請でも許可通知書は紙で郵送し、電子交付は行わない。"
+    ],
+    "deep_verified_date": "2026-12-26",
+    "deep_sources": [
+      {
+        "label": "群馬県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.gunma.jp/uploaded/attachment/650400.pdf"
+      },
+      {
+        "label": "群馬県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.gunma.jp/page/704842.html"
+      },
+      {
+        "label": "群馬県の常勤性の確認資料",
+        "url": "https://www.pref.gunma.jp/page/11905.html"
+      },
+      {
+        "label": "群馬県「建設業許可申請」",
+        "url": "https://www.pref.gunma.jp/page/677394.html"
+      },
+      {
+        "label": "群馬県の電子申請の手引き",
+        "url": "https://www.pref.gunma.jp/uploaded/attachment/717018.pdf"
+      },
+      {
+        "label": "群馬県の建設業許可Q&A",
+        "url": "https://www.pref.gunma.jp/uploaded/attachment/650402.pdf"
+      }
+    ]
   },
   {
     "prefecture": "埼玉県",
@@ -217,7 +605,81 @@
     "official_url": "https://www.pref.saitama.lg.jp/a1002/youshiki2704.html",
     "guidebook_url": "https://www.pref.saitama.lg.jp/a1002/youshiki2704.html",
     "form_url": "https://www.pref.saitama.lg.jp/a1002/youshiki2704.html",
-    "local_note": "埼玉県の窓口受付時間は午前9:00〜11:00・午後13:00〜16:15と区切られています。新規申請や工事実績確認を伴う申請は審査に時間がかかるため、早めの時間帯での来庁またはJCIP電子申請の利用が推奨されています。"
+    "local_note": "埼玉県の窓口受付時間は午前9:00〜11:00・午後13:00〜16:15と区切られています。新規申請や工事実績確認を伴う申請は審査に時間がかかるため、早めの時間帯での来庁またはJCIP電子申請の利用が推奨されています。",
+    "routing_type": "central",
+    "submission_routing": "埼玉県庁第2庁舎3階の建設管理課分室",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2023年12月31日販売終了、2024年3月31日利用終了",
+    "stamp_use_status": "利用終了",
+    "payment_methods": "窓口は原則キャッシュレス決済（クレジット・デビットカード、電子マネー、コード決済。利用上限に注意）。利用できない場合は窓口交付の納付書で金融機関に納め、領収印付きの控えを提示するか写しをFAX等で送る。JCIPはネットバンキングでのペイジーに限る。",
+    "payment_source_url": "https://www.pref.saitama.lg.jp/a1002/kensetugyo/cashless.html",
+    "stamp_source_url": "https://www.pref.saitama.lg.jp/a1201/shoushi/shoushi-haishi.html",
+    "stamp_sources": [
+      {
+        "label": "埼玉県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.saitama.lg.jp/a1002/kensetugyo/cashless.html"
+      },
+      {
+        "label": "埼玉県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.saitama.lg.jp/a1201/shoushi/shoushi-haishi.html"
+      },
+      {
+        "label": "埼玉県の建設業許可 申請の手引き",
+        "url": "https://www.pref.saitama.lg.jp/documents/44992/r8_tebiki_ikkatu.pdf"
+      },
+      {
+        "label": "埼玉県の電子申請・電子納付の案内",
+        "url": "https://www.pref.saitama.lg.jp/a1002/kensetugyo/kensetugyoudenshi.html"
+      },
+      {
+        "label": "埼玉県の標準処理期間",
+        "url": "https://www.pref.saitama.lg.jp/a0104/kiyoninka.html"
+      },
+      {
+        "label": "埼玉県の標準処理期間（2）",
+        "url": "https://www.pref.saitama.lg.jp/documents/18193/ichiran_20250701.pdf"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26",
+    "submission_detail": "県庁第二庁舎3階の県土整備部建設管理課建設業担当に持参。書面の許可申請は郵送不可。電子申請はJCIPを利用する。",
+    "copies_rule": "書面は正本1通と副本1通。副本は正本のコピーでも可。JCIPは様式を画面で入力し、登記事項証明書や確認資料をPDF等でアップロードする。必要書類は紙申請と同じ。",
+    "standard_processing_days": "新規・更新とも18日。県の休日（土日祝日・12月29日～1月3日）、補正、納付依頼から納付まで、申請内容の変更や審査用データの追加に要する期間は原則算入しない。",
+    "fulltime_confirm_docs": "法人の常勤役員等・営業所技術者等は、直近の健康保険・厚生年金保険被保険者標準報酬決定通知書、事業所名があり有効期限内の資格確認書または資格情報のお知らせ、雇用保険被保険者資格取得確認通知書などの写しから1点。住民税特別徴収税額決定通知書（特別徴収義務者用）を使う場合は原則として生年月日が分かる資料を添える。個人事業主本人は直近の確定申告書第一表・第二表の写し（電子申告なら受付結果も添付）か所得証明書原本。",
+    "local_unique_rules": [
+      "県は、新規・業種追加または複数件を持参する場合、9時か13時の提出に協力を求めている。",
+      "通勤時間が90分以上を目安に、定期券の写しやETCの記録等を求める場合がある。",
+      "更新は満了2カ月前から受付。30日前を過ぎた場合は業種追加等とまとめず、区分ごとに書類を作成して提出する。",
+      "許可通知書は主たる営業所へ転送不要で郵送し、窓口では交付しない。"
+    ],
+    "deep_verified_date": "2026-12-26",
+    "deep_sources": [
+      {
+        "label": "埼玉県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.saitama.lg.jp/a1002/kensetugyo/cashless.html"
+      },
+      {
+        "label": "埼玉県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.saitama.lg.jp/a1201/shoushi/shoushi-haishi.html"
+      },
+      {
+        "label": "埼玉県の建設業許可 申請の手引き",
+        "url": "https://www.pref.saitama.lg.jp/documents/44992/r8_tebiki_ikkatu.pdf"
+      },
+      {
+        "label": "埼玉県の電子申請・電子納付の案内",
+        "url": "https://www.pref.saitama.lg.jp/a1002/kensetugyo/kensetugyoudenshi.html"
+      },
+      {
+        "label": "埼玉県の標準処理期間",
+        "url": "https://www.pref.saitama.lg.jp/a0104/kiyoninka.html"
+      },
+      {
+        "label": "埼玉県の標準処理期間（2）",
+        "url": "https://www.pref.saitama.lg.jp/documents/18193/ichiran_20250701.pdf"
+      }
+    ]
   },
   {
     "prefecture": "千葉県",
@@ -237,7 +699,88 @@
     "official_url": "https://www.pref.chiba.lg.jp/kenfudou/tetsuzuki/kensetsu.html",
     "guidebook_url": "https://www.pref.chiba.lg.jp/kenfudou/tetsuzuki/kensetsu.html",
     "form_url": "https://www.pref.chiba.lg.jp/kenfudou/tetsuzuki/kyoka-youshiki/index2.html",
-    "local_note": "千葉県は収入証紙から電子納付（ちば電子申請サービス／JCIP経由納付）への移行が進んでいます。JCIPで電子申請を行う場合はちば電子申請サービスでの別途納付は不要です。提出先は主たる営業所を管轄する各土木事務所となります。"
+    "local_note": "千葉県は収入証紙から電子納付（ちば電子申請サービス／JCIP経由納付）への移行が進んでいます。JCIPで電子申請を行う場合はちば電子申請サービスでの別途納付は不要です。提出先は主たる営業所を管轄する各土木事務所となります。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を管轄する各土木事務所",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "stamp_status": "scheduled",
+    "stamp_abolished_date": "2026年12月31日販売終了予定、2027年12月31日利用終了予定",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は2026年11月9日から「ちば電子申請サービス」で電子納付できる。ペイジー、クレジットカード、PayPay、d払い、au PAYに対応。納付後に申込内容照会画面を印刷して申請書類に添付する。利用期限までは千葉県収入証紙の貼付も可。JCIP申請はJCIP内で納付する。",
+    "payment_source_url": "https://www.pref.chiba.lg.jp/kenfudou/tetsuzuki/kyoka-youshiki/kensetsukyokanohu.html",
+    "stamp_source_url": "https://www.pref.chiba.lg.jp/suitou/noufu/kyashuresudounyu2.html",
+    "stamp_sources": [
+      {
+        "label": "千葉県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.chiba.lg.jp/kenfudou/tetsuzuki/kyoka-youshiki/kensetsukyokanohu.html"
+      },
+      {
+        "label": "千葉県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.chiba.lg.jp/suitou/noufu/kyashuresudounyu2.html"
+      },
+      {
+        "label": "千葉県の建設業許可 申請の手引き",
+        "url": "https://www.pref.chiba.lg.jp/kenfudou/tetsuzuki/kensetsu.html"
+      },
+      {
+        "label": "千葉県の建設業許可 申請の手引き（2）",
+        "url": "https://www.pref.chiba.lg.jp/kenfudou/tetsuzuki/documents/03kensetu.pdf"
+      },
+      {
+        "label": "千葉県の建設業許可 申請の手引き（3）",
+        "url": "https://www.pref.chiba.lg.jp/kenfudou/tetsuzuki/documents/05kensetu.pdf"
+      },
+      {
+        "label": "千葉県「土木事務所一覧表」",
+        "url": "https://www.pref.chiba.lg.jp/kenfudou/tetsuzuki/documents/2ikkatu.pdf"
+      },
+      {
+        "label": "千葉県の手数料条例",
+        "url": "https://www.pref.chiba.lg.jp/seihou/iken/r8/documents/gaiyo-shite-r811.pdf"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26",
+    "submission_detail": "主たる営業所の実際の所在地を管轄する土木事務所（出張所）の総務課に提出。千葉市・習志野市・八千代市は千葉土木事務所が担当する。",
+    "copies_rule": "書面は正本1部、副本1部、申請者控え1部の計3部。副本と控えは正本の写し。JCIPは電子申請で、この部数指定は紙申請に限る。",
+    "standard_processing_days": "補正がなければ申請書の提出から45日。補正には別途日数がかかる。",
+    "fulltime_confirm_docs": "常勤役員等と営業所技術者等は、被保険者記録照会回答票、健康保険・厚生年金保険被保険者標準報酬決定通知書、直前の住民税特別徴収額の通知書（特別徴収義務者用）、事業所名のある資格確認書などから該当する1点。雇用保険被保険者資格取得等確認通知書は雇用から1年以内に限る。2026年4月1日受付分から従来の健康保険被保険者証は使用不可。",
+    "local_unique_rules": [
+      "役員報酬額・給与が年200万円未満の場合は、所得証明書または市民税決定額証明書に本人の現況申立書を添える。",
+      "新規・許可換え新規の営業所写真は建物全景と案内板、内部、名称の分かる入口かビル案内板を撮影。営業所の新設・移転届では許可票の設置状況も写す。",
+      "更新は満了90日前から30日前まで。やむを得ず30日前を過ぎた場合は、理由と再発防止策などを記した知事宛ての始末書を正本・副本・控えに添付する。"
+    ],
+    "deep_verified_date": "2026-12-26",
+    "deep_sources": [
+      {
+        "label": "千葉県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.chiba.lg.jp/kenfudou/tetsuzuki/kyoka-youshiki/kensetsukyokanohu.html"
+      },
+      {
+        "label": "千葉県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.chiba.lg.jp/suitou/noufu/kyashuresudounyu2.html"
+      },
+      {
+        "label": "千葉県の建設業許可 申請の手引き",
+        "url": "https://www.pref.chiba.lg.jp/kenfudou/tetsuzuki/kensetsu.html"
+      },
+      {
+        "label": "千葉県の建設業許可 申請の手引き（2）",
+        "url": "https://www.pref.chiba.lg.jp/kenfudou/tetsuzuki/documents/03kensetu.pdf"
+      },
+      {
+        "label": "千葉県の建設業許可 申請の手引き（3）",
+        "url": "https://www.pref.chiba.lg.jp/kenfudou/tetsuzuki/documents/05kensetu.pdf"
+      },
+      {
+        "label": "千葉県「土木事務所一覧表」",
+        "url": "https://www.pref.chiba.lg.jp/kenfudou/tetsuzuki/documents/2ikkatu.pdf"
+      },
+      {
+        "label": "千葉県の手数料条例",
+        "url": "https://www.pref.chiba.lg.jp/seihou/iken/r8/documents/gaiyo-shite-r811.pdf"
+      }
+    ]
   },
   {
     "prefecture": "東京都",
@@ -257,7 +800,83 @@
     "official_url": "https://www.toshiseibi.metro.tokyo.lg.jp/kenchiku/kensetsu/",
     "guidebook_url": "https://www.toshiseibi.metro.tokyo.lg.jp/kenchiku_kaihatsu/kenchiku_shidou/gyosya_shido/kensetsu/kensetsu_kyoka_tebiki3",
     "form_url": "https://www.toshiseibi.metro.tokyo.lg.jp/kenchiku_kaihatsu/kenchiku_shidou/gyosya_shido/kensetsu/kensetsu_kyoka_tebiki3",
-    "local_note": "東京都の建設業許可申請は電子申請（JCIP）に対応しています。都庁窓口は申請区分により受付時間や予約要否が変更されることがあるため、来庁前に最新の申請の手引きを必ずご確認ください。"
+    "local_note": "東京都の建設業許可申請は電子申請（JCIP）に対応しています。都庁窓口は申請区分により受付時間や予約要否が変更されることがあるため、来庁前に最新の申請の手引きを必ずご確認ください。",
+    "routing_type": "central",
+    "submission_routing": "都庁の都市整備局市街地建築部建設業課",
+    "mail_policy": "partial",
+    "reservation": "partial",
+    "jcip_scope": "full",
+    "reservation_note": "申請区分によって予約制や郵送の条件があります",
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2010年3月末廃止、経過措置による旧証紙の利用は2011年3月31日まで",
+    "stamp_use_status": "利用終了",
+    "payment_methods": "窓口は現金またはキャッシュレス決済。郵送対象の更新・業種追加は都の案内後に現金書留、または条件を満たす場合にペイジー対応の納入通知書（金融機関窓口・ATM等、コンビニ不可）。JCIPは納付指示後にペイジー対応のネットバンキングで支払う。",
+    "payment_source_url": "https://www.toshiseibi.metro.tokyo.lg.jp/documents/d/toshiseibi/2026-09-04-143143-026",
+    "stamp_source_url": "https://www.kaikeikanri.metro.tokyo.lg.jp/about/shoushihaishi",
+    "stamp_sources": [
+      {
+        "label": "東京都の建設業許可 手数料の納付方法",
+        "url": "https://www.toshiseibi.metro.tokyo.lg.jp/documents/d/toshiseibi/2026-09-04-143143-026"
+      },
+      {
+        "label": "東京都の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.kaikeikanri.metro.tokyo.lg.jp/about/shoushihaishi"
+      },
+      {
+        "label": "東京都の郵送申請の案内",
+        "url": "https://www.toshiseibi.metro.tokyo.lg.jp/kenchiku_kaihatsu/kenchiku_shidou/gyosya_shido/kensetsu/r2_yuusoutaiou"
+      },
+      {
+        "label": "東京都の電子申請・電子納付の案内",
+        "url": "https://www.toshiseibi.metro.tokyo.lg.jp/kenchiku_kaihatsu/kenchiku_shidou/gyosya_shido/kensetsu/denshi_kyoka_oshirase"
+      },
+      {
+        "label": "東京都の電子申請・電子納付の案内（2）",
+        "url": "https://www.toshiseibi.metro.tokyo.lg.jp/documents/d/toshiseibi/pdf_kenchiku_kensetsu_pdf_denshi_qa"
+      },
+      {
+        "label": "東京都の常勤性の確認資料",
+        "url": "https://www.toshiseibi.metro.tokyo.lg.jp/documents/d/toshiseibi/r8_7_kensetugyoukyokajoukin"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26",
+    "submission_detail": "都庁第二本庁舎3階南側の都市整備局市街地建築部建設業課へ提出。新規・業種追加は1番、更新・決算報告は2番窓口。郵送は条件を満たす更新・業種追加や決算報告等に限り、新規は対象外。",
+    "copies_rule": "書面は正本・副本・電算入力用紙を各1部。JCIPでは原本提出が必要な書類を原本からデータ化して添付。役員等氏名一覧表はシステムで作成されるため別途作成不要。",
+    "standard_processing_days": "許可申請書の受付後25日（土日祝日等の閉庁日を除く）。書面は窓口・郵送とも審査と手数料納入を経て受付となる。",
+    "fulltime_confirm_docs": "法人の常勤役員等・営業所技術者等は、健康保険・厚生年金保険の標準報酬決定通知書、勤務先名入りの有効な健康保険資格確認書、住民税特別徴収税額通知書（徴収義務者用）の写しなどから1点。生年月日がなければ運転免許証の両面写しなども添える。個人事業主は直近の所得税確定申告書の写しと住所・生年月日の確認資料。2025年1月以降に書面で申告した場合は指定の納税証明書原本も必要。",
+    "local_unique_rules": [
+      "手数料が必要な窓口申請は再来時も16時までに番号札を発券する。",
+      "営業所写真は建物全景・入口・テナント表示（表示がなければ商号の読める郵便受け等）、商号を掲げた事務所入口、執務・応接スペースを含む内部を撮る。内部はブラインド等を開けて複数方向から撮影する。",
+      "最も古い許可の満了30日前を過ぎると、その許可に関わる申請をJCIPで受け付けない。窓口に相談する。",
+      "請求書等で5年を超える経営経験・実務経験を示す場合は窓口で受け付ける。"
+    ],
+    "deep_verified_date": "2026-12-26",
+    "deep_sources": [
+      {
+        "label": "東京都の建設業許可 手数料の納付方法",
+        "url": "https://www.toshiseibi.metro.tokyo.lg.jp/documents/d/toshiseibi/2026-09-04-143143-026"
+      },
+      {
+        "label": "東京都の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.kaikeikanri.metro.tokyo.lg.jp/about/shoushihaishi"
+      },
+      {
+        "label": "東京都の郵送申請の案内",
+        "url": "https://www.toshiseibi.metro.tokyo.lg.jp/kenchiku_kaihatsu/kenchiku_shidou/gyosya_shido/kensetsu/r2_yuusoutaiou"
+      },
+      {
+        "label": "東京都の電子申請・電子納付の案内",
+        "url": "https://www.toshiseibi.metro.tokyo.lg.jp/kenchiku_kaihatsu/kenchiku_shidou/gyosya_shido/kensetsu/denshi_kyoka_oshirase"
+      },
+      {
+        "label": "東京都の電子申請・電子納付の案内（2）",
+        "url": "https://www.toshiseibi.metro.tokyo.lg.jp/documents/d/toshiseibi/pdf_kenchiku_kensetsu_pdf_denshi_qa"
+      },
+      {
+        "label": "東京都の常勤性の確認資料",
+        "url": "https://www.toshiseibi.metro.tokyo.lg.jp/documents/d/toshiseibi/r8_7_kensetugyoukyokajoukin"
+      }
+    ]
   },
   {
     "prefecture": "神奈川県",
@@ -277,7 +896,88 @@
     "official_url": "https://www.pref.kanagawa.jp/docs/u2h/cnt/f531856/p18113.html",
     "guidebook_url": "https://www.pref.kanagawa.jp/docs/u2h/cnt/f531856/p18113.html",
     "form_url": "https://www.pref.kanagawa.jp/docs/u2h/cnt/f531856/youshiki.html",
-    "local_note": "神奈川県は県庁本庁ではなく横浜駅西口の「かながわ県民センター4階」に建設業課の窓口があります。手数料の納付方法（キャッシュレス決済・電子納付など）は最新の公式案内をご確認ください。"
+    "local_note": "神奈川県は県庁本庁ではなく横浜駅西口の「かながわ県民センター4階」に建設業課の窓口があります。手数料の納付方法（キャッシュレス決済・電子納付など）は最新の公式案内をご確認ください。",
+    "routing_type": "central",
+    "submission_routing": "横浜駅西口のかながわ県民センター4階（建設業課）",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2025年9月30日販売終了、2026年3月31日利用終了",
+    "stamp_use_status": "利用終了",
+    "payment_methods": "窓口では原則キャッシュレス決済。端末の建設業課用控えを証紙貼付欄に貼る。現金の場合は窓口交付の納付書で金融機関・コンビニ等で払い、納付済証を窓口に提出。JCIPでは納付指示後にネットバンキングでペイジー決済（一部ネット銀行は直接接続、ATM不可）。",
+    "payment_source_url": "https://www.pref.kanagawa.jp/docs/u2h/shinsa/cashlesskessai.html",
+    "stamp_source_url": "https://www.pref.kanagawa.jp/docs/f8r/shoushi/top.html",
+    "stamp_sources": [
+      {
+        "label": "神奈川県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.kanagawa.jp/docs/u2h/shinsa/cashlesskessai.html"
+      },
+      {
+        "label": "神奈川県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.kanagawa.jp/docs/f8r/shoushi/top.html"
+      },
+      {
+        "label": "神奈川県の建設業許可 申請の手引き",
+        "url": "https://www.pref.kanagawa.jp/documents/22065/3_ch2_sect1_shinseinagare.pdf"
+      },
+      {
+        "label": "神奈川県の建設業許可に関する公式案内",
+        "url": "https://www.pref.kanagawa.jp/documents/22065/3_ch2_sect2_sakusei_tenpu_n.pdf"
+      },
+      {
+        "label": "神奈川県の常勤性の確認資料",
+        "url": "https://www.pref.kanagawa.jp/documents/22065/3_ch2_sect4_kakuninshiryo.pdf"
+      },
+      {
+        "label": "神奈川県「電子申請の必要書類について」",
+        "url": "https://www.pref.kanagawa.jp/docs/u2h/cnt/f531856/p18093.html"
+      },
+      {
+        "label": "神奈川県の電子申請・電子納付の案内",
+        "url": "https://www.pref.kanagawa.jp/docs/u2h/cnt/f531856/densi.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26",
+    "submission_detail": "県建設業課建設業審査グループで一括受付。窓口は横浜市中区日本大通33の神奈川県住宅供給公社ビル5階。許可申請は窓口対面かJCIPで、郵送受付は廃止。",
+    "copies_rule": "書面は申請書・閲覧対象外法定書類・確認資料をそれぞれ正本1部と副本1部（申請者控え）。電算入力用紙と役員等の氏名記入用紙は各1部。JCIPではこの2種類と審査手数料貼付書が不要。",
+    "standard_processing_days": "受付後、新規・許可換え新規・般特新規・業種追加はおおむね50日、更新はおおむね35日。補正がある場合を除く。",
+    "fulltime_confirm_docs": "常勤役員等と営業所技術者等は、事業所名入りの有効な健康保険資格確認書（被扶養者を除く）、直近の健康保険・厚生年金被保険者標準報酬決定通知書（二以上事業所は不可）、直近の住民税特別徴収税額通知書（特別徴収義務者用）の写しなどから該当する1点。通知前の住民税は特別徴収切替申請書の受付済み控えの写しも可。",
+    "local_unique_rules": [
+      "機械器具設置工事・土木一式工事・建築一式工事の実務経験を証明する申請は、来庁前に建設業審査グループへ電話で相談する。",
+      "新規や実務経験の証明を含む申請には県が対面受付を推奨。受付は平日9時から15時まで（祝日・年末年始を除く）。",
+      "更新の窓口申請では副本を受付時に返却し、許可通知書は普通郵便で送付する。"
+    ],
+    "deep_verified_date": "2026-12-26",
+    "deep_sources": [
+      {
+        "label": "神奈川県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.kanagawa.jp/docs/u2h/shinsa/cashlesskessai.html"
+      },
+      {
+        "label": "神奈川県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.kanagawa.jp/docs/f8r/shoushi/top.html"
+      },
+      {
+        "label": "神奈川県の建設業許可 申請の手引き",
+        "url": "https://www.pref.kanagawa.jp/documents/22065/3_ch2_sect1_shinseinagare.pdf"
+      },
+      {
+        "label": "神奈川県の建設業許可に関する公式案内",
+        "url": "https://www.pref.kanagawa.jp/documents/22065/3_ch2_sect2_sakusei_tenpu_n.pdf"
+      },
+      {
+        "label": "神奈川県の常勤性の確認資料",
+        "url": "https://www.pref.kanagawa.jp/documents/22065/3_ch2_sect4_kakuninshiryo.pdf"
+      },
+      {
+        "label": "神奈川県「電子申請の必要書類について」",
+        "url": "https://www.pref.kanagawa.jp/docs/u2h/cnt/f531856/p18093.html"
+      },
+      {
+        "label": "神奈川県の電子申請・電子納付の案内",
+        "url": "https://www.pref.kanagawa.jp/docs/u2h/cnt/f531856/densi.html"
+      }
+    ]
   },
   {
     "prefecture": "新潟県",
@@ -297,7 +997,33 @@
     "official_url": "https://www.pref.niigata.lg.jp/sec/dobokukanri/1208278873103.html",
     "guidebook_url": "https://www.pref.niigata.lg.jp/sec/dobokukanri/1208278873103.html",
     "form_url": "https://www.pref.niigata.lg.jp/sec/dobokukanri/kensetugyouyousikiitiran.html",
-    "local_note": "新潟県は令和5年4月1日から建設業許可の審査・相談窓口を県庁に集約しており、各地域振興局では受付・審査を行っていません。新潟県収入証紙は令和7年3月末日で廃止され、手数料は電子納付・県庁窓口でのキャッシュレス決済・記入式納付書のいずれかで納めます（現金不可、JCIPで申請した場合は電子納付のみ）。書面申請の提出部数は正本・副本各1部の計2部で、郵送する場合はレターパックライトや簡易書留など追跡可能な方法が指定されています。"
+    "local_note": "新潟県は令和5年4月1日から建設業許可の審査・相談窓口を県庁に集約しており、各地域振興局では受付・審査を行っていません。新潟県収入証紙は令和7年3月末日で廃止され、手数料は電子納付・県庁窓口でのキャッシュレス決済・記入式納付書のいずれかで納めます（現金不可、JCIPで申請した場合は電子納付のみ）。書面申請の提出部数は正本・副本各1部の計2部で、郵送する場合はレターパックライトや簡易書留など追跡可能な方法が指定されています。",
+    "routing_type": "central",
+    "submission_routing": "県庁の土木部監理課建設業室（地域振興局では受け付けていません）",
+    "mail_policy": "allowed",
+    "jcip_scope": "full",
+    "copies_rule": "正本1部・副本1部（計2部）",
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2024年8月31日販売終了、2025年3月31日利用終了",
+    "stamp_use_status": "利用終了",
+    "payment_methods": "書面・JCIPとも県電子申請システムでカードまたはペイジー（ネットバンキング・ATM）を使える。JCIPは電子納付のみ。書面は県庁窓口のキャッシュレス決済も可。電子納付が難しければ記入式納付書で金融機関に現金納付し、領収書原本を添える。",
+    "payment_source_url": "https://www.pref.niigata.lg.jp/uploaded/attachment/495629.pdf",
+    "stamp_source_url": "https://www.pref.niigata.lg.jp/sec/suitoukanri/shosi-haisi.html",
+    "stamp_sources": [
+      {
+        "label": "新潟県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.niigata.lg.jp/uploaded/attachment/495629.pdf"
+      },
+      {
+        "label": "新潟県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.niigata.lg.jp/sec/suitoukanri/shosi-haisi.html"
+      },
+      {
+        "label": "新潟県の収入証紙に関する案内",
+        "url": "https://www.pref.niigata.lg.jp/site/jutaku/kenchikutesuuryounouhu.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "富山県",
@@ -317,7 +1043,39 @@
     "official_url": "https://www.pref.toyama.jp/1510/sangyou/shoukoukensetsu/kensetsugyou/kj00001813/kj00001813-001-01.html",
     "guidebook_url": "https://www.pref.toyama.jp/documents/5847/kaisetsu.pdf",
     "form_url": "https://www.pref.toyama.jp/1510/sangyou/shoukoukensetsu/kensetsugyou/kj00001813/kj00001813-001-01.html",
-    "local_note": "購入済みの県収入証紙の使用は2026年3月末で終了しました。書面申請では収納窓口で受け取ったレシートを所定の用紙に貼り、副本用にコピーします。"
+    "local_note": "購入済みの県収入証紙の使用は2026年3月末で終了しました。書面申請では収納窓口で受け取ったレシートを所定の用紙に貼り、副本用にコピーします。",
+    "routing_type": "branch",
+    "submission_routing": "新川・富山・高岡・砺波の各土木センター企画管理課業務班",
+    "mail_policy": "partial",
+    "jcip_scope": "full",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "環境政策課廃棄物対策係",
+      "apply_note": "郵送の場合は、納付前に申請書を環境政策課へ送ります。電子納付は、県の担当者から連絡を受けた後に県電子申請サービスで手続きします。",
+      "official_url": "https://www.pref.toyama.jp/1705/kurashi/kankyoushizen/haikibutsu/kj00000848/kj00000848-002-01.html",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2025年9月30日廃止（販売終了）、2026年3月31日利用終了",
+    "stamp_use_status": "利用終了",
+    "payment_methods": "書面は納付証明書貼付用紙を収納窓口へ持参し、現金・カード・コード決済・電子マネーで納付。貼付用レシートを貼り、副本用にコピーして所管の土木センターへ提出する。電子申請はペイジー（ネットバンキング）。",
+    "payment_source_url": "https://www.pref.toyama.jp/documents/5847/kaisetsu.pdf",
+    "stamp_source_url": "https://www.pref.toyama.jp/1800/kurashi/seikatsu/shoshi/20241212.html",
+    "stamp_sources": [
+      {
+        "label": "富山県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.toyama.jp/documents/5847/kaisetsu.pdf"
+      },
+      {
+        "label": "富山県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.toyama.jp/1800/kurashi/seikatsu/shoshi/20241212.html"
+      },
+      {
+        "label": "富山県「建設業の許可について」",
+        "url": "https://www.pref.toyama.jp/1510/sangyou/shoukoukensetsu/kensetsugyou/kj00001813/kj00001813-001-01.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "石川県",
@@ -337,7 +1095,43 @@
     "official_url": "https://www.pref.ishikawa.lg.jp/kanri/kyokashinsei/kyokashinsei.html",
     "guidebook_url": "https://www.pref.ishikawa.lg.jp/kanri/kyokashinsei/documents/shiori8-4.pdf",
     "form_url": "https://www.pref.ishikawa.lg.jp/kanri/kyokashinsei/shinseiyousiki/shinseiyousiki.html",
-    "local_note": "審査手数料の県証紙を含む書類は、書留・簡易書留またはレターパックプラスで送ります。補正の連絡に備え、手元にも控えを残してください。"
+    "local_note": "審査手数料の県証紙を含む書類は、書留・簡易書留またはレターパックプラスで送ります。補正の連絡に備え、手元にも控えを残してください。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所の所在地を所管する土木総合事務所",
+    "mail_policy": "allowed",
+    "jcip_scope": "full",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "資源循環推進課",
+      "reservation": "required",
+      "apply_note": "予約後、窓口・電子・郵送のいずれかで申請できます。電子申請は書類確認日の前日までに送信し、郵送は前日までに届くように発送します。",
+      "official_url": "https://www.pref.ishikawa.lg.jp/haitai/tetsuzuki/sanpai_kyoka/shushuunpangyokyoka.html",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "active",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は必要額の石川県証紙を持参する。貼付用紙は各土木総合事務所・県庁監理課の窓口で受け取るか、県サイトから入手する。JCIPの納付方法は2026年4月版しおりに明記なし（担当課へ確認）。",
+    "payment_source_url": "https://www.pref.ishikawa.lg.jp/kanri/kyokashinsei/documents/shiori8-4.pdf",
+    "stamp_source_url": "https://www.pref.ishikawa.lg.jp/suitou/syoushi.html",
+    "stamp_sources": [
+      {
+        "label": "石川県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.ishikawa.lg.jp/kanri/kyokashinsei/documents/shiori8-4.pdf"
+      },
+      {
+        "label": "石川県の収入証紙に関する案内",
+        "url": "https://www.pref.ishikawa.lg.jp/suitou/syoushi.html"
+      },
+      {
+        "label": "石川県の建設業許可に関する公式案内",
+        "url": "https://www.pref.ishikawa.lg.jp/chiji/gikai/r8_5_28/giannsetumeiyoushi.html"
+      },
+      {
+        "label": "石川県の建設業許可 申請の手引き",
+        "url": "https://www.pref.ishikawa.lg.jp/kanri/kyoka/documents/shiorir5-9.pdf"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "福井県",
@@ -357,7 +1151,40 @@
     "official_url": "https://www.pref.fukui.lg.jp/doc/kanri/kyoka.html",
     "guidebook_url": "https://www.pref.fukui.lg.jp/doc/kanri/kyoka_d/fil/028.pdf",
     "form_url": "https://www.pref.fukui.lg.jp/doc/kanri/kyokayousiki.html",
-    "local_note": "若狭町は旧町域で窓口が分かれます。旧三方町は敦賀土木事務所、旧上中町は小浜土木事務所です。"
+    "local_note": "若狭町は旧町域で窓口が分かれます。旧三方町は敦賀土木事務所、旧上中町は小浜土木事務所です。",
+    "routing_type": "branch",
+    "submission_routing": "福井・三国・奥越・丹南・敦賀・小浜の各土木事務所総務課",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "循環社会推進課・管轄の健康福祉センター",
+      "reservation": "contact",
+      "apply_note": "申請前に健康福祉センターへ連絡します。県内に事務所がない場合は主な営業区域、積替え保管を伴う場合は施設の所在地から窓口を選びます。",
+      "official_url": "https://www.pref.fukui.lg.jp/doc/junkan/kyokasyurui.html",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2025年3月販売終了、同年4月1日以降利用不可",
+    "stamp_use_status": "利用終了",
+    "payment_methods": "キャッシュレス決済端末、手数料納付システムを使ったコンビニ納付、同システムでのカード決済から選ぶ。電子申請はJCIPの案内に従う。",
+    "payment_source_url": "https://www.pref.fukui.lg.jp/doc/kanri/kyoka_d/fil/028.pdf",
+    "stamp_source_url": "https://www.pref.fukui.lg.jp/doc/shinsa/syoushihaishi.html",
+    "stamp_sources": [
+      {
+        "label": "福井県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.fukui.lg.jp/doc/kanri/kyoka_d/fil/028.pdf"
+      },
+      {
+        "label": "福井県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.fukui.lg.jp/doc/shinsa/syoushihaishi.html"
+      },
+      {
+        "label": "福井県の収入証紙に関する案内",
+        "url": "https://www.pref.fukui.lg.jp/kenkei/doc/kenkei/kenshoushi-haishi_d/fil/kenshoushi_haishi.pdf"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "山梨県",
@@ -377,7 +1204,40 @@
     "official_url": "https://www.pref.yamanashi.jp/kentai/kennsetsugyo_kyoka.html",
     "guidebook_url": "https://www.pref.yamanashi.jp/kentai/shinsei_yoshiki.html",
     "form_url": "https://www.pref.yamanashi.jp/kentai/shinsei_yoshiki.html",
-    "local_note": "2026年4月から県収入証紙を廃止。窓口で納付する際は、申請区分に合うPOS納付用連絡票を持参します。許可証明書の受付時間と許可申請の受付時間は異なります。"
+    "local_note": "2026年4月から県収入証紙を廃止。窓口で納付する際は、申請区分に合うPOS納付用連絡票を持参します。許可証明書の受付時間と許可申請の受付時間は異なります。",
+    "routing_type": "central",
+    "submission_routing": "県庁北別館3階の建設業対策室",
+    "mail_policy": "allowed",
+    "jcip_scope": "full",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "森林環境部環境整備課（県内に事務所・事業所〔駐車場を含む〕がある場合は管轄の林務環境事務所）",
+      "reservation": "contact",
+      "apply_note": "県内に事業拠点がない申請者は、県のフォームで事前申込みを行います。県外から郵送する場合は、環境整備課から届く許可申請確認書を同封します。",
+      "official_url": "https://www.pref.yamanashi.jp/download/kankyo-sb/index.html",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2025年12月31日販売終了、2026年3月31日完全廃止",
+    "stamp_use_status": "利用終了",
+    "payment_methods": "書面は納付連絡票をPOSレジに持参し、会計後に受け取る納付済証を申請書に添える。現金の取扱いはレジにより異なる。JCIPはペイジー（ネットバンキング）を利用できる。",
+    "payment_source_url": "https://www.pref.yamanashi.jp/kentai/tesuuryounouhuyourennrakuhyou2.html",
+    "stamp_source_url": "https://www.pref.yamanashi.jp/sui-kai/syousihaishi.html",
+    "stamp_sources": [
+      {
+        "label": "山梨県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.yamanashi.jp/kentai/tesuuryounouhuyourennrakuhyou2.html"
+      },
+      {
+        "label": "山梨県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.yamanashi.jp/sui-kai/syousihaishi.html"
+      },
+      {
+        "label": "山梨県の電子申請・電子納付の案内",
+        "url": "https://www.pref.yamanashi.jp/kentai/dennsisinnsei.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "長野県",
@@ -397,7 +1257,80 @@
     "official_url": "https://www.pref.nagano.lg.jp/kensetsu/infra/kensetsu/kyoka/kyoka/index.html",
     "guidebook_url": "https://www.pref.nagano.lg.jp/kensetsu/infra/kensetsu/kyoka/kyoka/shinse.html",
     "form_url": "https://www.pref.nagano.lg.jp/kensetsu/infra/kensetsu/kyoka/kyoka/yoken/r6shinsei.html",
-    "local_note": "長野県は令和6年4月から申請・届出書類の受付と審査をすべて県庁建設政策課建設業担当で行っており、建設事務所では書類の受取も行っていません。書面で申請する場合は封筒の表面に「建設業許可申請書在中」と朱書きし、必ず書留（レターパック可）で郵送します。手数料は長野県収入証紙のほか、書面申請では「ながの電子申請サービス」による電子納付、JCIPでの電子申請ではPay-easyによる電子納付が選べます。"
+    "local_note": "長野県は令和6年4月から申請・届出書類の受付と審査をすべて県庁建設政策課建設業担当で行っており、建設事務所では書類の受取も行っていません。書面で申請する場合は封筒の表面に「建設業許可申請書在中」と朱書きし、必ず書留（レターパック可）で郵送します。手数料は長野県収入証紙のほか、書面申請では「ながの電子申請サービス」による電子納付、JCIPでの電子申請ではPay-easyによる電子納付が選べます。",
+    "routing_type": "central",
+    "submission_routing": "県庁の建設政策課建設業担当（建設事務所では書類を受け取りません）",
+    "mail_policy": "allowed",
+    "jcip_scope": "full",
+    "stamp_status": "scheduled",
+    "stamp_abolished_date": "2027年9月30日販売終了予定、同年10月1日廃止予定。購入済み証紙は2028年3月31日まで利用可",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は長野県収入証紙、または「ながの電子申請サービス」で電子納付（カード、コード決済、電子マネー、Pay-easy、コンビニ）。JCIPではPay-easyのインターネットバンキングか、県収入証紙を専用台紙に貼って郵送する。",
+    "payment_source_url": "https://www.pref.nagano.lg.jp/kensetsu/infra/kensetsu/kyoka/kyoka/tetsuzuki.html",
+    "stamp_source_url": "https://www.pref.nagano.lg.jp/kaikei/kurashi/kenze/shoshi/haishi/documents/tirasi2p.pdf",
+    "stamp_sources": [
+      {
+        "label": "長野県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.nagano.lg.jp/kensetsu/infra/kensetsu/kyoka/kyoka/tetsuzuki.html"
+      },
+      {
+        "label": "長野県「ながの電子申請サービスを利用した申請手数料の電子納付について」",
+        "url": "https://www.pref.nagano.lg.jp/kensetsu/infra/kensetsu/kyoka/dennsshinoufu.html"
+      },
+      {
+        "label": "長野県「建設業許可・経営事項審査の電子申請システムによる申請受付開始について」",
+        "url": "https://www.pref.nagano.lg.jp/kensetsu/infra/kensetsu/kyoka/jcip.html"
+      },
+      {
+        "label": "長野県の建設業許可 申請の手引き",
+        "url": "https://www.pref.nagano.lg.jp/kensetsu/infra/kensetsu/kyoka/kyoka/documents/tebiki_2.pdf"
+      },
+      {
+        "label": "長野県の公報（収入証紙の廃止条例）",
+        "url": "https://www.pref.nagano.lg.jp/kokai/kensei/kenpo/r08/r0810/documents/jyorei20261022.pdf"
+      },
+      {
+        "label": "長野県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.nagano.lg.jp/kaikei/kurashi/kenze/shoshi/haishi/documents/tirasi2p.pdf"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26",
+    "submission_detail": "県庁建設政策課建設業担当に集約。書面は同課へ郵送し、建設事務所では受け取らない。",
+    "copies_rule": "申請書類は正本1部・副本1部（コピー可）。確認書類とチェックシートは各1部。JCIPは確認書類をPDF等でアップロードする。証紙で納める場合は専用台紙を郵送する。",
+    "standard_processing_days": "新規・許可換え新規・般特新規・業種追加は45日、更新は30日。補正があると延びる。",
+    "fulltime_confirm_docs": "経営業務の管理責任者である法人役員と、営業所技術者等である法人役員・従業員は、健康保険・厚生年金保険被保険者標準報酬決定通知書か住民税特別徴収税額決定通知書（特別徴収義務者用）の写し。どちらもない場合は直近3カ月分の源泉徴収簿・賃金台帳等を使える。個人事業主は確定申告書の写し。標準報酬額・課税額・賃金額等は塗りつぶさない。",
+    "local_unique_rules": [
+      "封筒に「建設業許可申請書在中」と朱書きして書留で送る。レターパックも可。収受印付き控えを希望する場合は別途控え1部（1ページ目だけでも可）と返信用封筒を同封する。",
+      "経営業務の管理責任者としての5年の経験を工事請負契約書などで証明する場合、年1件、計5年分を確認する。",
+      "営業所技術者等の実務経験を契約書等で示す場合は原則1事業年度につき2件以上。工期が短い場合や1年分の確認が難しい場合は追加資料を求められることがある。"
+    ],
+    "deep_verified_date": "2026-12-26",
+    "deep_sources": [
+      {
+        "label": "長野県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.nagano.lg.jp/kensetsu/infra/kensetsu/kyoka/kyoka/tetsuzuki.html"
+      },
+      {
+        "label": "長野県「ながの電子申請サービスを利用した申請手数料の電子納付について」",
+        "url": "https://www.pref.nagano.lg.jp/kensetsu/infra/kensetsu/kyoka/dennsshinoufu.html"
+      },
+      {
+        "label": "長野県「建設業許可・経営事項審査の電子申請システムによる申請受付開始について」",
+        "url": "https://www.pref.nagano.lg.jp/kensetsu/infra/kensetsu/kyoka/jcip.html"
+      },
+      {
+        "label": "長野県の建設業許可 申請の手引き",
+        "url": "https://www.pref.nagano.lg.jp/kensetsu/infra/kensetsu/kyoka/kyoka/documents/tebiki_2.pdf"
+      },
+      {
+        "label": "長野県の公報（収入証紙の廃止条例）",
+        "url": "https://www.pref.nagano.lg.jp/kokai/kensei/kenpo/r08/r0810/documents/jyorei20261022.pdf"
+      },
+      {
+        "label": "長野県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.nagano.lg.jp/kaikei/kurashi/kenze/shoshi/haishi/documents/tirasi2p.pdf"
+      }
+    ]
   },
   {
     "prefecture": "岐阜県",
@@ -417,7 +1350,28 @@
     "official_url": "https://www.pref.gifu.lg.jp/page/17401.html",
     "guidebook_url": "https://www.pref.gifu.lg.jp/page/17401.html",
     "form_url": "https://www.pref.gifu.lg.jp/page/643.html",
-    "local_note": "窓口での有料申請は現金またはキャッシュレスで納付します。更新をJCIPで申請すると、一部の確認資料を省略できます。"
+    "local_note": "窓口での有料申請は現金またはキャッシュレスで納付します。更新をJCIPで申請すると、一部の確認資料を省略できます。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を管轄する土木事務所総務課",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2025年12月31日販売終了、2026年9月30日利用終了",
+    "stamp_use_status": "利用終了",
+    "payment_methods": "窓口はキャッシュレス決済または現金。電子申請はネットバンキングで支払う。",
+    "payment_source_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/491538.pdf",
+    "stamp_source_url": "https://www.pref.gifu.lg.jp/page/13417.html",
+    "stamp_sources": [
+      {
+        "label": "岐阜県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.gifu.lg.jp/uploaded/attachment/491538.pdf"
+      },
+      {
+        "label": "岐阜県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.gifu.lg.jp/page/13417.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "静岡県",
@@ -437,7 +1391,27 @@
     "official_url": "https://www.pref.shizuoka.jp/machizukuri/kokyokoji/kensetsu/1003484/1028867.html",
     "guidebook_url": "https://www.pref.shizuoka.jp/1066349/1066357/1067879/1071964.html",
     "form_url": "https://www.pref.shizuoka.jp/machizukuri/kokyokoji/kensetsu/1003484/1028867.html",
-    "local_note": "静岡県知事許可の窓口は静岡県庁本館2階の建設業課です。JCIP電子申請を導入しており、電子提出された許可申請書等はJCIP電子閲覧システムでも閲覧対象となります。"
+    "local_note": "静岡県知事許可の窓口は静岡県庁本館2階の建設業課です。JCIP電子申請を導入しており、電子提出された許可申請書等はJCIP電子閲覧システムでも閲覧対象となります。",
+    "routing_type": "central",
+    "submission_routing": "静岡県庁本館2階の建設業課",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "stamp_status": "active",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は静岡県収入証紙を別紙三に貼る。JCIPは電子納付または県収入証紙。証紙は案内後に用紙を印刷して貼り、補償付きで郵送する。5万円を超える場合の書留は一般書留。",
+    "payment_source_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/071/964/kyokatebiki12.pdf",
+    "stamp_source_url": "https://www.pref.shizuoka.jp/kensei/zaiseisuito/suito/1003694/1030350.html",
+    "stamp_sources": [
+      {
+        "label": "静岡県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/071/964/kyokatebiki12.pdf"
+      },
+      {
+        "label": "静岡県の収入証紙に関する案内",
+        "url": "https://www.pref.shizuoka.jp/kensei/zaiseisuito/suito/1003694/1030350.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "愛知県",
@@ -457,7 +1431,113 @@
     "official_url": "https://www.pref.aichi.jp/site/kensetsugyo-fudosangyo/",
     "guidebook_url": "https://www.pref.aichi.jp/site/kensetsugyo-fudosangyo/dl-page-kyoka.html",
     "form_url": "https://www.pref.aichi.jp/site/kensetsugyo-fudosangyo/dl-page-kyoka.html",
-    "local_note": "名古屋市内の知事許可は県庁自治センター2階、名古屋市外は尾張・一宮・知多・西三河・豊田加茂・東三河など管轄の建設事務所が窓口です。なお、許可の有効期限まで30日を切った更新申請はJCIP対象外となるため書面窓口申請が必要です。"
+    "local_note": "名古屋市内の知事許可は県庁自治センター2階、名古屋市外は尾張・一宮・知多・西三河・豊田加茂・東三河など管轄の建設事務所が窓口です。なお、許可の有効期限まで30日を切った更新申請はJCIP対象外となるため書面窓口申請が必要です。",
+    "routing_type": "split",
+    "submission_routing": "名古屋市内は県庁自治センター2階、名古屋市外は管轄の建設事務所",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "stamp_status": "scheduled",
+    "stamp_abolished_date": "2028年9月30日販売終了予定、2029年3月31日利用終了予定",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は仮受付時には証紙を貼らず、本受付時に管轄窓口で愛知県収入証紙またはキャッシュレス決済で納付。JCIPはPay-easy（ネットバンキング）か愛知県収入証紙。証紙を選ぶ場合は専用台紙に貼って管轄窓口に持参し、郵送はできない。",
+    "payment_source_url": "https://www.pref.aichi.jp/site/kensetsugyo-fudosangyo/shinsei.html",
+    "stamp_source_url": "https://www.pref.aichi.jp/press-release/20260903shoushi-haishi.html",
+    "stamp_sources": [
+      {
+        "label": "愛知県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.aichi.jp/site/kensetsugyo-fudosangyo/shinsei.html"
+      },
+      {
+        "label": "愛知県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.aichi.jp/press-release/20260903shoushi-haishi.html"
+      },
+      {
+        "label": "愛知県「建設業許可の申請」",
+        "url": "https://www.pref.aichi.jp/site/gyoute/3590.html"
+      },
+      {
+        "label": "愛知県「建設業の許可の更新申請」",
+        "url": "https://www.pref.aichi.jp/site/gyoute/3600.html"
+      },
+      {
+        "label": "愛知県「電子申請システムを用いた建設業の許可の更新申請」",
+        "url": "https://www.pref.aichi.jp/site/gyoute/0440323.html"
+      },
+      {
+        "label": "愛知県の標準処理期間",
+        "url": "https://www.pref.aichi.jp/site/gyoute/tetuduki-toshisomu.html"
+      },
+      {
+        "label": "愛知県「電子申請に係る手数料を県証紙で支払う場合について」",
+        "url": "https://www.pref.aichi.jp/soshiki/toshi-somu/0435952.html"
+      },
+      {
+        "label": "愛知県「知事の建設業許可の電子申請について」",
+        "url": "https://www.pref.aichi.jp/soshiki/toshi-somu/0438352.html"
+      },
+      {
+        "label": "愛知県「健康保険被保険者証に代わる常勤性の確認書類について」",
+        "url": "https://www.pref.aichi.jp/uploaded/attachment/590329.pdf"
+      },
+      {
+        "label": "愛知県の標準処理期間（2）",
+        "url": "https://www.pref.aichi.jp/site/gyoute/0440418.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26",
+    "submission_detail": "主たる営業所が名古屋市内なら県庁都市総務課建設業・不動産業室（自治センター2階）、市外なら所管建設事務所の総務課。春日井市は尾張建設事務所、一宮市は一宮建設事務所が担当する。",
+    "copies_rule": "書面は新規・更新とも正本1部・副本1部。JCIPは申請書に電子データを添付し、県独自の申請書表紙と提出票はシステム外で作成して添付する。",
+    "standard_processing_days": "新規・更新とも書面は23日、JCIPは38日（県の休日を除く）。書面手続の案内では本受付後の審査期間をおおむね1カ月としており、仮受付からの日数ではない。",
+    "fulltime_confirm_docs": "常勤役員等と営業所技術者は、直近の資料を次の順に確認し、最初に該当するものを使う。（1）健康保険・厚生年金被保険者標準報酬決定通知書の写し（70歳以上・建設国保等は別指定）、（2）住民税特別徴収税額通知書（特別徴収義務者用）の写し、（3）市区町村の所得証明書と源泉徴収票の写し、（4）雇用保険被保険者証と雇用保険被保険者資格取得等確認通知書（被保険者区分1）の写し。出向者は出向契約書等の写しも提示する。",
+    "local_unique_rules": [
+      "書面は郵送・投函・窓口で仮受付し、内容確認と補正を経て本受付時に来庁する。",
+      "満了まで30日を切った更新、50日を切った更新を伴う業種追加等は郵送できず、窓口で受け付ける。",
+      "投函による仮受付では申請者が点検済みの提出票を添える。",
+      "JCIPは満了日の30日前を過ぎると利用できない。書類をそろえて管轄窓口へ持参する。"
+    ],
+    "deep_verified_date": "2026-12-26",
+    "deep_sources": [
+      {
+        "label": "愛知県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.aichi.jp/site/kensetsugyo-fudosangyo/shinsei.html"
+      },
+      {
+        "label": "愛知県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.aichi.jp/press-release/20260903shoushi-haishi.html"
+      },
+      {
+        "label": "愛知県「建設業許可の申請」",
+        "url": "https://www.pref.aichi.jp/site/gyoute/3590.html"
+      },
+      {
+        "label": "愛知県「建設業の許可の更新申請」",
+        "url": "https://www.pref.aichi.jp/site/gyoute/3600.html"
+      },
+      {
+        "label": "愛知県「電子申請システムを用いた建設業の許可の更新申請」",
+        "url": "https://www.pref.aichi.jp/site/gyoute/0440323.html"
+      },
+      {
+        "label": "愛知県の標準処理期間",
+        "url": "https://www.pref.aichi.jp/site/gyoute/tetuduki-toshisomu.html"
+      },
+      {
+        "label": "愛知県「電子申請に係る手数料を県証紙で支払う場合について」",
+        "url": "https://www.pref.aichi.jp/soshiki/toshi-somu/0435952.html"
+      },
+      {
+        "label": "愛知県「知事の建設業許可の電子申請について」",
+        "url": "https://www.pref.aichi.jp/soshiki/toshi-somu/0438352.html"
+      },
+      {
+        "label": "愛知県「健康保険被保険者証に代わる常勤性の確認書類について」",
+        "url": "https://www.pref.aichi.jp/uploaded/attachment/590329.pdf"
+      },
+      {
+        "label": "愛知県の標準処理期間（2）",
+        "url": "https://www.pref.aichi.jp/site/gyoute/0440418.html"
+      }
+    ]
   },
   {
     "prefecture": "三重県",
@@ -477,7 +1557,32 @@
     "official_url": "https://www.pref.mie.lg.jp/KENGYO/HP/000121164.htm",
     "guidebook_url": "https://www.pref.mie.lg.jp/KENGYO/HP/000121164.htm",
     "form_url": "https://www.pref.mie.lg.jp/KENGYO/HP/87688000001_00003.htm",
-    "local_note": "2026年8月1日から、窓口の申請・届出・相談は平日16時までです。JCIPで申請した場合は納付指示に従ってペイジーで支払います。"
+    "local_note": "2026年8月1日から、窓口の申請・届出・相談は平日16時までです。JCIPで申請した場合は納付指示に従ってペイジーで支払います。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を管轄する建設事務所総務課",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "stamp_status": "scheduled",
+    "stamp_abolished_date": "2030年3月31日販売・利用終了予定",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は三重県収入証紙を収入証紙納付書に貼って提出。JCIPはネットバンキングによるペイジーのみ。ATMと証紙は使えない。",
+    "payment_source_url": "https://www.pref.mie.lg.jp/common/content/001128470.pdf",
+    "stamp_source_url": "https://www.pref.mie.lg.jp/D1SUITO/390440333810001.htm",
+    "stamp_sources": [
+      {
+        "label": "三重県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.mie.lg.jp/common/content/001128470.pdf"
+      },
+      {
+        "label": "三重県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.mie.lg.jp/D1SUITO/390440333810001.htm"
+      },
+      {
+        "label": "三重県「電子申請システムで申請する際の手数料の納付方法」",
+        "url": "https://www.pref.mie.lg.jp/KENGYO/HP/86821030391_00004.htm"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "滋賀県",
@@ -497,7 +1602,91 @@
     "official_url": "https://www.pref.shiga.lg.jp/ha00/7271.html",
     "guidebook_url": "https://www.pref.shiga.lg.jp/ha00/7272.html",
     "form_url": "https://www.pref.shiga.lg.jp/ha00/7274.html",
-    "local_note": "窓口で新規・業種追加・般特新規を申請するには予約が必要です。更新だけの場合は予約不要です。"
+    "local_note": "窓口で新規・業種追加・般特新規を申請するには予約が必要です。更新だけの場合は予約不要です。",
+    "routing_type": "central",
+    "submission_routing": "県庁の監理課",
+    "mail_policy": "partial",
+    "reservation": "partial",
+    "jcip_scope": "full",
+    "reservation_note": "窓口で新規・業種追加・般特新規を申請するときは予約が必要で、更新だけなら予約は不要です",
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2026年3月31日販売・利用終了、同年4月1日廃止",
+    "stamp_use_status": "利用終了",
+    "payment_methods": "窓口は原則キャッシュレス（カード・コード決済・電子マネー等）。やむを得ず現金で納める場合は申請後に監理課の指示で県庁新館1階の券売機を使い、当日有効の納付済証を提出する。更新・業種追加の郵送とJCIPは、しがネット受付サービスで申請し、納付依頼後にカードまたはPay-easyで支払う。",
+    "payment_source_url": "https://www.pref.shiga.lg.jp/ha00/7271.html",
+    "stamp_source_url": "https://www.pref.shiga.lg.jp/ka00/press-release/24870.html",
+    "stamp_sources": [
+      {
+        "label": "滋賀県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.shiga.lg.jp/ha00/7271.html"
+      },
+      {
+        "label": "滋賀県「申請の手数料」",
+        "url": "https://www.pref.shiga.lg.jp/documents/7271/5593213_1.pdf"
+      },
+      {
+        "label": "滋賀県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.shiga.lg.jp/ka00/press-release/24870.html"
+      },
+      {
+        "label": "滋賀県「電子申請における手数料の納付について」",
+        "url": "https://www.pref.shiga.lg.jp/ha00/7308.html"
+      },
+      {
+        "label": "滋賀県「要件者の常勤（専任）確認資料」",
+        "url": "https://www.pref.shiga.lg.jp/documents/7271/5604552_1.pdf"
+      },
+      {
+        "label": "滋賀県の建設業許可 申請の手引き",
+        "url": "https://www.pref.shiga.lg.jp/documents/7272/5576683.pdf"
+      },
+      {
+        "label": "滋賀県「建設業許可 電子申請に関する注意事項」",
+        "url": "https://www.pref.shiga.lg.jp/documents/7291/5428453_1.pdf"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26",
+    "submission_detail": "書面は県庁新館5階の県土整備部監理課建設業係へ。新規は持参。更新と業種追加は追跡できる方法で郵送も可。",
+    "copies_rule": "正本1部・副本1部（申請者控え）に加え、コンピューター入力用の様式1部。JCIPは電子入力・ファイル添付で、合格証明書等の原本提示は原則不要。法人成・承継・認可は予約して書面で提出する。",
+    "standard_processing_days": "受理後おおむね30日。内容に疑義や不備があると延びる。",
+    "fulltime_confirm_docs": "法人役員が経営業務の管理責任者または営業所技術者等の場合、社会保険加入者の例は標準報酬決定通知書の写しと法人の確定申告書控え（別表一（一）と役員報酬等の内訳書）の写し。新任役員等は別扱い。従業員の営業所技術者等は、社会保険資料に雇用保険被保険者証などを組み合わせる。社会保険の確認には事業所名がないマイナポータルの資格情報や資格確認書は使えない。",
+    "local_unique_rules": [
+      "窓口は月・水・金曜の9時～12時、13時～16時（休日・閉庁日等を除く）。新規・許可換え新規・業種追加・般特新規等の来庁時は、1カ月前から前日までに電話で予約する。更新だけなら予約不要。",
+      "手引きでは更新等の郵送受付を許可満了日の3カ月前から1カ月前までとし、事前連絡を求めている。投函時に納付を申し込む。同時に変更届を出す場合は変更届用の返信用封筒を同封する。",
+      "更新時には決算変更届など必要な変更届をすべて提出しておく。",
+      "実務経験証明書では対象業種の具体的な工事名を年1件記入する。完成年度が同じ工事は同一年度分として扱う。"
+    ],
+    "deep_verified_date": "2026-12-26",
+    "deep_sources": [
+      {
+        "label": "滋賀県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.shiga.lg.jp/ha00/7271.html"
+      },
+      {
+        "label": "滋賀県「申請の手数料」",
+        "url": "https://www.pref.shiga.lg.jp/documents/7271/5593213_1.pdf"
+      },
+      {
+        "label": "滋賀県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.shiga.lg.jp/ka00/press-release/24870.html"
+      },
+      {
+        "label": "滋賀県「電子申請における手数料の納付について」",
+        "url": "https://www.pref.shiga.lg.jp/ha00/7308.html"
+      },
+      {
+        "label": "滋賀県「要件者の常勤（専任）確認資料」",
+        "url": "https://www.pref.shiga.lg.jp/documents/7271/5604552_1.pdf"
+      },
+      {
+        "label": "滋賀県の建設業許可 申請の手引き",
+        "url": "https://www.pref.shiga.lg.jp/documents/7272/5576683.pdf"
+      },
+      {
+        "label": "滋賀県「建設業許可 電子申請に関する注意事項」",
+        "url": "https://www.pref.shiga.lg.jp/documents/7291/5428453_1.pdf"
+      }
+    ]
   },
   {
     "prefecture": "京都府",
@@ -517,7 +1706,36 @@
     "official_url": "https://www.pref.kyoto.jp/kensetugyo/kensetugyoukyoka/sinseisyorui.html",
     "guidebook_url": "https://www.pref.kyoto.jp/kensetugyo/kensetugyoukyoka/sinseisyorui.html",
     "form_url": "https://www.pref.kyoto.jp/kensetugyo/yoshikiichiranr21001.html",
-    "local_note": "京都府知事許可の制度統括は府庁指導検査課ですが、実際の書面申請窓口は主たる営業所を管轄する京都土木事務所・乙訓土木事務所・山城北土木事務所など各土木事務所になります。"
+    "local_note": "京都府知事許可の制度統括は府庁指導検査課ですが、実際の書面申請窓口は主たる営業所を管轄する京都土木事務所・乙訓土木事務所・山城北土木事務所など各土木事務所になります。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を管轄する各土木事務所",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2022年9月30日廃止、2023年4月1日以降利用不可",
+    "stamp_use_status": "利用終了",
+    "payment_methods": "府庁・各広域振興局総合庁舎の支払窓口で現金またはキャッシュレス決済し、納付済証を貼る。Web事前登録コンビニ納付では現金で支払い、申請書用番号を記載する。新規9万円・更新5万円を単独でコンビニ納付する場合は、別途各550円の取扱手数料がかかる。JCIPでは納付指示を確認し、画面で納付方法を選ぶ。",
+    "payment_source_url": "https://www.pref.kyoto.jp/kensetugyo/kensetugyoukyoka/documents/tebiki0712_1.pdf",
+    "stamp_source_url": "https://www.pref.kyoto.jp/kaikei/news/shoshihaishi.html",
+    "stamp_sources": [
+      {
+        "label": "京都府の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.kyoto.jp/kensetugyo/kensetugyoukyoka/documents/tebiki0712_1.pdf"
+      },
+      {
+        "label": "京都府の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.kyoto.jp/kaikei/news/shoshihaishi.html"
+      },
+      {
+        "label": "京都府の建設業許可 申請手数料の案内",
+        "url": "https://www.pref.kyoto.jp/kensetugyo/kensetugyousintyaku/news/kyokakeishin0330.html"
+      },
+      {
+        "label": "京都府の電子申請・電子納付の案内",
+        "url": "https://www.pref.kyoto.jp/kensetugyo/kensetugyousintyaku/news/documents/kyokakeishinndennshikasyousai.pdf"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "大阪府",
@@ -537,7 +1755,72 @@
     "official_url": "https://www.pref.osaka.lg.jp/kenshin/kenkyoka/",
     "guidebook_url": "https://www.pref.osaka.lg.jp/o130200/kenshin/kenkyoka/kensetugyoukyokatebi.html",
     "form_url": "https://www.pref.osaka.lg.jp/o130200/kenshin/kenkyoka/index.html",
-    "local_note": "大阪府の窓口申請は大手前の本庁ではなく南港の「咲洲庁舎（コスモタワー）1階」で受け付けています。移動負担が大きいため、JCIPによるオンライン電子申請の活用が実務上おすすめです。"
+    "local_note": "大阪府の窓口申請は大手前の本庁ではなく南港の「咲洲庁舎（コスモタワー）1階」で受け付けています。移動負担が大きいため、JCIPによるオンライン電子申請の活用が実務上おすすめです。",
+    "routing_type": "central",
+    "submission_routing": "咲洲庁舎（コスモタワー）1階の建設業許可窓口",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2018年9月30日販売終了、同年10月1日廃止、購入済み証紙は2019年3月31日まで利用可",
+    "stamp_use_status": "利用終了",
+    "payment_methods": "書面は大阪府手数料（POS）納付用連絡票を使い、咲洲庁舎などの納付窓口で現金または対応するカード・電子マネー・スマートフォン決済で支払う。JCIPは納付指示後にPay-easy（ネットバンキング）か、POSで納付済みの連絡票の郵送を選ぶ。",
+    "payment_source_url": "https://www.pref.osaka.lg.jp/o130200/kenshin/tesuryonounyu-henkou/index.html",
+    "stamp_source_url": "https://www.pref.osaka.lg.jp/o130200/kenshin/tesuryonounyu-henkou/index.html",
+    "stamp_sources": [
+      {
+        "label": "大阪府の手数料の納付方法と収入証紙の取扱い",
+        "url": "https://www.pref.osaka.lg.jp/o130200/kenshin/tesuryonounyu-henkou/index.html"
+      },
+      {
+        "label": "大阪府「建設業許可申請手続き等に関するお知らせ」",
+        "url": "https://www.pref.osaka.lg.jp/o130200/kenshin/ken_info/"
+      },
+      {
+        "label": "大阪府の建設業許可 申請の手引き",
+        "url": "https://www.pref.osaka.lg.jp/documents/8330/kyoka_tebik_r0803.pdf"
+      },
+      {
+        "label": "大阪府「建設業許可・経営事項審査に係る電子申請の開始について」",
+        "url": "https://www.pref.osaka.lg.jp/o130200/kenshin/ken_info/denshishinsei.html"
+      },
+      {
+        "label": "大阪府「審査に係る標準処理期間」",
+        "url": "https://www.pref.osaka.lg.jp/documents/8323/2018_hyojunsyori_kyoka_1.pdf"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26",
+    "submission_detail": "書面は大阪府咲洲庁舎1階の建築振興課申請会場へ。郵送等による事前チェックを利用した場合も本受付は来庁する。",
+    "copies_rule": "正本1部（知事提出用）・副本1部（申請者控え）。JCIPでは副本を発行せず、手続完了後に書類の左肩に申請番号等が印字される。",
+    "standard_processing_days": "新規・更新とも受付から通知書発送まで30日。通常の土日祝日は含む。2026年度は5月2～6日、9月19～23日、2026年12月29日～2027年1月3日を除く。",
+    "fulltime_confirm_docs": "常勤役員等・営業所技術者等が法人役員・従業員の場合、原則は直近年の健康保険被保険者標準報酬決定通知書、または住民税特別徴収税額通知書の特別徴収義務者用と納税義務者用の両方。後期高齢者医療制度の被保険者は後者。就任・雇用直後は別扱い。個人事業主は原則、直近の住民税課税証明書。",
+    "local_unique_rules": [
+      "更新で郵送等の事前チェックを利用する場合、満了日の40日前までに必着。更新手続は満了日の3カ月前から。",
+      "満了日の30日前を過ぎた申請はJCIPで受け付けない。窓口へ速やかに相談する。",
+      "実務経験の証明などで添付資料が多く、システムの容量制限に収まらない場合は窓口で書面申請する。"
+    ],
+    "deep_verified_date": "2026-12-26",
+    "deep_sources": [
+      {
+        "label": "大阪府の手数料の納付方法と収入証紙の取扱い",
+        "url": "https://www.pref.osaka.lg.jp/o130200/kenshin/tesuryonounyu-henkou/index.html"
+      },
+      {
+        "label": "大阪府「建設業許可申請手続き等に関するお知らせ」",
+        "url": "https://www.pref.osaka.lg.jp/o130200/kenshin/ken_info/"
+      },
+      {
+        "label": "大阪府の建設業許可 申請の手引き",
+        "url": "https://www.pref.osaka.lg.jp/documents/8330/kyoka_tebik_r0803.pdf"
+      },
+      {
+        "label": "大阪府「建設業許可・経営事項審査に係る電子申請の開始について」",
+        "url": "https://www.pref.osaka.lg.jp/o130200/kenshin/ken_info/denshishinsei.html"
+      },
+      {
+        "label": "大阪府「審査に係る標準処理期間」",
+        "url": "https://www.pref.osaka.lg.jp/documents/8323/2018_hyojunsyori_kyoka_1.pdf"
+      }
+    ]
   },
   {
     "prefecture": "兵庫県",
@@ -557,7 +1840,36 @@
     "official_url": "https://web.pref.hyogo.lg.jp/ks02/wd37_000000002.html",
     "guidebook_url": "https://web.pref.hyogo.lg.jp/ks02/wd37_000000002.html",
     "form_url": "https://web.pref.hyogo.lg.jp/ks02/28-6kensetsukyoka.html",
-    "local_note": "兵庫県庁の本庁舎では窓口申請を受け付けていません。神戸土木事務所（078-737-2195）・西宮土木事務所（0798-39-1545）・姫路土木事務所（079-281-9566）など、本店所在地を管轄する土木事務所またはJCIPで手続きします。"
+    "local_note": "兵庫県庁の本庁舎では窓口申請を受け付けていません。神戸土木事務所（078-737-2195）・西宮土木事務所（0798-39-1545）・姫路土木事務所（079-281-9566）など、本店所在地を管轄する土木事務所またはJCIPで手続きします。",
+    "routing_type": "branch",
+    "submission_routing": "本店所在地を管轄する県内9カ所の土木事務所（本庁舎では受け付けていません）",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "stamp_status": "scheduled",
+    "stamp_abolished_date": "2027年9月30日販売終了予定、2028年3月31日利用終了予定",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は兵庫県収入証紙を正本の別紙三に貼る。電子申請の場合は兵庫県電子納付システムで納付する。納付申込完了メールの電子納付番号を所管の土木事務所へ知らせる。",
+    "payment_source_url": "https://web.pref.hyogo.lg.jp/ks02/documents/8kyokatebiki.pdf",
+    "stamp_source_url": "https://web.pref.hyogo.lg.jp/sk01/syoshi-haishi.html",
+    "stamp_sources": [
+      {
+        "label": "兵庫県の建設業許可 手数料の納付方法",
+        "url": "https://web.pref.hyogo.lg.jp/ks02/documents/8kyokatebiki.pdf"
+      },
+      {
+        "label": "兵庫県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://web.pref.hyogo.lg.jp/sk01/syoshi-haishi.html"
+      },
+      {
+        "label": "兵庫県の電子申請・電子納付の案内",
+        "url": "https://web.pref.hyogo.lg.jp/ks03/kyoka-densinouh.html"
+      },
+      {
+        "label": "兵庫県の電子申請の手引き",
+        "url": "https://web.pref.hyogo.lg.jp/ks03/documents/8denshitebiki.pdf"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "奈良県",
@@ -577,7 +1889,42 @@
     "official_url": "https://www.pref.nara.lg.jp/n133/11948.html",
     "guidebook_url": "https://www.pref.nara.lg.jp/n133/12029.html",
     "form_url": "https://www.pref.nara.lg.jp/n133/56392.html",
-    "local_note": "本庁への書面申請は前日までに予約します。更新と業種追加を同時に行う場合の提出先は建設産業課です。"
+    "local_note": "本庁への書面申請は前日までに予約します。更新と業種追加を同時に行う場合の提出先は建設産業課です。",
+    "routing_type": "split",
+    "submission_routing": "新規・業種追加等は県庁の建設産業課、更新だけの申請は管轄の土木事務所",
+    "mail_policy": "not_allowed",
+    "reservation": "required",
+    "jcip_scope": "full",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "環境森林部廃棄物対策課産業廃棄物第二係（県外・奈良市の申請者）、保健環境研究センター審査係（その他の県内市町村）",
+      "reservation": "required",
+      "apply_note": "いずれの窓口も事前予約制です。許可申請書は持参し、変更届は郵送でも提出できます。",
+      "official_url": "https://www.pref.nara.lg.jp/n093/12648.html",
+      "verified_date": "2026-12-07"
+    },
+    "reservation_note": "本庁への書面申請は前日までに予約します",
+    "stamp_status": "scheduled",
+    "stamp_abolished_date": "2027年9月30日販売終了予定、2028年3月31日利用終了予定",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は奈良県収入証紙を様式第1号別紙三に貼る。JCIPはネットバンキングまたは県収入証紙。証紙はシステムから出力した専用欄に貼り、消印を押さない。",
+    "payment_source_url": "https://www.pref.nara.lg.jp/documents/8627/20260724100840.pdf",
+    "stamp_source_url": "https://www.pref.nara.lg.jp/n159/15533.html",
+    "stamp_sources": [
+      {
+        "label": "奈良県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.nara.lg.jp/documents/8627/20260724100840.pdf"
+      },
+      {
+        "label": "奈良県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.nara.lg.jp/n159/15533.html"
+      },
+      {
+        "label": "奈良県「手数料の支払い方法」",
+        "url": "https://www.pref.nara.lg.jp/n133/62441.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "和歌山県",
@@ -597,7 +1944,35 @@
     "official_url": "https://www.pref.wakayama.lg.jp/prefg/081100/kyoka/",
     "guidebook_url": "https://www.pref.wakayama.lg.jp/prefg/081100/kyoka/index_d/fil/tebiki_R0811.pdf",
     "form_url": "https://www.pref.wakayama.lg.jp/prefg/081100/kyoka/youshiki_2811/youshiki2811.html",
-    "local_note": "郵送には書留郵便等を使い、持参なら原本を提示する書類は写しを同封します。振興局建設部は確認後にその写しを廃棄します。"
+    "local_note": "郵送には書留郵便等を使い、持参なら原本を提示する書類は写しを同封します。振興局建設部は確認後にその写しを廃棄します。",
+    "routing_type": "branch",
+    "submission_routing": "本店所在地を管轄する振興局建設部等（海南工事事務所を含む）",
+    "mail_policy": "allowed",
+    "jcip_scope": "full",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "循環型社会推進課（県外・和歌山市の事業者）、管轄の保健所等（その他の県内地域）",
+      "reservation": "required",
+      "apply_note": "積替え保管を伴わない許可は、県外・和歌山市の事業者なら電子申請ができます。県庁に持参する場合は来庁予約を行います。",
+      "official_url": "https://www.pref.wakayama.lg.jp/prefg/031800/032200/syu-un.html",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "active",
+    "stamp_use_status": "利用可",
+    "payment_methods": "紙申請は和歌山県収入証紙。JCIPは県収入証紙か、カードまたはPayPayによるオンライン納付。",
+    "payment_source_url": "https://www.pref.wakayama.lg.jp/prefg/081100/kyoka/index_d/fil/tebiki_R0811.pdf",
+    "stamp_source_url": "https://www.pref.wakayama.lg.jp/prefg/120100/shoushi/shoushi.html",
+    "stamp_sources": [
+      {
+        "label": "和歌山県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.wakayama.lg.jp/prefg/081100/kyoka/index_d/fil/tebiki_R0811.pdf"
+      },
+      {
+        "label": "和歌山県の収入証紙に関する案内",
+        "url": "https://www.pref.wakayama.lg.jp/prefg/120100/shoushi/shoushi.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "鳥取県",
@@ -617,7 +1992,36 @@
     "official_url": "https://www.pref.tottori.lg.jp/203974.htm",
     "guidebook_url": "https://www.pref.tottori.lg.jp/secure/1348797/R8kyoka_tebiki.pdf",
     "form_url": "https://www.pref.tottori.lg.jp/203974.htm",
-    "local_note": "JCIPで申請しても納付の証明は別に提出します。POSレジの控1または納付済証を所定の用紙に貼り、県土整備事務所・県土整備局へ提出してください。"
+    "local_note": "JCIPで申請しても納付の証明は別に提出します。POSレジの控1または納付済証を所定の用紙に貼り、県土整備事務所・県土整備局へ提出してください。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を所管する県土整備事務所・県土整備局の建設総務課",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "生活環境部自然共生社会局循環型社会推進課（東部）、各環境建築局環境・循環推進課（中部・西部）",
+      "reservation": "contact",
+      "apply_note": "来所日時を申請窓口にあらかじめ伝えます。県と鳥取市は共通の手引きと様式を使い、積替え保管の有無で該当する手引きを選びます。",
+      "official_url": "https://www.pref.tottori.lg.jp/273800.htm",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2021年9月30日販売終了、2022年3月31日納付受付終了",
+    "stamp_use_status": "利用終了",
+    "payment_methods": "バーコード納付票を持参しPOSレジで現金・カード・電子マネー・コード決済で納付するか、鳥取・八頭・日野の窓口で納付書を受け取り金融機関かコンビニで支払う。JCIPでもレシート（控1）か納付済証を専用用紙に貼り、最寄りの県土整備事務所・局へ提出する。",
+    "payment_source_url": "https://www.pref.tottori.lg.jp/secure/1348797/R8kyoka_tebiki.pdf",
+    "stamp_source_url": "https://www.pref.tottori.lg.jp/296529.htm",
+    "stamp_sources": [
+      {
+        "label": "鳥取県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.tottori.lg.jp/secure/1348797/R8kyoka_tebiki.pdf"
+      },
+      {
+        "label": "鳥取県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.tottori.lg.jp/296529.htm"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "島根県",
@@ -637,7 +2041,44 @@
     "official_url": "https://www1.pref.shimane.lg.jp/infra/kensetsu/hou/kyoka/sinnsei.html",
     "guidebook_url": "https://www1.pref.shimane.lg.jp/infra/kensetsu/hou/kyoka/sinnsei.data/R8.10kensetugyoukyokanotebiki.pdf",
     "form_url": "https://www1.pref.shimane.lg.jp/infra/kensetsu/hou/kyoka/sinnsei.html",
-    "local_note": "郵送は書留・簡易書留またはレターパックを使います。宛名送付票に申請内容を記入し、副本返送用のレターパックを同封してください。"
+    "local_note": "郵送は書留・簡易書留またはレターパックを使います。宛名送付票に申請内容を記入し、副本返送用のレターパックを同封してください。",
+    "routing_type": "branch",
+    "submission_routing": "管轄の県土整備事務所・局",
+    "mail_policy": "allowed",
+    "jcip_scope": "full",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "廃棄物対策課（県内に事業場等がある場合は所在地を所管する保健所）",
+      "reservation": "contact",
+      "apply_note": "県外から本庁窓口へ持参する場合は事前に連絡します。郵送する場合は、手数料の支払いを済ませてから発送します。",
+      "official_url": "https://www.pref.shimane.lg.jp/infra/kankyo/haiki/sangyo_haikibutsu/syorigyou_kannkei_tetuduki_annnai/syuuunn_kyoka_tebiki.html",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2026年3月31日販売終了、同年9月30日納付受付終了",
+    "stamp_use_status": "利用終了",
+    "payment_methods": "「しまね電子申請サービス」で申し込み、申請内容画面を書面なら印刷、JCIPならPDFで添付する。支払依頼メールが届いたらカード・PayPay・ペイジーで決済。オンライン納付が難しい場合は県建設産業対策室に相談する。",
+    "payment_source_url": "https://www.pref.shimane.lg.jp/kensetsu_sangyo/shoushihaishi/",
+    "stamp_source_url": "https://www.pref.shimane.lg.jp/life/zei_shosi/shosi/shosi/shoushihaishi.html",
+    "stamp_sources": [
+      {
+        "label": "島根県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.shimane.lg.jp/kensetsu_sangyo/shoushihaishi/"
+      },
+      {
+        "label": "島根県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.shimane.lg.jp/life/zei_shosi/shosi/shosi/shoushihaishi.html"
+      },
+      {
+        "label": "島根県の建設業許可 申請の手引き",
+        "url": "https://www1.pref.shimane.lg.jp/infra/kensetsu/hou/kyoka/sinnsei.data/R8.10kensetugyoukyokanotebiki.pdf"
+      },
+      {
+        "label": "島根県の建設業許可 申請の手引き（2）",
+        "url": "https://www.pref.shimane.lg.jp/kensetsu_sangyo/shoushihaishi/index.data/R7_10manual_shinseishayou.pdf"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "岡山県",
@@ -657,7 +2098,40 @@
     "official_url": "https://www.pref.okayama.lg.jp/page/418322.html",
     "guidebook_url": "https://www.pref.okayama.lg.jp/page/418322.html",
     "form_url": "https://www.pref.okayama.lg.jp/page/487572.html",
-    "local_note": "県内の建設業許可書類は県庁6階の監理課で受け付けます。電話対応時間は8:30～12:00、13:00～17:15で、窓口の受付時間と異なります。"
+    "local_note": "県内の建設業許可書類は県庁6階の監理課で受け付けます。電話対応時間は8:30～12:00、13:00～17:15で、窓口の受付時間と異なります。",
+    "routing_type": "central",
+    "submission_routing": "県庁6階の監理課",
+    "mail_policy": "allowed",
+    "jcip_scope": "full",
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2023年9月30日廃止。同日までの申請に限り2024年3月31日まで経過措置",
+    "stamp_use_status": "利用終了",
+    "payment_methods": "書面はPOS納付連絡票を収納専用窓口へ持参し、現金・カード・コード決済で納付。納付済証シールを申請書に貼る。JCIPはネットバンキング対応口座からシステムの指示に従って納付する。",
+    "payment_source_url": "https://www.pref.okayama.lg.jp/page/980147.html",
+    "stamp_source_url": "https://www.pref.okayama.lg.jp/site/16/879301.html",
+    "stamp_sources": [
+      {
+        "label": "岡山県「申請手数料の支払方法の変更について」",
+        "url": "https://www.pref.okayama.lg.jp/page/867915.html"
+      },
+      {
+        "label": "岡山県「建設業許可の手引」",
+        "url": "https://www.pref.okayama.lg.jp/uploaded/life/1069695_10367288_misc.pdf"
+      },
+      {
+        "label": "岡山県「建設業許可電子申請について」",
+        "url": "https://www.pref.okayama.lg.jp/page/817746.html"
+      },
+      {
+        "label": "岡山県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.okayama.lg.jp/page/980147.html"
+      },
+      {
+        "label": "岡山県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.okayama.lg.jp/site/16/879301.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "広島県",
@@ -677,7 +2151,36 @@
     "official_url": "https://www.pref.hiroshima.lg.jp/soshiki/93/kyokatebiki.html",
     "guidebook_url": "https://www.pref.hiroshima.lg.jp/soshiki/93/kyokatebiki.html",
     "form_url": "https://www.pref.hiroshima.lg.jp/soshiki/93/kyokatebiki.html",
-    "local_note": "広島県の書面提出先は営業所の所在地ごとに分かれており、広島市・廿日市市等は西部建設事務所（082-250-8161）、福山市・尾道市・三原市等は東部建設事務所（084-921-1311）が窓口となります。"
+    "local_note": "広島県の書面提出先は営業所の所在地ごとに分かれており、広島市・廿日市市等は西部建設事務所（082-250-8161）、福山市・尾道市・三原市等は東部建設事務所（084-921-1311）が窓口となります。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を管轄する各建設事務所・支所（西部・東部・北部）",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2014年10月31日販売終了、同年11月1日に新方式へ移行",
+    "stamp_use_status": "利用終了",
+    "payment_methods": "書面は申請窓口が別紙三にバーコードを貼った後、納付窓口で現金を支払い、印字された別紙三を再提出する。電子申請は受付後に届く納付書で指定金融機関等に納めるか、納付書を持参して窓口で現金払い。",
+    "payment_source_url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/606782.pdf",
+    "stamp_source_url": "https://www.pref.hiroshima.lg.jp/soshiki/1/shoushihaishi.html",
+    "stamp_sources": [
+      {
+        "label": "広島県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/606782.pdf"
+      },
+      {
+        "label": "広島県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.hiroshima.lg.jp/soshiki/1/shoushihaishi.html"
+      },
+      {
+        "label": "広島県の電子申請・電子納付の案内",
+        "url": "https://www.pref.hiroshima.lg.jp/soshiki/93/tesuryonofu230110.html"
+      },
+      {
+        "label": "広島県の建設業許可に関する公式案内",
+        "url": "https://www.pref.hiroshima.lg.jp/site/dayori-2014/201412-info.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "山口県",
@@ -697,7 +2200,40 @@
     "official_url": "https://www.pref.yamaguchi.lg.jp/site/kensetsugyo/23468.html",
     "guidebook_url": "https://www.pref.yamaguchi.lg.jp/site/download/301643.html",
     "form_url": "https://www.pref.yamaguchi.lg.jp/site/download/301643.html",
-    "local_note": "県収入証紙の販売は2026年9月末で終了しました。購入済みの証紙は2027年3月末まで使えます。紙申請でも窓口納付と電子納付が選べます。"
+    "local_note": "県収入証紙の販売は2026年9月末で終了しました。購入済みの証紙は2027年3月末まで使えます。紙申請でも窓口納付と電子納付が選べます。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を管轄する土木建築事務所",
+    "mail_policy": "allowed",
+    "jcip_scope": "full",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "廃棄物・リサイクル対策課（県外・下関市の事業者）、各健康福祉センター（下関市を除く県内事業者）",
+      "reservation": "contact",
+      "apply_note": "本庁の受付は郵送が基本で、持参する場合は事前に連絡します。各健康福祉センターは持参・郵送を受け付けます。",
+      "official_url": "https://www.pref.yamaguchi.lg.jp/soshiki/40/20824.html",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2026年9月30日廃止（販売終了）、購入済み証紙は2027年3月31日まで利用可",
+    "stamp_use_status": "購入済み分のみ利用可",
+    "payment_methods": "POS納付連絡票を使って収納窓口でキャッシュレス決済し、納付済証を貼る。現金対応の窓口もある。「やまぐち電子申請サービス」で支払う場合は受付番号を様式に記入し、書面またはJCIPの申請に添付。購入済み証紙は2027年3月31日まで使える。",
+    "payment_source_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/249363.pdf",
+    "stamp_source_url": "https://www.pref.yamaguchi.lg.jp/press/363724.html",
+    "stamp_sources": [
+      {
+        "label": "山口県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/249363.pdf"
+      },
+      {
+        "label": "山口県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.yamaguchi.lg.jp/press/363724.html"
+      },
+      {
+        "label": "山口県「収入証紙廃止後の手数料納付方法」",
+        "url": "https://www.pref.yamaguchi.lg.jp/site/kensetsugyo/347994.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "徳島県",
@@ -717,7 +2253,44 @@
     "official_url": "https://www.pref.tokushima.lg.jp/ippannokata/kendozukuri/kensetsu/2010080500039/",
     "guidebook_url": "https://www.pref.tokushima.lg.jp/ippannokata/kendozukuri/kensetsu/2010080500039/",
     "form_url": "https://www.pref.tokushima.lg.jp/ippannokata/kendozukuri/kensetsu/2010080500039/",
-    "local_note": "紙で申請する場合も、県の電子申請サービスで手数料を納付できます。事前に申し込み、申込完了メールの写しを確認書類に添付してください。"
+    "local_note": "紙で申請する場合も、県の電子申請サービスで手数料を納付できます。事前に申し込み、申込完了メールの写しを確認書類に添付してください。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を管轄する県土整備事務所・支所",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "生活環境部資源循環課審査指導担当、南部・西部環境保全室（主たる駐車場などの所在地で区分）",
+      "reservation": "contact",
+      "apply_note": "2026年4月適用の手引きでは、簡易書留などで郵送できます。来庁する場合は事前に電話し、県内に駐車場がない県外事業者は資源循環課が担当します。",
+      "official_url": "https://www.pref.tokushima.lg.jp/jigyoshanokata/kurashi/recycling/5007711/",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2026年9月30日販売終了、同年10月1日廃止条例施行。購入済み証紙は2027年3月31日まで利用可",
+    "stamp_use_status": "購入済み分のみ利用可",
+    "payment_methods": "書面は電子申請サービスで事前に申し込み、完了メールの写しを添える。審査完了後に納付する。JCIPはペイジー。どちらも購入済みの徳島県収入証紙を2027年3月31日まで利用できる。",
+    "payment_source_url": "https://www.pref.tokushima.lg.jp/ippannokata/kendozukuri/kensetsu/2010080500039/",
+    "stamp_source_url": "https://www.pref.tokushima.lg.jp/ippannokata/kurashi/shohiseikatsu/7303496/",
+    "stamp_sources": [
+      {
+        "label": "徳島県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.tokushima.lg.jp/ippannokata/kendozukuri/kensetsu/2010080500039/"
+      },
+      {
+        "label": "徳島県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.tokushima.lg.jp/ippannokata/kurashi/shohiseikatsu/7303496/"
+      },
+      {
+        "label": "徳島県の建設業許可 申請の手引き",
+        "url": "https://www.pref.tokushima.lg.jp/file/attachment/1052905.pdf"
+      },
+      {
+        "label": "徳島県の公報（収入証紙の廃止条例）",
+        "url": "https://www.pref.tokushima.lg.jp/file/attachment/1018405.pdf"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "香川県",
@@ -737,7 +2310,40 @@
     "official_url": "https://www.pref.kagawa.lg.jp/dobokukanri/kensetsu/kyokadownload/yvsayz150306192702.html",
     "guidebook_url": "https://www.pref.kagawa.lg.jp/dobokukanri/kensetsu/kyokadownload/2kyokadownload.html",
     "form_url": "https://www.pref.kagawa.lg.jp/dobokukanri/kensetsu/kyokadownload/2kyokadownload.html",
-    "local_note": "紙の申請書は正本1部と副本2部を提出します。小豆島町・土庄町の提出先は小豆総合事務所です。"
+    "local_note": "紙の申請書は正本1部と副本2部を提出します。小豆島町・土庄町の提出先は小豆総合事務所です。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を管轄する土木事務所または小豆総合事務所の総務課",
+    "mail_policy": "allowed",
+    "jcip_scope": "full",
+    "copies_rule": "正本1部・副本2部",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "管轄の保健福祉事務所環境管理室または小豆総合事務所環境森林課（高松市・県外の申請者は東讃保健福祉事務所）",
+      "reservation": "contact",
+      "apply_note": "事前協議が終わってから許可を申請します。県電子申請・届出システムを使う場合も、指定の証明書原本は郵送または持参します。",
+      "official_url": "https://www.pref.kagawa.lg.jp/junkan/haikibutsu/sbpliq170523090857.html",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "active",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は香川県証紙。JCIPはネットバンキングまたは県証紙で納付。証紙は納付指示から1週間後が提出期限で、台紙に貼り、所管土木事務所等へ持参または一般書留・現金書留で送る。",
+    "payment_source_url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/009/160/kennsetugyoukyokagaiyou_r70106kaitei_r70210teisei.pdf",
+    "stamp_source_url": "https://www.pref.kagawa.lg.jp/kensei/zaisei-kansa/1016259/1016263/index.html",
+    "stamp_sources": [
+      {
+        "label": "香川県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/009/160/kennsetugyoukyokagaiyou_r70106kaitei_r70210teisei.pdf"
+      },
+      {
+        "label": "香川県の収入証紙に関する案内",
+        "url": "https://www.pref.kagawa.lg.jp/kensei/zaisei-kansa/1016259/1016263/index.html"
+      },
+      {
+        "label": "香川県の電子申請・電子納付の案内",
+        "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/009/165/kagawaken_jcip_unnyou_250226.pdf"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "愛媛県",
@@ -757,7 +2363,38 @@
     "official_url": "https://www.pref.ehime.jp/page/5884.html",
     "guidebook_url": "https://www.pref.ehime.jp/page/5884.html",
     "form_url": "https://www.pref.ehime.jp/page/5884.html",
-    "local_note": "事業税の納税証明書は、県の電子申請システムで省略を申し込めます。紙の許可申請では「申込詳細」を印刷して添えてください。"
+    "local_note": "事業税の納税証明書は、県の電子申請システムで省略を申し込めます。紙の許可申請では「申込詳細」を印刷して添えてください。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を管轄する地方局建設部または土木事務所",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "循環型社会推進課（県知事許可の申請窓口は県内6カ所の保健所）",
+      "apply_note": "県の案内に収集運搬業の申請マニュアルがあります。積み卸しが松山市内だけの場合は、松山市長の許可が必要です。",
+      "official_url": "https://www.pref.ehime.jp/page/89300.html",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "active",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は愛媛県収入証紙を正本の所定欄に貼る。JCIPはネットバンキング対応口座で納付し、使えない場合は県収入証紙で納める。ATM・コンビニ・カードは使えない。",
+    "payment_source_url": "https://www.pref.ehime.jp/uploaded/attachment/189246.pdf",
+    "stamp_source_url": "https://www.pref.ehime.jp/page/40998.html",
+    "stamp_sources": [
+      {
+        "label": "愛媛県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.ehime.jp/uploaded/attachment/189246.pdf"
+      },
+      {
+        "label": "愛媛県の収入証紙に関する案内",
+        "url": "https://www.pref.ehime.jp/page/40998.html"
+      },
+      {
+        "label": "愛媛県「申請手数料について」",
+        "url": "https://www.pref.ehime.jp/page/5843.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "高知県",
@@ -777,7 +2414,24 @@
     "official_url": "https://www.pref.kochi.lg.jp/doc/kyokatou-index/",
     "guidebook_url": "https://www.pref.kochi.lg.jp/doc/kyokatou-index/",
     "form_url": "https://www.pref.kochi.lg.jp/doc/2020090400038/",
-    "local_note": "申請書類は正本1部と副本1部を用意し、手数料分の県証紙を貼ります。本庁への持参は試行中の受付時間に合わせてください。"
+    "local_note": "申請書類は正本1部と副本1部を用意し、手数料分の県証紙を貼ります。本庁への持参は試行中の受付時間に合わせてください。",
+    "stamp_status": "scheduled",
+    "stamp_abolished_date": "2027年7月末販売終了予定、同年8月1日廃止条例施行予定、2028年3月末利用終了予定",
+    "stamp_use_status": "利用可",
+    "payment_methods": "高知県収入証紙で納付する。手引きは2028年4月以降、電子納付や収納専用窓口等へ移行すると案内している。",
+    "payment_source_url": "https://www.pref.kochi.lg.jp/doc/kyokatou-index/file_contents/file_2026934163115_1.pdf",
+    "stamp_source_url": "https://www.pref.kochi.lg.jp/doc/2026032400104/",
+    "stamp_sources": [
+      {
+        "label": "高知県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.kochi.lg.jp/doc/kyokatou-index/file_contents/file_2026934163115_1.pdf"
+      },
+      {
+        "label": "高知県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.kochi.lg.jp/doc/2026032400104/"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "福岡県",
@@ -797,7 +2451,96 @@
     "official_url": "https://www.pref.fukuoka.lg.jp/contents/kensetugyoukyokashinsei.html",
     "guidebook_url": "https://www.pref.fukuoka.lg.jp/contents/kensetugyoukyokashinsei.html",
     "form_url": "https://www.pref.fukuoka.lg.jp/contents/kensetugyoukyokashinsei.html",
-    "local_note": "福岡県の書面申請窓口は営業所所在地の管轄県土整備事務所です（福岡・那珂・北九州・久留米など）。福岡市でも区によって「福岡県土整備事務所（092-641-0168）」と「那珂県土整備事務所（092-513-5572）」に分かれるためご注意ください。"
+    "local_note": "福岡県の書面申請窓口は営業所所在地の管轄県土整備事務所です（福岡・那珂・北九州・久留米など）。福岡市でも区によって「福岡県土整備事務所（092-641-0168）」と「那珂県土整備事務所（092-513-5572）」に分かれるためご注意ください。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を管轄する各県土整備事務所",
+    "mail_policy": "partial",
+    "jcip_scope": "full",
+    "stamp_status": "active",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は福岡県領収証紙を専用台紙に貼付するか、県土整備事務所の窓口端末でカード・電子マネー・コード決済を使う。書面ではオンライン決済を使えない。JCIPは申請が「納付待」になってから、ふくおか電子申請サービスでカード、コンビニ払い、PayPayまたはPay-easyで決済。JCIPに領収証紙は使えない。",
+    "payment_source_url": "https://www.pref.fukuoka.lg.jp/contents/kkaikei-cashless.html",
+    "stamp_source_url": "https://www.pref.fukuoka.lg.jp/contents/kkaikei-cashless.html",
+    "stamp_sources": [
+      {
+        "label": "福岡県の手数料の納付方法と収入証紙の取扱い",
+        "url": "https://www.pref.fukuoka.lg.jp/contents/kkaikei-cashless.html"
+      },
+      {
+        "label": "福岡県のキャッシュレス納付の案内",
+        "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/283587.pdf"
+      },
+      {
+        "label": "福岡県「建設業許可申請等の手引き」",
+        "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/253239.pdf"
+      },
+      {
+        "label": "福岡県「建設業許可のよくあるご質問」",
+        "url": "https://www.pref.fukuoka.lg.jp/contents/oshiete2020.html"
+      },
+      {
+        "label": "福岡県「建設業許可・経営事項審査の電子申請（JCIP）のご案内」",
+        "url": "https://www.pref.fukuoka.lg.jp/contents/jcip-fukuoka.html"
+      },
+      {
+        "label": "福岡県「経営業務管理責任者及び営業所の専任技術者の常勤性確認資料の変更について」",
+        "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/236325.pdf"
+      },
+      {
+        "label": "福岡県の常勤性の確認資料",
+        "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/236324.pdf"
+      },
+      {
+        "label": "福岡県「建設業許可申請時等の営業所写真の提出について」",
+        "url": "https://www.pref.fukuoka.lg.jp/contents/eigyousho.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26",
+    "submission_detail": "主たる営業所の所在地を所管する県土整備事務所の建築指導課へ。久留米市は久留米、朝倉市は朝倉の各県土整備事務所。福岡市博多区・南区には那珂県土整備事務所の管轄区域もある。",
+    "copies_rule": "主要4事務所（福岡・久留米・北九州・飯塚）は正本1部・副本1部、その他の一般事務所は正本1部・副本2部。JCIPは県独自の様式等を別途作成し、PDFに変換して「その他添付ファイル」に登録する。",
+    "standard_processing_days": "新規・業種追加は2カ月、更新は1カ月。補正に要した日数が加算される場合がある。",
+    "fulltime_confirm_docs": "経営業務の管理責任者・営業所技術者等について、法人の既任役員や従前から雇用する従業員の例は、住民税特別徴収税額決定通知書（徴収義務者用）か健康保険・厚生年金保険被保険者標準報酬決定通知書。雇用から1年以内の従業員は雇用保険被保険者資格取得等確認通知書も該当。後期高齢者の法人役員は出勤簿・賃金台帳の写し。従来の保険証の使用は最長2025年12月1日まで。",
+    "local_unique_rules": [
+      "新規・業種追加・更新の営業所写真は提出前3カ月以内に撮影し、外観、名称の分かる入口、内部全景を異なる方向から撮った写真、応接・事務スペースなどをそろえる。",
+      "一般事務所でも事業年度終了の変更届は正本1部・副本1部でよい。",
+      "業種追加と更新を同時に申請する場合、県は更新日の2カ月前までの申請を案内している。",
+      "JCIPでは県の手引きで省略できる資料がシステム上必須なら、県の「電子申請用添付書類代替用紙」を添付する。"
+    ],
+    "deep_verified_date": "2026-12-26",
+    "deep_sources": [
+      {
+        "label": "福岡県の手数料の納付方法と収入証紙の取扱い",
+        "url": "https://www.pref.fukuoka.lg.jp/contents/kkaikei-cashless.html"
+      },
+      {
+        "label": "福岡県のキャッシュレス納付の案内",
+        "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/283587.pdf"
+      },
+      {
+        "label": "福岡県「建設業許可申請等の手引き」",
+        "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/253239.pdf"
+      },
+      {
+        "label": "福岡県「建設業許可のよくあるご質問」",
+        "url": "https://www.pref.fukuoka.lg.jp/contents/oshiete2020.html"
+      },
+      {
+        "label": "福岡県「建設業許可・経営事項審査の電子申請（JCIP）のご案内」",
+        "url": "https://www.pref.fukuoka.lg.jp/contents/jcip-fukuoka.html"
+      },
+      {
+        "label": "福岡県「経営業務管理責任者及び営業所の専任技術者の常勤性確認資料の変更について」",
+        "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/236325.pdf"
+      },
+      {
+        "label": "福岡県の常勤性の確認資料",
+        "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/236324.pdf"
+      },
+      {
+        "label": "福岡県「建設業許可申請時等の営業所写真の提出について」",
+        "url": "https://www.pref.fukuoka.lg.jp/contents/eigyousho.html"
+      }
+    ]
   },
   {
     "prefecture": "佐賀県",
@@ -817,7 +2560,48 @@
     "official_url": "https://www.pref.saga.lg.jp/kiji00324882/index.html",
     "guidebook_url": "https://www.pref.saga.lg.jp/kiji00324882/index.html",
     "form_url": "https://www.pref.saga.lg.jp/kiji00376994/index.html",
-    "local_note": "紙で提出する場合は正本1部と副本2部が必要です。更新時は、毎年の決算変更届の提出が済んでいるか確認してください。"
+    "local_note": "紙で提出する場合は正本1部と副本2部が必要です。更新時は、毎年の決算変更届の提出が済んでいるか確認してください。",
+    "routing_type": "branch",
+    "submission_routing": "本店所在地を管轄する県土木事務所管理課",
+    "mail_policy": "not_allowed",
+    "jcip_scope": "full",
+    "copies_rule": "正本1部・副本2部",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "循環型社会推進課産業廃棄物担当",
+      "reservation": "required",
+      "apply_note": "持参は電話予約制です。郵送するときは配達記録が残る方法で循環型社会推進課へ送り、許可証などの返送用レターパックを同封します。",
+      "official_url": "https://www.pref.saga.lg.jp/kiji00314166/index.html",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "active",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は佐賀県収入証紙。JCIPでは手数料納付画面の金額を県の電子収納システムに入力し、金融機関を選択して支払いに進む。",
+    "payment_source_url": "https://www.pref.saga.lg.jp/kiji00324814/index.html",
+    "stamp_source_url": "https://www.pref.saga.lg.jp/kiji00336790/index.html",
+    "stamp_sources": [
+      {
+        "label": "佐賀県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.saga.lg.jp/kiji00324814/index.html"
+      },
+      {
+        "label": "佐賀県の収入証紙に関する案内",
+        "url": "https://www.pref.saga.lg.jp/kiji00336790/index.html"
+      },
+      {
+        "label": "佐賀県の手数料条例",
+        "url": "https://denshi-shinsei.pref.saga.lg.jp/temp/%E5%88%A5%E6%B7%BB%E2%91%A3%E6%89%8B%E6%95%B0%E6%96%99.htm"
+      },
+      {
+        "label": "佐賀県の電子申請・電子納付の案内",
+        "url": "https://denshi-shinsei.pref.saga.lg.jp/ShinseiContents.aspx?StyleCode=003160"
+      },
+      {
+        "label": "佐賀県の電子申請・電子納付の案内（2）",
+        "url": "https://www.pref.saga.lg.jp/kiji00388227/3_88227_265127_up_8lm5dqc4.pdf"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "長崎県",
@@ -837,7 +2621,35 @@
     "official_url": "https://www.pref.nagasaki.lg.jp/bunrui/machidukuri/kensetsu-jari-saikutsugyo/kensetugyo/kensetsu/kensetsu-kyoka/body.html",
     "guidebook_url": "https://www.pref.nagasaki.lg.jp/bunrui/machidukuri/kensetsu-jari-saikutsugyo/kensetugyo/kensetsu/kensetsu-kyoka/body.html",
     "form_url": "https://www.pref.nagasaki.lg.jp/bunrui/machidukuri/kensetsu-jari-saikutsugyo/kensetugyo/kensetsu/kensetsu-kyoka/body.html",
-    "local_note": "紙の申請書を持参しても、その場での審査は行いません。控えの返送を希望する場合は副本と切手を貼った返信用封筒を添えてください。"
+    "local_note": "紙の申請書を持参しても、その場での審査は行いません。控えの返送を希望する場合は副本と切手を貼った返信用封筒を添えてください。",
+    "routing_type": "central",
+    "submission_routing": "県庁の監理課（全県の書面申請を受け付け）",
+    "mail_policy": "allowed",
+    "jcip_scope": "full",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "資源循環推進課または県立保健所",
+      "apply_note": "県の提出先案内に従い、持参または郵送します。長崎市・佐世保市で積替え保管を行う場合は、その市の許可も確認します。",
+      "official_url": "https://www.pref.nagasaki.lg.jp/bunrui/kurashi-kankyo/haikibutsu-recycle/sangyohaikibutsu/shinsei/body.html",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2024年12月31日廃止（販売終了）、2025年3月末利用終了",
+    "stamp_use_status": "利用終了",
+    "payment_methods": "オンライン決済、キャッシュレス決済、手数料納付書による支払いに対応。JCIPの場合はペイジーも利用できる。",
+    "payment_source_url": "https://www.pref.nagasaki.lg.jp/fs/3/2/4/4/4/_/____00_R08.08___________all_.pdf",
+    "stamp_source_url": "https://www.pref.nagasaki.jp/doc/44159.html",
+    "stamp_sources": [
+      {
+        "label": "長崎県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.nagasaki.lg.jp/fs/3/2/4/4/4/_/____00_R08.08___________all_.pdf"
+      },
+      {
+        "label": "長崎県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.nagasaki.jp/doc/44159.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "熊本県",
@@ -857,7 +2669,95 @@
     "official_url": "https://www.pref.kumamoto.jp/soshiki/98/228706.html",
     "guidebook_url": "https://www.pref.kumamoto.jp/soshiki/98/91417.html",
     "form_url": "https://www.pref.kumamoto.jp/soshiki/98/228706.html",
-    "local_note": "新規・更新・業種追加の紙申請は県庁本館11階で受け付けます。事業年度終了の変更届は、管轄する広域本部・地域振興局の土木部に提出します。"
+    "local_note": "新規・更新・業種追加の紙申請は県庁本館11階で受け付けます。事業年度終了の変更届は、管轄する広域本部・地域振興局の土木部に提出します。",
+    "routing_type": "split",
+    "submission_routing": "新規・更新・業種追加は県庁本館11階の監理課、事業年度終了の変更届は管轄の広域本部・地域振興局土木部",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "stamp_status": "active",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は熊本県収入証紙。JCIPの納付方法は手引きに明記なし（担当課へ確認）。",
+    "payment_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/305329.pdf",
+    "stamp_source_url": "https://www.pref.kumamoto.jp/soshiki/118/51646.html",
+    "stamp_sources": [
+      {
+        "label": "熊本県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.kumamoto.jp/uploaded/attachment/305329.pdf"
+      },
+      {
+        "label": "熊本県「建設業許可の申請書等について」",
+        "url": "https://www.pref.kumamoto.jp/soshiki/98/228706.html"
+      },
+      {
+        "label": "熊本県「管轄する広域本部（地域振興局）土木部」",
+        "url": "https://www.pref.kumamoto.jp/uploaded/attachment/248587.pdf"
+      },
+      {
+        "label": "熊本県「健康保険証での常勤性確認について」",
+        "url": "https://www.pref.kumamoto.jp/soshiki/98/252369.html"
+      },
+      {
+        "label": "熊本県「建設業許可申請手続きの見直しについて」",
+        "url": "https://www.pref.kumamoto.jp/soshiki/98/159020.html"
+      },
+      {
+        "label": "熊本県「建設業許可・経営事項審査電子申請システムの操作方法等について」",
+        "url": "https://www.pref.kumamoto.jp/soshiki/98/156900.html"
+      },
+      {
+        "label": "熊本県の標準処理期間",
+        "url": "https://www.pref.kumamoto.jp/uploaded/attachment/18399.pdf"
+      },
+      {
+        "label": "熊本県の収入証紙に関する案内",
+        "url": "https://www.pref.kumamoto.jp/soshiki/118/51646.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26",
+    "submission_detail": "新規・更新・業種追加等は県庁本館11階の土木部監理課建設業班。事業年度終了の変更届は所管の広域本部・地域振興局土木部（例として県央広域本部、宇城地域振興局）へ。",
+    "copies_rule": "閲覧対象・対象外に分け、それぞれ番号順に並べて正本1部・副本1部。JCIPで電子申請可。電子申請時の紙の部数は手引きに明記なし（担当課へ確認）。",
+    "standard_processing_days": "許可申請・更新とも25日（県の土木部審査基準表の表記は「25D」）。閉庁日の算入方法は手引きに明記なし（担当課へ確認）。",
+    "fulltime_confirm_docs": "経営業務の管理責任者・営業所技術者等は、健康保険・厚生年金保険被保険者標準報酬決定通知書、市県民税特別徴収税額通知書、直近3カ月の賃金台帳または出勤簿、源泉徴収簿などから1点。写し可。従来の健康保険証は2025年12月2日以降使えない。",
+    "local_unique_rules": [
+      "事業年度終了以外の変更届は県庁監理課建設業班が受け付ける。許可申請の窓口時間は平日9時～11時30分、13時～16時30分。",
+      "経営経験を工事請負契約書・請書・請求書等で裏付ける場合、年1件程度。2023年1月10日から書面・電子申請の両方に適用。",
+      "営業所写真は外観・入口・内部をそろえ、台紙の余白に自己所有・賃貸借などの使用権原を書く。"
+    ],
+    "deep_verified_date": "2026-12-26",
+    "deep_sources": [
+      {
+        "label": "熊本県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.kumamoto.jp/uploaded/attachment/305329.pdf"
+      },
+      {
+        "label": "熊本県「建設業許可の申請書等について」",
+        "url": "https://www.pref.kumamoto.jp/soshiki/98/228706.html"
+      },
+      {
+        "label": "熊本県「管轄する広域本部（地域振興局）土木部」",
+        "url": "https://www.pref.kumamoto.jp/uploaded/attachment/248587.pdf"
+      },
+      {
+        "label": "熊本県「健康保険証での常勤性確認について」",
+        "url": "https://www.pref.kumamoto.jp/soshiki/98/252369.html"
+      },
+      {
+        "label": "熊本県「建設業許可申請手続きの見直しについて」",
+        "url": "https://www.pref.kumamoto.jp/soshiki/98/159020.html"
+      },
+      {
+        "label": "熊本県「建設業許可・経営事項審査電子申請システムの操作方法等について」",
+        "url": "https://www.pref.kumamoto.jp/soshiki/98/156900.html"
+      },
+      {
+        "label": "熊本県の標準処理期間",
+        "url": "https://www.pref.kumamoto.jp/uploaded/attachment/18399.pdf"
+      },
+      {
+        "label": "熊本県の収入証紙に関する案内",
+        "url": "https://www.pref.kumamoto.jp/soshiki/118/51646.html"
+      }
+    ]
   },
   {
     "prefecture": "大分県",
@@ -877,7 +2777,36 @@
     "official_url": "https://www.pref.oita.jp/site/n-kennsetsugyou/n-kensetsugyoukyoka.html",
     "guidebook_url": "https://www.pref.oita.jp/site/n-kennsetsugyou/n-kyoka-tebiki.html",
     "form_url": "https://www.pref.oita.jp/site/n-kennsetsugyou/n-kyokashinseikaisei.html",
-    "local_note": "紙の申請書の正本はA4縦型の緑色の紙ファイルに綴じます。JCIPで申請する場合は紙の副本の提出は不要です。"
+    "local_note": "紙の申請書の正本はA4縦型の緑色の紙ファイルに綴じます。JCIPで申請する場合は紙の副本の提出は不要です。",
+    "routing_type": "branch",
+    "submission_routing": "主たる営業所を管轄する土木事務所",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "copies_rule": "正本はA4縦型の緑色の紙ファイルに綴じます。JCIPで申請する場合は紙の副本は不要です",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "循環社会推進課の所管（受付は事務所・事業場を管轄する保健所または保健部）",
+      "reservation": "required",
+      "apply_note": "持参は電話予約制です。郵送する場合は事前審査を受け、手数料は後日届く納入通知書で納めます。県外事業者は県内のいずれの保健所にも申請できます。",
+      "official_url": "https://www.pref.oita.jp/soshiki/13400/gyoukyoka2018.html",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "active",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は大分県収入証紙またはキャッシュレス納付。電子申請ではシステムから収納代行業者のサイトに進み、対応金融機関のネットバンキングで支払う。",
+    "payment_source_url": "https://www.pref.oita.jp/site/n-kennsetsugyou/n-kensetsugyoukyoka.html",
+    "stamp_source_url": "https://www.pref.oita.jp/soshiki/20100/syuunyuusyousi.html",
+    "stamp_sources": [
+      {
+        "label": "大分県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.oita.jp/site/n-kennsetsugyou/n-kensetsugyoukyoka.html"
+      },
+      {
+        "label": "大分県の収入証紙に関する案内",
+        "url": "https://www.pref.oita.jp/soshiki/20100/syuunyuusyousi.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "宮崎県",
@@ -897,7 +2826,40 @@
     "official_url": "https://www.pref.miyazaki.lg.jp/kanri/shigoto/kokyojigyo/index-04.html",
     "guidebook_url": "https://www.pref.miyazaki.lg.jp/kanri/shigoto/kokyojigyo/20230530210139.html",
     "form_url": "https://www.pref.miyazaki.lg.jp/kanri/shigoto/kokyojigyo/20160518174556.html",
-    "local_note": "電子申請で使う証紙の用紙は、本庁管理課へ持参するか書留で郵送できます。管轄の土木事務所などへ持参する方法もあります。"
+    "local_note": "電子申請で使う証紙の用紙は、本庁管理課へ持参するか書留で郵送できます。管轄の土木事務所などへ持参する方法もあります。",
+    "routing_type": "branch",
+    "submission_routing": "管轄の土木事務所または西臼杵支庁",
+    "mail_policy": "not_allowed",
+    "jcip_scope": "full",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "環境森林部循環社会推進課許可・審査担当（申請先は県内の保健所）",
+      "reservation": "contact",
+      "apply_note": "県内に事業所がある場合はその所在地の管轄保健所、県内に事業所がない新規申請者は県の一覧にあるいずれかの保健所へ事前に連絡します。対面が難しい場合は、郵送について提出先に相談します。",
+      "official_url": "https://www.pref.miyazaki.lg.jp/junkansuishin/kense/shinse-todokede/page00141.html",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "scheduled",
+    "stamp_abolished_date": "2028年12月末販売終了予定、2029年3月末利用終了予定",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は宮崎県収入証紙を別紙三に貼る。通常の新規はすべての審査が終わってから貼る。JCIPは納付指示後、証紙を指定様式に貼って管理課に持参・書留郵送するか、所管の土木事務所等に持参する。",
+    "payment_source_url": "https://www.pref.miyazaki.lg.jp/documents/77977/77977_20260729141922-1.pdf",
+    "stamp_source_url": "https://www.pref.miyazaki.lg.jp/kaikei/kense/shinse-todokede/20260225142718.html",
+    "stamp_sources": [
+      {
+        "label": "宮崎県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.miyazaki.lg.jp/documents/77977/77977_20260729141922-1.pdf"
+      },
+      {
+        "label": "宮崎県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.miyazaki.lg.jp/kaikei/kense/shinse-todokede/20260225142718.html"
+      },
+      {
+        "label": "宮崎県の電子申請・電子納付の案内",
+        "url": "https://www.pref.miyazaki.lg.jp/kanri/shigoto/kokyojigyo/20221021090436.html"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "鹿児島県",
@@ -917,7 +2879,47 @@
     "official_url": "https://www.pref.kagoshima.jp/ah01/infra/tochi-kensetu/kensetu/kyoka-sinsei-hoho.html",
     "guidebook_url": "https://www.pref.kagoshima.jp/ah01/infra/tochi-kensetu/kensetu/kyoka-sinsei-sinki.html",
     "form_url": "https://www.pref.kagoshima.jp/ah01/infra/tochi-kensetu/kensetu/kyoka-youshiki.html",
-    "local_note": "JCIPの手数料納付用紙は郵送または窓口提出が可能です。県収入証紙は2027年3月31日まで使用できます。"
+    "local_note": "JCIPの手数料納付用紙は郵送または窓口提出が可能です。県収入証紙は2027年3月31日まで使用できます。",
+    "routing_type": "central",
+    "submission_routing": "県庁の監理課建設業許可係",
+    "mail_policy": "unstated",
+    "jcip_scope": "full",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "廃棄物・リサイクル対策課（鹿児島市内・県外の事業者）、主たる事務所・事業場を管轄する地域振興局または支庁（その他）",
+      "apply_note": "申請書は持参または郵送できます。手数料をオンラインで納付する場合も、申請書類は別に郵送します。",
+      "official_url": "https://www.pref.kagoshima.jp/ad03/kurashi-kankyo/recycle/shinsei/tujou-syuun.html",
+      "verified_date": "2026-12-07"
+    },
+    "stamp_status": "abolished",
+    "stamp_abolished_date": "2026年9月30日販売終了、同年10月1日廃止条例施行。2027年3月31日経過利用終了（会計課が示す制度廃止日）",
+    "stamp_use_status": "購入済み分のみ利用可",
+    "payment_methods": "端末でキャッシュレス決済し、発行された「取引明細書」を貼る。現金は対応する受託団体窓口で扱う。購入済み証紙は2027年3月31日まで使える。JCIPでも納付指示後に証紙か取引明細書を貼り、郵送または窓口で提出する。",
+    "payment_source_url": "https://www.pref.kagoshima.jp/ah01/syousihaisi.html",
+    "stamp_source_url": "https://www.pref.kagoshima.jp/ai01/syoushi20251128.html",
+    "stamp_sources": [
+      {
+        "label": "鹿児島県「建設業許可の申請手続きについて」",
+        "url": "https://www.pref.kagoshima.jp/ah01/infra/tochi-kensetu/kensetu/kyoka-sinsei-hoho.html"
+      },
+      {
+        "label": "鹿児島県「建設業許可・経営事項審査の電子申請について」",
+        "url": "https://www.pref.kagoshima.jp/ah01/kanri/dennshi.html"
+      },
+      {
+        "label": "鹿児島県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.kagoshima.jp/ah01/syousihaisi.html"
+      },
+      {
+        "label": "鹿児島県の収入証紙の販売・利用終了に関する案内",
+        "url": "https://www.pref.kagoshima.jp/ai01/syoushi20251128.html"
+      },
+      {
+        "label": "鹿児島県の公報（収入証紙の廃止条例）",
+        "url": "https://www.pref.kagoshima.jp/ab04/kensei/jourei/kouhou/2603/documents/127349_20260326111158-1.pdf"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   },
   {
     "prefecture": "沖縄県",
@@ -937,6 +2939,44 @@
     "official_url": "https://www.pref.okinawa.lg.jp/machizukuri/kenchiku/1023167/1013358/index.html",
     "guidebook_url": "https://www.pref.okinawa.lg.jp/machizukuri/kenchiku/1023167/1013358/1013364.html",
     "form_url": "https://www.pref.okinawa.lg.jp/machizukuri/kenchiku/1023167/1013358/1026557.html",
-    "local_note": "新規は書類審査後、県から電話で面談日を連絡します（般・特新規を除く）。北部土木事務所の窓口は電話予約制です。"
+    "local_note": "新規は書類審査後、県から電話で面談日を連絡します（般・特新規を除く）。北部土木事務所の窓口は電話予約制です。",
+    "routing_type": "split",
+    "submission_routing": "新規は県庁（宮古・八重山管内は各土木事務所）、更新・業種追加は管轄の土木事務所",
+    "mail_policy": "unstated",
+    "reservation": "partial",
+    "jcip_scope": "partial",
+    "sanpai": {
+      "fee_new": "81,000円",
+      "department": "環境部環境整備課の所管（事業場の所在地などを管轄する保健所）",
+      "reservation": "contact",
+      "apply_note": "手引きで提出先を選び、来所時間を保健所と事前に調整します。県内に駐車場・事務所がない場合は、産廃または車両を積み卸しする港の管轄保健所が窓口です。",
+      "official_url": "https://www.pref.okinawa.lg.jp/kurashikankyo/gomirecycle/1004144/1022358/1004163.html",
+      "verified_date": "2026-12-07"
+    },
+    "reservation_note": "北部土木事務所の窓口は電話予約制です",
+    "stamp_status": "active",
+    "stamp_use_status": "利用可",
+    "payment_methods": "書面は沖縄県証紙を別紙三に貼る。JCIPの対象は業種追加・更新で、新規は含まれない。JCIPではペイジー、または出力した用紙に証紙を貼り書留で郵送する方法を選べる。",
+    "payment_source_url": "https://www.pref.okinawa.lg.jp/machizukuri/kenchiku/1023167/1013358/1013359.html",
+    "stamp_source_url": "https://www.pref.okinawa.lg.jp/kensei/yosan/1015186/1015187.html?mode=preview",
+    "stamp_sources": [
+      {
+        "label": "沖縄県の建設業許可 手数料の納付方法",
+        "url": "https://www.pref.okinawa.lg.jp/machizukuri/kenchiku/1023167/1013358/1013359.html"
+      },
+      {
+        "label": "沖縄県の収入証紙に関する案内",
+        "url": "https://www.pref.okinawa.lg.jp/kensei/yosan/1015186/1015187.html?mode=preview"
+      },
+      {
+        "label": "沖縄県「提出部数及び手数料」",
+        "url": "https://www.pref.okinawa.lg.jp/machizukuri/kenchiku/1023167/1013358/1013364.html"
+      },
+      {
+        "label": "沖縄県の建設業許可に関する公式案内",
+        "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/026/557/20260126_tenpushoruiichiran-shinki-koushin-tsuika.pdf"
+      }
+    ],
+    "stamp_verified_date": "2026-12-26"
   }
 ]

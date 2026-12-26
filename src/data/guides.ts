@@ -1,7 +1,38 @@
+import { phase2Guides } from './guides-phase2';
+
 export interface GuideCallout {
   type: 'info' | 'warn';
   title: string;
   lines: string[];
+}
+
+/** 記事内の比較表。セル・キャプションにも ==…== / !!…!! / **…** のインライン強調を使える（見出し行は強調なし） */
+export interface GuideTable {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+  /** 表の直下に置く注記（※から始める短文） */
+  note?: string;
+}
+
+/** 出典・法令の一次資料。文字列だけの旧形式（リンクなし）も引き続き使える */
+export interface GuideSource {
+  label: string;
+  url: string;
+}
+
+export interface GuideList {
+  title?: string;
+  ordered?: boolean;
+  items: string[];
+}
+
+export interface GuideSubsection {
+  title: string;
+  paragraphs: string[];
+  table?: GuideTable;
+  list?: GuideList;
+  callout?: GuideCallout;
 }
 
 export interface GuideSection {
@@ -9,18 +40,31 @@ export interface GuideSection {
   num: string;
   title: string;
   lead: string[];
-  table?: { headers: string[]; rows: string[][] };
+  table?: GuideTable;
   bullets?: string[];
   bulletsTitle?: string;
   bulletsOrdered?: boolean;
   embedTool?: 'permit' | 'sanpai' | 'gyoshu';
   callout?: GuideCallout;
-  subsections?: { title: string; paragraphs: string[]; list?: { title?: string; ordered?: boolean; items: string[] } }[];
+  subsections?: GuideSubsection[];
 }
+
+/** ガイド一覧の章立て（GUIDE_GROUPS の順で表示する） */
+export type GuideGroup = 'basics' | 'requirements' | 'procedure' | 'maintenance' | 'related';
+
+export const GUIDE_GROUPS: { id: GuideGroup; title: string; lead: string }[] = [
+  { id: 'basics', title: '建設業許可の基礎と費用', lead: '許可が必要な工事の線引きと、取得にかかる費用の全体像です。' },
+  { id: 'requirements', title: '許可要件の証明（経営経験・技術者・財産）', lead: '経営経験・実務経験・500万円の財産要件を書類で示す方法です。' },
+  { id: 'procedure', title: '申請手続きと必要書類', lead: '書類の集め方、電子申請（JCIP）、常勤性の確認書類をまとめています。' },
+  { id: 'maintenance', title: '許可を取った後の届出・更新・承継', lead: '決算変更届、5年ごとの更新、法人成りなど、許可を維持する手続きです。' },
+  { id: 'related', title: '関連する許可・登録（産廃・解体・電気）', lead: '建設業許可と一緒に検討することが多い許可・登録の違いです。' },
+];
 
 export interface PermitGuide {
   slug: string;
   category: string;
+  /** ガイド一覧での章 */
+  group: GuideGroup;
   title: string;
   shortTitle: string;
   description: string;
@@ -29,13 +73,19 @@ export interface PermitGuide {
   summary: string[];
   sections: GuideSection[];
   faqs: { q: string; a: string }[];
-  sources: string[];
+  sources: (string | GuideSource)[];
+  /** 関連記事として優先表示するガイドの slug（未指定なら他の全ガイド） */
+  related?: string[];
+  /** 記事末の都道府県導線を出すか（既定 true）。産廃など県別DBと関係が薄い記事は false にできる */
+  prefNavi?: boolean;
 }
 
-export const permitGuides: PermitGuide[] = [
+const baseGuides: PermitGuide[] = [
   {
     slug: 'kensetsu-cost',
     category: '建設業許可・費用',
+    group: 'basics',
+    related: ['keibi-500man-zeikomi-zairyo', 'kensetsu-koushin-kigengire', 'kessan-henkotodoke-wasure'],
     title: '建設業許可の費用相場と内訳｜法定手数料9万円・行政書士報酬・安く抑えるコツ',
     shortTitle: '建設業許可の費用相場と内訳',
     description:
@@ -180,6 +230,8 @@ export const permitGuides: PermitGuide[] = [
   {
     slug: 'kensetsu-requirements',
     category: '建設業許可・要件',
+    group: 'requirements',
+    related: ['keikan-5nen-shoumei-kakuteishinkoku', 'jitsumu-keiken-10nen-shoumei', 'zandaka-shoumeisho-500man-yukokigen'],
     title: '建設業許可の5つの要件を徹底解説｜経管・専技・500万円・社会保険の確認手順',
     shortTitle: '建設業許可の5つの要件チェック',
     description:
@@ -293,6 +345,8 @@ export const permitGuides: PermitGuide[] = [
   {
     slug: 'kensetsu-documents',
     category: '申請手続き・JCIP',
+    group: 'procedure',
+    related: ['kenkou-hokensho-haishi-joukin', 'kensetsu-koushin-kigengire', 'kensetsu-requirements'],
     title: '建設業許可の必要書類一覧と電子申請（JCIP）の進め方｜GビズIDから提出まで',
     shortTitle: '必要書類一覧とJCIP電子申請の手順',
     description:
@@ -302,7 +356,7 @@ export const permitGuides: PermitGuide[] = [
     summary: [
       '建設業許可の書類は「申請書一式（法定様式）」「公的証明書（役所・法務局取得）」「要件の裏付け資料（契約書・通帳・資格証等）」の3種類に分かれます。',
       '全国多くの都道府県で国土交通省の電子申請システム「JCIP」が導入されており、==来庁不要で24時間申請==できます。',
-      'JCIP利用にはデジタル庁の「GビズIDプライム」が必須で、!!発行に2〜3週間かかることがある!!ため最優先で申し込むのが鉄則です。',
+      'JCIP利用にはデジタル庁の「GビズIDプライム」が必須で、!!書類郵送で申請すると発行まで最大1カ月かかる!!ため、マイナンバーカードを使うオンライン申請（最短即日）で早めに取得するのが鉄則です。',
     ],
     sections: [
       {
@@ -342,10 +396,10 @@ export const permitGuides: PermitGuide[] = [
         ],
         subsections: [
           {
-            title: 'STEP 1：GビズIDプライムを取得する（所要2〜3週間）',
+            title: 'STEP 1：GビズIDプライムを取得する（郵送申請は最大1カ月）',
             paragraphs: [
               'JCIPへログインするには、デジタル庁が提供する「GビズIDプライム」アカウントが必須です。',
-              'マイナンバーカードによるオンライン申請なら最短即日発行できるケースもありますが、書類郵送の場合は2〜3週間かかるため最優先で手続きしましょう。',
+              'GビズIDの公式FAQによると、マイナンバーカードを使うオンライン申請なら最短即日、書類郵送なら書類の到着後最大1カ月以内で発行されるので、最優先で手続きしましょう。',
             ],
           },
           {
@@ -404,6 +458,8 @@ export const permitGuides: PermitGuide[] = [
   {
     slug: 'sanpai-cost',
     category: '産廃収集運搬業許可',
+    group: 'related',
+    related: ['kaitai-touroku-kensetsu-kyoka', 'keibi-500man-zeikomi-zairyo', 'kensetsu-cost'],
     title: '産廃収集運搬業許可の費用と要件｜複数県申請のルール・講習会・経理的基礎を解説',
     shortTitle: '産廃収集運搬業許可の費用と複数県ルール',
     description:
@@ -511,6 +567,9 @@ export const permitGuides: PermitGuide[] = [
     ],
   },
 ];
+
+/** 全ガイド（初期4本＋2026-12-26追加の10本） */
+export const permitGuides: PermitGuide[] = [...baseGuides, ...phase2Guides];
 
 export function getGuideBySlug(slug: string): PermitGuide | undefined {
   return permitGuides.find((g) => g.slug === slug);

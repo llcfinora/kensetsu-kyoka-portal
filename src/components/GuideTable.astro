@@ -1,0 +1,47 @@
+---
+// ガイド記事の比較表。キャプション・セル・注記はインライン強調（==/!!/**）を展開し、見出し行は記法を取り除いて表示する。
+import type { GuideTable } from '../data/guides';
+import { renderInlineMarkup, stripInlineMarkup } from '../lib/inline-markup';
+
+interface Props {
+  table: GuideTable;
+}
+
+const { table } = Astro.props;
+---
+<figure class="gtbl">
+  <div class="gtbl-scroll" tabindex="0" role="region" aria-label={table.caption ? stripInlineMarkup(table.caption) : '比較表'}>
+    <table>
+      {table.caption && <caption set:html={renderInlineMarkup(table.caption)} />}
+      <thead>
+        <tr>{table.headers.map((h) => <th scope="col">{stripInlineMarkup(h)}</th>)}</tr>
+      </thead>
+      <tbody>
+        {table.rows.map((r) => (
+          <tr>
+            {r.map((c, i) =>
+              i === 0 ? <th scope="row" set:html={renderInlineMarkup(c)} /> : <td set:html={renderInlineMarkup(c)} />
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {table.note && <figcaption class="gtbl-note" set:html={renderInlineMarkup(table.note)} />}
+</figure>
+
+<style>
+  /* 表は外枠・縦罫線なし：ヘッダー塗り #EFEFEF ＋ 行間の横線のみ。列が多い表は表だけ横スクロール（ページは溢れさせない） */
+  .gtbl { margin: 20px 0 24px; min-width: 0; }
+  .gtbl-scroll { overflow-x: auto; border-radius: var(--r-md); }
+  .gtbl-scroll:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  table { width: 100%; border-collapse: collapse; min-width: 480px; }
+  caption { caption-side: top; text-align: left; padding: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.6; }
+  thead th { background: var(--surface-sunken); color: var(--ink); text-align: left; padding: 12px 14px; font-size: 14px; font-weight: 800; white-space: nowrap; }
+  thead th:first-child { border-radius: var(--r-md) 0 0 var(--r-md); }
+  thead th:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; }
+  tbody th, tbody td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 15px; line-height: 1.7; }
+  tbody th { font-weight: 700; }
+  tbody tr > :first-child { min-width: 6em; }
+  .gtbl-note { margin-top: 8px; font-size: 14px; color: var(--sub); line-height: 1.7; }
+</style>

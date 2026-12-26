@@ -1,0 +1,492 @@
+---
+// 静的ルート /kensetsu/hikaku-tesuryo/ は動的ルート [pref_slug].astro より優先される。
+// 47都道府県すべてを載せるが、県ページへのリンクは公開中の県だけに張る（岩手・高知は県名＋公式資料リンクのみ）。
+import Layout from '../../layouts/Layout.astro';
+import {
+  REGION_ORDER,
+  STAMP_ORDER,
+  STAMP_SHORT,
+  allPrefectures,
+  publishedPrefectures,
+  splitSentences,
+  trimEnd,
+  type PermitPrefecture,
+  type StampStatus,
+} from '../../lib/prefectures';
+import { SITE } from '../../lib/site';
+
+const regionIndex = (r: string) => REGION_ORDER.indexOf(r as (typeof REGION_ORDER)[number]);
+const prefs = allPrefectures
+  .filter((p) => p.stamp_status)
+  .map((p, i) => ({ p, i }))
+  .sort((a, b) => regionIndex(a.p.region) - regionIndex(b.p.region) || a.i - b.i)
+  .map(({ p }) => p);
+const total = prefs.length;
+const publishedSlugs = new Set(publishedPrefectures.map((p) => p.pref_slug));
+const bySlug = new Map(prefs.map((p) => [p.pref_slug, p]));
+const latestVerified = prefs.map((p) => p.stamp_verified_date ?? '').sort().at(-1) ?? '';
+
+const byStatus = (st: StampStatus) => prefs.filter((p) => p.stamp_status === st);
+const counts: Record<StampStatus, number> = {
+  abolished: byStatus('abolished').length,
+  scheduled: byStatus('scheduled').length,
+  active: byStatus('active').length,
+};
+const nameList = (list: PermitPrefecture[]) => list.map((p) => p.prefecture).join('・');
+const pick = (slugs: string[]) => slugs.map((s) => bySlug.get(s)).filter((p): p is PermitPrefecture => Boolean(p));
+const draftNames = nameList(prefs.filter((p) => !publishedSlugs.has(p.pref_slug)));
+const purchasedOnly = prefs.filter((p) => p.stamp_use_status === '購入済み分のみ利用可');
+
+// 4つの納め方ごとの代表例（各県の公式案内にある納付方法の記載から）
+const METHODS = [
+  {
+    id: 'shoshi',
+    title: '1. 収入証紙を買って申請書に貼る',
+    lead: `証紙を継続している${counts.active}道県と、廃止の移行期間中の${counts.scheduled}県では、県の収入証紙を買って申請書の所定欄や専用の台紙に貼る方法が使えます。`,
+    note: '電子申請（JCIP）でも、証紙を貼った用紙を持参・郵送して納められる県があります。',
+    examples: [
+      { slug: 'gunma', text: 'JCIPは納付連絡の後にペイジーか県証紙を選び、証紙は専用台紙に貼って簡易書留で郵送します。' },
+      { slug: 'nagano', text: 'JCIPはPay-easyのインターネットバンキングか、県収入証紙を専用台紙に貼って郵送します。' },
+      { slug: 'aichi', text: 'JCIPで証紙を選ぶ場合は専用台紙に貼って管轄窓口へ持参し、郵送はできません。' },
+      { slug: 'kagawa', text: 'JCIPで証紙を使う場合は、納付指示から1週間後が台紙の提出期限です。' },
+      { slug: 'fukushima', text: 'JCIPはペイジーで納め、証紙は使えません。' },
+      { slug: 'mie', text: 'JCIPはネットバンキングによるペイジーだけで、ATMと証紙は使えません。' },
+    ],
+  },
+  {
+    id: 'pos',
+    title: '2. 窓口のPOSレジ・キャッシュレス決済で払う',
+    lead: '証紙を廃止した都道府県の多くは、窓口のPOSレジや決済端末でカード・電子マネー・コード決済（現金に対応する窓口もある）を使い、発行されたレシートや納付済証を申請書に貼る方式です。',
+    note: '証紙を継続している県でも、窓口でキャッシュレス決済を選べるところがあります。',
+    examples: [
+      { slug: 'tochigi', text: '土木事務所などのPOSレジでキャッシュレス決済し、申請書用のレシートを貼ります。' },
+      { slug: 'osaka', text: 'POS納付用の連絡票を使い、咲洲庁舎などの窓口で現金かカード・電子マネー・スマートフォン決済で払います。' },
+      { slug: 'shiga', text: '窓口は原則キャッシュレスで、やむを得ず現金で払う場合は監理課の指示で券売機を使います。' },
+      { slug: 'kagoshima', text: '端末でキャッシュレス決済し、発行された「取引明細書」を貼ります。' },
+      { slug: 'fukuoka', text: '証紙を継続しつつ、県土整備事務所の窓口端末でカード・電子マネー・コード決済も使えます。' },
+    ],
+  },
+  {
+    id: 'nofusho',
+    title: '3. 納付書・納入通知書や県の電子申請サービスで先に払う',
+    lead: '窓口で受け取った納付書で金融機関やコンビニに払う方法や、県の電子申請サービスで先に納付を申し込む方法を用意している都道府県もあります。',
+    note: '納付書の対象になる手続きや、支払いの順番（審査の前か後か）は県ごとに違います。',
+    examples: [
+      { slug: 'tokyo', text: '郵送対象の更新・業種追加は、都の案内の後に現金書留か、条件を満たす場合はペイジー対応の納入通知書で払います（コンビニは不可）。' },
+      { slug: 'kyoto', text: 'Web事前登録のコンビニ納付は現金払いで、新規9万円・更新5万円を単独で納めると各550円の取扱手数料がかかります。' },
+      { slug: 'chiba', text: '2026年11月9日から、書面申請でも「ちば電子申請サービス」でペイジー・カード・PayPayなどで納付できます。' },
+      { slug: 'yamagata', text: '「やまがたe申請」で納付を申し込み、カード・コード決済で後から払います。' },
+      { slug: 'tokushima', text: '書面申請は電子申請サービスで事前に申し込み、審査完了後に納付します。' },
+    ],
+  },
+  {
+    id: 'jcip',
+    title: '4. 電子申請（JCIP）でペイジーなどの電子納付',
+    lead: 'JCIPで申請した場合は、納付の指示が出た後にペイジー（インターネットバンキング）などで納める県が多くあります。鳥取県や鹿児島県のように、JCIPでもレシートや取引明細書を貼った用紙を別に提出する県もあります。',
+    note: '納付指示が出るまで支払えず、納付が確認されてから審査が始まる県もあるため、期限が迫った申請は余裕を持って手続きしてください。',
+    examples: [
+      { slug: 'ibaraki', text: 'JCIP申請は「いばらき電子申請・届出サービス」での電子納付に限られ、手数料は新規89,990円・更新49,990円です。' },
+      { slug: 'saitama', text: 'JCIPはインターネットバンキングでのペイジーに限られます。' },
+      { slug: 'hyogo', text: '電子申請は兵庫県電子納付システムで納め、電子納付番号を所管の土木事務所に知らせます。' },
+      { slug: 'okinawa', text: 'JCIPの対象は業種追加・更新で、ペイジーか、出力した用紙に証紙を貼って書留で郵送する方法を選べます。' },
+    ],
+  },
+].map((m) => ({ ...m, examples: m.examples.filter((e) => bySlug.has(e.slug)) }));
+
+const statusChip = (st: StampStatus) => (st === 'abolished' ? 'chip-ok' : st === 'scheduled' ? 'chip-mid' : 'chip-plain');
+const SHIGA_FEE_URL = 'https://www.pref.shiga.lg.jp/ha00/7271.html';
+
+const title = '建設業許可の手数料9万円の納め方｜47都道府県の収入証紙廃止・キャッシュレス・電子納付一覧';
+const h1 = '建設業許可の手数料の納め方 47都道府県の収入証紙廃止・キャッシュレス・電子納付一覧';
+const description = `建設業許可（知事許可）の手数料（新規9万円・更新5万円）の納め方を47都道府県で比較。収入証紙は廃止済み${counts.abolished}・移行予定${counts.scheduled}・継続${counts.active}で、窓口のキャッシュレス決済、納付書、JCIPの電子納付、購入済み証紙の期限まで公式案内から整理しました。`;
+
+const faqs = [
+  {
+    q: '建設業許可の手数料で収入証紙を廃止した都道府県はどこですか？',
+    a: `2026年12月26日時点で、${nameList(byStatus('abolished'))}の${counts.abolished}都府県が収入証紙を廃止しています。${purchasedOnly.length > 0 ? `このうち${nameList(purchasedOnly)}は、購入済みの証紙を2027年3月31日まで使えます。` : ''}`,
+  },
+  {
+    q: '収入証紙を廃止する予定の都道府県はどこですか？',
+    a: `${nameList(byStatus('scheduled'))}の${counts.scheduled}県が廃止の時期を示しています。秋田県は方針の段階で、正式な決定は県議会の議決後とされています。廃止までは証紙も使えますが、時期は県ごとに違うため一覧で確認してください。`,
+  },
+  {
+    q: '収入証紙を引き続き使える都道府県はどこですか？',
+    a: `${nameList(byStatus('active'))}の${counts.active}道県は、2026年12月時点で廃止日を示していません。ただし証紙のほかに窓口のキャッシュレス決済や電子納付を選べる県もあります。`,
+  },
+  {
+    q: '建設業許可が不許可になったり申請を取り下げたりしたら、手数料は戻りますか？',
+    a: '滋賀県は、申請を取り下げた場合も、許可されなかった場合も、申請手数料は還付できないと案内しています。ほかの都道府県でも申請前に要件を満たしているかを確かめ、手数料を無駄にしないようにしてください。',
+  },
+  {
+    q: 'JCIPで申請したときの手数料はどうやって払いますか？',
+    a: '多くの県では、JCIPで納付の指示が出た後にペイジー（インターネットバンキング）などで納めます。群馬県・長野県・愛知県のようにJCIPでも証紙を貼った台紙で納められる県や、茨城県のように電子納付の手数料が新規89,990円・更新49,990円になる県もあります。',
+  },
+  {
+    q: '使い切れなかった収入証紙はどうなりますか？',
+    a: '販売終了の後も購入済みの証紙を一定期間使える県があり、群馬県や愛知県は利用の終了とは別に買戻し（還付）の期限を示しています。期限は県の会計課の案内で確認してください。',
+  },
+];
+
+const faqData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const breadcrumbData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: '建設業許可の手数料の納め方 都道府県比較', item: `${SITE.url}/kensetsu/hikaku-tesuryo/` },
+  ],
+};
+
+const tiles = [
+  { label: '証紙を廃止済み', value: counts.abolished },
+  { label: '廃止へ移行中', value: counts.scheduled },
+  { label: '証紙を継続', value: counts.active },
+  { label: '公式案内を調査', value: total },
+];
+
+/** 1県の根拠リンク（納付方法と収入証紙が同じページなら1本にまとめる） */
+const evidence = (p: PermitPrefecture) => {
+  const list: { label: string; url: string }[] = [];
+  if (p.payment_source_url) list.push({ label: p.payment_source_url === p.stamp_source_url ? '納付方法・証紙の案内を開く' : '納付方法を開く', url: p.payment_source_url });
+  if (p.stamp_source_url && p.stamp_source_url !== p.payment_source_url) list.push({ label: '証紙の案内を開く', url: p.stamp_source_url });
+  return list;
+};
+---
+<Layout title={title} description={description}>
+  <main>
+    <div class="hero-band hub-hero">
+      <div class="frame">
+        <nav class="crumbs" aria-label="パンくずリスト">
+          <a href="/">ホーム</a><span>/</span><a href="/#prefectures">都道府県窓口</a><span>/</span><strong>手数料の納め方の比較</strong>
+        </nav>
+        <div class="hub-hero-row">
+          <h1>{h1}</h1>
+          <span class="hero-badge">公式HP確認：{latestVerified}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame hub-body">
+      <div class="elevated-card hub-answer">
+        <dl class="hub-tiles">
+          {tiles.map((t) => (
+            <div>
+              <dt>{t.label}</dt>
+              <dd><strong>{t.value}</strong><span>／{total}</span></dd>
+            </div>
+          ))}
+        </dl>
+        <p class="hub-answer-lead">
+          建設業許可（知事許可）の手数料は新規9万円・更新5万円で全国同じですが、納め方は都道府県ごとに違います。
+        </p>
+        <p class="hub-answer-lead">
+          {total}都道府県のうち{counts.abolished}都府県は収入証紙を廃止済みで、{counts.scheduled}県が廃止に向けた移行期間中、{counts.active}道県は証紙を引き続き使います。
+        </p>
+        <a class="action primary" href="#ichiran">都道府県別の一覧表を見る ↓</a>
+      </div>
+
+      <section class="soft-card hub-sec" id="houhou">
+        <h2>建設業許可の手数料を納める4つの方法と、県ごとの違い</h2>
+        <p class="sec-lead">
+          公式案内を比べると、手数料の納め方は「証紙を貼る」「窓口で払う」「納付書や県の電子申請サービスで先に払う」「JCIPで電子納付する」の4つに分かれます。
+        </p>
+        <p>どの方法が使えるかは、書面で出すかJCIPで出すかでも変わります。</p>
+        {METHODS.map((m) => (
+          <div class="method" id={`houhou-${m.id}`}>
+            <h3>{m.title}</h3>
+            <p>{m.lead}</p>
+            <p>{m.note}</p>
+            {m.examples.length > 0 && (
+              <ul class="fact-list">
+                {m.examples.map((e) => {
+                  const p = bySlug.get(e.slug)!;
+                  return (
+                    <li>
+                      {publishedSlugs.has(p.pref_slug) ? <a href={`/kensetsu/${p.pref_slug}/`}>{p.prefecture}</a> : <span class="pref-plain">{p.prefecture}</span>}：{e.text}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        ))}
+      </section>
+
+      <section class="soft-card hub-sec" id="chui">
+        <h2>購入済みの証紙・払い戻し・不許可のときの注意点</h2>
+        <p class="sec-lead">手数料の納め方が切り替わる時期は、手元の証紙の使い道と、払った手数料の扱いに注意が必要です。</p>
+
+        <h3>購入済みの証紙は「利用終了日」まで使える</h3>
+        <p>
+          販売を終えた後も、購入済みの証紙を一定期間使える県があります。
+        </p>
+        {purchasedOnly.length > 0 && (
+          <p>{nameList(purchasedOnly)}は、販売終了後も購入済みの証紙を2027年3月31日まで使えると案内しています。</p>
+        )}
+        <p>
+          群馬県や愛知県のように、利用の終了とは別に買戻し（還付）の期限を示している県もあるため、使い切れない証紙は県の会計課の案内で期限を確かめてください。
+        </p>
+
+        <h3>不許可・取下げでも手数料は戻らない</h3>
+        <p>
+          滋賀県は<a href={SHIGA_FEE_URL} target="_blank" rel="noopener">建設業許可申請の案内 ↗</a>で、申請を取り下げた場合も、許可されなかった場合も、申請手数料は還付できないとしています。
+        </p>
+        <p>9万円を無駄にしないよう、経営経験や営業所技術者の要件は申請前に確かめておきましょう。</p>
+
+        <h3>証紙を貼るタイミングや貼り方に指定がある</h3>
+        <ul class="fact-list">
+          {pick(['fukushima', 'aichi', 'miyazaki']).map((p) => (
+            <li>
+              <a href={`/kensetsu/${p.pref_slug}/`}>{p.prefecture}</a>：{p.pref_slug === 'fukushima' ? '証紙は正式申請のときに正本へ貼ります。' : p.pref_slug === 'aichi' ? '仮受付のときは証紙を貼らず、本受付のときに管轄窓口で納めます。' : '通常の新規申請は、すべての審査が終わってから証紙を貼ります。'}
+            </li>
+          ))}
+          {pick(['gunma', 'nara']).length > 0 && (
+            <li>{nameList(pick(['gunma', 'nara']))}：貼った証紙に消印を押さないよう案内しています。</li>
+          )}
+        </ul>
+      </section>
+
+      <section class="soft-card hub-sec" id="ichiran">
+        <h2>都道府県別 建設業許可手数料の納付方法と収入証紙の廃止状況一覧</h2>
+        <p class="sec-lead">収入証紙の状況と地域で絞り込めます。都道府県名を押すと、窓口・総額の早見表・ローカルルールをまとめた各県のページへ移動します。</p>
+
+        <div class="filters" data-fee-filters hidden>
+          <div class="f-group" role="group" aria-label="収入証紙の状況で絞り込む">
+            <button type="button" class="f-chip" data-status="" aria-pressed="true">すべて（{total}）</button>
+            {STAMP_ORDER.map((st) => (
+              <button type="button" class="f-chip" data-status={st} aria-pressed="false">{STAMP_SHORT[st]}（{counts[st]}）</button>
+            ))}
+          </div>
+          <div class="f-row">
+            <label class="f-select">
+              <span>地域</span>
+              <select data-region-filter>
+                <option value="">すべての地域</option>
+                {REGION_ORDER.map((r) => <option value={r}>{r}</option>)}
+              </select>
+            </label>
+            <p class="f-count" aria-live="polite"><strong data-fee-count>{total}</strong>都道府県を表示中</p>
+          </div>
+        </div>
+
+        <table class="hub-table fee-table">
+          <caption class="sr-only">都道府県別の建設業許可 手数料の納付方法と収入証紙の廃止状況</caption>
+          <thead>
+            <tr>
+              <th scope="col">都道府県</th>
+              <th scope="col">収入証紙</th>
+              <th scope="col">手数料の納付方法</th>
+              <th scope="col">公式案内</th>
+            </tr>
+          </thead>
+          <tbody>
+            {prefs.map((p) => {
+              const st = p.stamp_status!;
+              const isPublished = publishedSlugs.has(p.pref_slug);
+              return (
+                <tr data-region={p.region} data-status={st}>
+                  <th scope="row">
+                    {isPublished ? <a class="pref-name" href={`/kensetsu/${p.pref_slug}/`}>{p.prefecture}</a> : <span class="pref-name is-plain">{p.prefecture}</span>}
+                    <span class="sub">{p.region}</span>
+                  </th>
+                  <td data-label="収入証紙">
+                    <span class={`chip ${statusChip(st)}`}>{STAMP_SHORT[st]}</span>
+                    {p.stamp_use_status && <span class="cell-strong">{p.stamp_use_status}</span>}
+                    {p.stamp_abolished_date && <span class="cell-note">{trimEnd(p.stamp_abolished_date)}</span>}
+                  </td>
+                  <td data-label="手数料の納付方法">
+                    {splitSentences(p.payment_methods).map((line) => <span class="cell-note">{line}</span>)}
+                  </td>
+                  <td data-label="公式案内">
+                    <div class="ev-links">
+                      {evidence(p).map((e) => (
+                        <a class="doc-link" href={e.url} target="_blank" rel="noopener" aria-label={`${p.prefecture}の${e.label.replace('を開く', '')}（新しいタブ）`}>{e.label} ↗</a>
+                      ))}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p class="f-empty" data-fee-empty hidden>条件に合う都道府県はありません。絞り込みを解除してください。</p>
+        {draftNames && (
+          <p class="hub-foot-note">
+            {draftNames}は県別ページを準備中のため、表の「公式案内」から各県の案内を開いてください。
+          </p>
+        )}
+      </section>
+
+      <section class="soft-card hub-sec hub-next">
+        <h2>納め方を確認したら、総額と申請の段取りを決める</h2>
+        <div class="next-grid">
+          <a href="/kensetsu/hikaku-jcip/" class="next-card">
+            <strong>電子申請（JCIP）・郵送・窓口予約の比較</strong>
+            <span>郵送できる県、予約が要る県、書面の提出先</span>
+          </a>
+          <a href="/guides/kensetsu-cost/" class="next-card">
+            <strong>建設業許可の費用相場と内訳</strong>
+            <span>法定手数料と行政書士報酬の相場表</span>
+          </a>
+          <a href="/guides/kensetsu-koushin-kigengire/" class="next-card">
+            <strong>建設業許可の更新期限と失効時の対処</strong>
+            <span>満了日の30日前を過ぎたときの動き方</span>
+          </a>
+          <a href="/#simulator" class="next-card">
+            <strong>報酬込み総額の30秒診断</strong>
+            <span>許可区分と申請の種類から総額を試算</span>
+          </a>
+        </div>
+        <div class="hub-cta">
+          <a class="cta-btn" href="/contact/?menu=new-governor">手数料の納付まで行政書士に任せる相談をする</a>
+          <p>※PRを含みます。</p>
+        </div>
+      </section>
+
+      <section class="soft-card hub-sec hub-faq">
+        <h2>建設業許可の手数料と収入証紙でよくある質問</h2>
+        <dl>
+          {faqs.map((f) => (
+            <div><dt>Q. {f.q}</dt><dd>A. {f.a}</dd></div>
+          ))}
+        </dl>
+      </section>
+
+      <p class="hub-source">
+        一覧は各都道府県の建設業許可の案内・手引きと、収入証紙の販売・利用終了に関する公式案内を{latestVerified}に確認した内容です。納付方法は年度の途中でも変わることがあるため、申請前に各都道府県の最新の案内をご確認ください。
+      </p>
+    </div>
+
+    <script type="application/ld+json" set:html={JSON.stringify(faqData).replace(/</g, '\\u003c')} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData).replace(/</g, '\\u003c')} />
+  </main>
+</Layout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-fee-filters]');
+  if (root) {
+    root.hidden = false;
+    const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('.fee-table tbody tr'));
+    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-status]'));
+    const regionSel = root.querySelector<HTMLSelectElement>('[data-region-filter]')!;
+    const countEl = root.querySelector<HTMLElement>('[data-fee-count]')!;
+    const emptyEl = document.querySelector<HTMLElement>('[data-fee-empty]')!;
+    let status = '';
+    const apply = () => {
+      let shown = 0;
+      for (const tr of rows) {
+        const ok = (!status || tr.dataset.status === status) && (!regionSel.value || tr.dataset.region === regionSel.value);
+        tr.hidden = !ok;
+        if (ok) shown++;
+      }
+      countEl.textContent = String(shown);
+      emptyEl.hidden = shown > 0;
+    };
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        status = chip.dataset.status ?? '';
+        for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+        apply();
+      });
+    }
+    regionSel.addEventListener('change', apply);
+  }
+</script>
+
+<style>
+  .hub-hero { padding: 24px 0 72px; }
+  .hub-hero-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .hub-hero h1 { margin: 0; font-size: clamp(21px, 3vw, 30px); font-weight: 800; line-height: 1.4; max-width: 860px; }
+  .hub-body { margin-top: -48px; padding-bottom: var(--section-gap); display: grid; gap: var(--card-gap); }
+  .hub-answer, .hub-sec { padding: var(--card-pad); min-width: 0; }
+  .hub-tiles { margin: 0 0 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .hub-tiles > div { padding: 16px; border-radius: var(--r-md); background: var(--surface-sunken); }
+  .hub-tiles dt { font-size: 14px; font-weight: 700; color: var(--sub); line-height: 1.5; }
+  .hub-tiles dd { margin: 4px 0 0; display: flex; align-items: baseline; gap: 2px; }
+  .hub-tiles dd strong { font-size: clamp(28px, 4vw, 34px); font-weight: 900; color: var(--brand); line-height: 1.1; }
+  .hub-tiles dd span { font-size: 15px; font-weight: 700; color: var(--sub); }
+  .hub-answer-lead { margin: 0 0 12px; font-size: 16px; font-weight: 600; line-height: 1.8; }
+  .hub-answer .action { margin-top: 4px; }
+
+  .hub-sec { scroll-margin-top: 16px; }
+  .hub-sec h2 { margin: 0 0 16px; font-size: 20px; font-weight: 800; line-height: 1.5; }
+  .hub-sec h3 { margin: 32px 0 12px; font-size: 17px; font-weight: 800; line-height: 1.5; }
+  .hub-sec p { margin: 0 0 12px; font-size: 16px; line-height: 1.8; }
+  .hub-sec p a, .fact-list a { color: var(--brand); font-weight: 700; text-underline-offset: 3px; }
+  .sec-lead { margin-bottom: 8px !important; }
+  .method { scroll-margin-top: 16px; }
+  .fact-list { margin: 0 0 12px; padding: 16px 20px 16px 36px; border-radius: var(--r-md); background: var(--surface-sunken); display: grid; gap: 8px; }
+  .fact-list li { font-size: 15px; line-height: 1.8; }
+  .pref-plain { font-weight: 700; }
+
+  .filters { margin: 20px 0 16px; display: grid; gap: 12px; }
+  .f-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .f-chip { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line-control); border-radius: var(--r-md); background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .f-chip[aria-pressed='true'] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .f-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .f-select { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--sub); }
+  .f-select select { min-height: 44px; padding: 6px 12px; border: 1px solid var(--line-control); border-radius: var(--r-md); background: #fff; color: var(--ink); font: inherit; font-size: 15px; }
+  .f-count { margin: 0 !important; font-size: 14px !important; color: var(--sub); }
+  .f-count strong { font-size: 16px; color: var(--ink); }
+  .f-empty, .hub-foot-note { margin-top: 16px !important; font-size: 14px !important; color: var(--sub); }
+
+  /* 表は外枠・縦罫線なし：ヘッダー塗り #EFEFEF ＋ 行間の横線のみ */
+  .hub-table { width: 100%; border-collapse: collapse; }
+  .hub-table thead th { background: var(--surface-sunken); padding: 12px; font-size: 14px; font-weight: 800; text-align: left; white-space: nowrap; }
+  .hub-table thead th:first-child { border-radius: var(--r-md) 0 0 var(--r-md); }
+  .hub-table thead th:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; }
+  .hub-table tbody th, .hub-table tbody td { padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 14px; line-height: 1.7; }
+  .hub-table tbody th { width: 120px; }
+  .fee-table td[data-label='収入証紙'] { width: 210px; }
+  .pref-name { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand); font-size: 16px; font-weight: 800; text-underline-offset: 3px; }
+  .pref-name.is-plain { color: var(--ink); }
+  .sub { display: block; font-size: 14px; font-weight: 400; color: var(--sub); }
+  .chip { display: inline-block; margin-bottom: 4px; padding: 2px 8px; border-radius: var(--r-sm); font-size: 14px; font-weight: 800; line-height: 1.6; }
+  .chip-ok { background: #DCFCE7; color: #14532D; }
+  .chip-mid { background: #FEF3C7; color: #78350F; }
+  .chip-plain { background: var(--surface-sunken); color: var(--ink); }
+  .cell-strong { display: block; font-weight: 700; }
+  .cell-note { display: block; color: var(--ink); }
+  .cell-note + .cell-note { margin-top: 4px; }
+  .ev-links { display: grid; gap: 8px; justify-items: start; }
+  .doc-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 12px; border-radius: var(--r-md); background: var(--brand-soft); color: var(--brand); font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap; }
+  .doc-link:hover { background: var(--brand); color: #fff; }
+
+  .next-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; }
+  .next-card { display: grid; gap: 4px; padding: 16px 20px; border-radius: var(--r-md); background: var(--surface-sunken); color: var(--ink); text-decoration: none; }
+  .next-card strong { color: var(--brand); font-size: 16px; font-weight: 800; }
+  .next-card span { font-size: 14px; color: var(--sub); line-height: 1.7; }
+  .next-card:hover { background: var(--brand-soft); }
+  .hub-cta { margin-top: 24px; display: grid; gap: 8px; justify-items: start; }
+  .hub-cta p { margin: 0; font-size: 14px; color: var(--sub); }
+
+  .hub-faq dl { margin: 0; }
+  .hub-faq dl > div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .hub-faq dl > div:first-child { padding-top: 0; }
+  .hub-faq dl > div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .hub-faq dt { font-weight: 800; margin-bottom: 8px; }
+  .hub-faq dd { margin: 0; color: var(--sub); line-height: 1.8; }
+  .hub-source { margin: 0; font-size: 14px; color: var(--sub); line-height: 1.8; }
+
+  @media (min-width: 760px) {
+    .hub-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  /* 狭い幅では1県＝1枚のカードに組み替える（横スクロールさせない） */
+  @media (max-width: 899px) {
+    .hub-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .hub-table, .hub-table tbody, .hub-table tr, .hub-table th, .hub-table td { display: block; width: 100% !important; }
+    .hub-table tbody tr { margin-bottom: 12px; padding: 12px 16px 16px; border-radius: var(--r-md); background: var(--surface-sunken); }
+    .hub-table tbody tr[hidden] { display: none; }
+    .hub-table tbody th, .hub-table tbody td { padding: 8px 0; border-bottom: 0; }
+    .hub-table tbody th { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding-top: 0; }
+    .hub-table tbody td { border-top: 1px solid var(--line); }
+    .hub-table tbody td::before { content: attr(data-label); display: block; margin-bottom: 4px; font-size: 14px; font-weight: 800; color: var(--sub); }
+    .sub { display: inline; }
+    .chip-plain { background: #fff; }
+    .doc-link { white-space: normal; }
+  }
+</style>

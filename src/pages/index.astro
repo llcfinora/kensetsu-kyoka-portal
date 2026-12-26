@@ -8,6 +8,16 @@ import { stripInlineMarkup } from '../lib/inline-markup';
 import { SITE } from '../lib/site';
 
 const quickPrefs = publishedPrefectures.slice(0, 6);
+// トップに出す注目ガイド（費用・要件・書類の基本3本＋検索の多い実務トラブル3本）。残りは /guides/ の章立て一覧へ
+const FEATURED_GUIDE_SLUGS = [
+  'kensetsu-cost',
+  'kensetsu-requirements',
+  'kensetsu-documents',
+  'keibi-500man-zeikomi-zairyo',
+  'kenkou-hokensho-haishi-joukin',
+  'kessan-henkotodoke-wasure',
+];
+const featuredGuides = FEATURED_GUIDE_SLUGS.map((slug) => permitGuides.find((g) => g.slug === slug)).filter((g) => g !== undefined);
 ---
 <Layout title="建設業許可・産廃許可の要件・費用30秒診断と都道府県窓口">
   <main>
@@ -69,13 +79,24 @@ const quickPrefs = publishedPrefectures.slice(0, 6);
               ))}
             </div>
 
+            <div class="hub-banners">
+              <a class="hub-banner" href="/kensetsu/hikaku-jcip/">
+                <span class="hub-tag">全国比較</span>
+                <strong>電子申請（JCIP）・郵送・窓口予約の対応を都道府県で比べる →</strong>
+              </a>
+              <a class="hub-banner" href="/kensetsu/hikaku-tesuryo/">
+                <span class="hub-tag">全国比較</span>
+                <strong>手数料の納め方と収入証紙の廃止状況を47都道府県で比べる →</strong>
+              </a>
+            </div>
+
             <ul class="pref-grid" id="pref-list">
               {publishedPrefectures.map((p) => (
                 <li data-search={`${p.prefecture} ${p.pref_kana} ${p.region}`}>
                   <a href={`/kensetsu/${p.pref_slug}/`}>
                     <div>
                       <strong>{p.prefecture}</strong>
-                      <span>知事新規 9万円 ／ JCIP対応</span>
+                      <span>知事新規 9万円 ／ {p.jcip_scope === 'partial' ? 'JCIPは更新・業種追加のみ' : 'JCIP対応'}</span>
                     </div>
                     <span aria-hidden="true">→</span>
                   </a>
@@ -138,11 +159,27 @@ const quickPrefs = publishedPrefectures.slice(0, 6);
             <span class="eyebrow">GUIDES</span>
             <h2>建設業・産廃許認可の実務ガイド</h2>
           </div>
-          <a href="/guides/" class="more-link">ガイド一覧を見る →</a>
+          <a href="/guides/" class="more-link">ガイド一覧を見る（全{permitGuides.length}本） →</a>
         </div>
 
         <div class="guides-grid">
-          {permitGuides.map((g) => (
+          <a href="/kensetsu/hikaku-jcip/" class="soft-card g-card">
+            <div>
+              <span class="g-cat">都道府県比較</span>
+              <h3>建設業許可の電子申請（JCIP）・郵送・窓口予約 都道府県別対応一覧</h3>
+              <p>郵送できない県、窓口が予約制の県、JCIPでも書類の別送が要る県を公式案内から一覧にしました。</p>
+            </div>
+            <span class="g-link">一覧表を見る →</span>
+          </a>
+          <a href="/kensetsu/hikaku-tesuryo/" class="soft-card g-card">
+            <div>
+              <span class="g-cat">都道府県比較</span>
+              <h3>建設業許可の手数料の納め方 47都道府県の収入証紙廃止・キャッシュレス・電子納付一覧</h3>
+              <p>収入証紙を廃止した県・移行中の県・継続する県と、窓口のキャッシュレス決済やJCIPの電子納付の違いを一覧にしました。</p>
+            </div>
+            <span class="g-link">一覧表を見る →</span>
+          </a>
+          {featuredGuides.map((g) => (
             <a href={`/guides/${g.slug}/`} class="soft-card g-card">
               <div>
                 <span class="g-cat">{g.category}</span>
@@ -257,6 +294,12 @@ const quickPrefs = publishedPrefectures.slice(0, 6);
   .pref-grid a:hover { background: var(--brand-soft); }
   .pref-grid strong { display: block; font-size: 17px; color: var(--brand); }
   .pref-grid span { font-size: 14px; color: var(--sub); }
+  .hub-banners { display: grid; gap: 12px; margin-bottom: 20px; }
+  .hub-banners .hub-banner { margin: 0 !important; }
+  .hub-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 48px; margin-bottom: 16px; padding: 12px 16px; border-radius: var(--r-md); background: var(--brand-soft); color: var(--brand); text-decoration: none; }
+  .hub-banner .hub-tag { padding: 2px 8px; border-radius: var(--r-sm); background: var(--brand); color: #fff; font-size: 14px; font-weight: 800; }
+  .hub-banner strong { font-size: 15px; font-weight: 800; }
+  .hub-banner:hover strong { text-decoration: underline; text-underline-offset: 3px; }
   .pref-empty { padding: 20px; border-radius: var(--r-md); background: var(--surface-sunken); margin-top: 16px; }
   .pref-empty p { margin: 0 0 8px; font-size: 15px; }
   .pref-empty-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }

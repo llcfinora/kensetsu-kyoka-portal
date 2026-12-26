@@ -80,6 +80,8 @@ const breadcrumbData = {
   .sb table { width: 100%; border-collapse: collapse; margin-top: 12px; }
   .sb th, .sb td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
   .sb tr:last-child th, .sb tr:last-child td { border-bottom: 0; }
+  /* 表内の単独リンクもタップ領域44px以上 */
+  .sb td > a { display: inline-flex; align-items: center; min-height: 44px; }
   .sb th { width: 180px; background: var(--surface-sunken); font-weight: 700; color: var(--sub); }
   @media (max-width: 639px) {
     .sb tr, .sb th, .sb td { display: block; width: 100%; }
