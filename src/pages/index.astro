@@ -5,7 +5,7 @@ import SanpaiSimulator from '../components/SanpaiSimulator.astro';
 import { publishedPrefectures } from '../lib/prefectures';
 import { permitGuides } from '../data/guides';
 import { stripInlineMarkup } from '../lib/inline-markup';
-import { SITE } from '../lib/site';
+import { SITE, operatorOrganization } from '../lib/site';
 
 const quickPrefs = publishedPrefectures.slice(0, 6);
 // トップに出す注目ガイド（費用・要件・書類の基本3本＋検索の多い実務トラブル3本）。残りは /guides/ の章立て一覧へ
@@ -18,6 +18,16 @@ const FEATURED_GUIDE_SLUGS = [
   'kessan-henkotodoke-wasure',
 ];
 const featuredGuides = FEATURED_GUIDE_SLUGS.map((slug) => permitGuides.find((g) => g.slug === slug)).filter((g) => g !== undefined);
+// トップの構造化データ：サイト（WebSite）と運営法人（Organization）
+const websiteData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.brand,
+  url: `${SITE.url}/`,
+  inLanguage: 'ja',
+  publisher: operatorOrganization,
+};
+const organizationData = { '@context': 'https://schema.org', ...operatorOrganization };
 ---
 <Layout title="建設業許可・産廃許可の要件・費用30秒診断と都道府県窓口">
   <main>
@@ -192,6 +202,8 @@ const featuredGuides = FEATURED_GUIDE_SLUGS.map((slug) => permitGuides.find((g) 
         </div>
       </div>
     </section>
+    <script type="application/ld+json" set:html={JSON.stringify(websiteData).replace(/</g, '\\u003c')} />
+    <script type="application/ld+json" set:html={JSON.stringify(organizationData).replace(/</g, '\\u003c')} />
   </main>
 </Layout>
 
